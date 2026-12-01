@@ -36,7 +36,7 @@ class ArticlesEntry(TypedDict):
 
 class AutocompleteHit(TypedDict):
     company_number: NotRequired[str | None]
-    country_code: Literal['DE', 'CH', 'AT', 'GB']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     display_name: str
     eu_id: str
     legal_name: str
@@ -222,7 +222,7 @@ CompanyNameMatch: TypeAlias = Literal['words', 'prefix']
 CompanySize: TypeAlias = Literal['kleinst', 'klein', 'mittelgross']
 
 
-Country: TypeAlias = Literal['DE', 'CH', 'AT', 'GB']
+Country: TypeAlias = Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
 
 
 class CreditBalance(TypedDict):
@@ -233,6 +233,15 @@ class CreditBalance(TypedDict):
     object: NotRequired[Literal['credit_balance']]
     purchased: int
     spent_last_7_days: int
+
+
+class DataCoverageNote(TypedDict):
+    area: Literal[
+        'management', 'shareholders', 'ubo', 'financials', 'documents', 'history'
+    ]
+    object: NotRequired[Literal['data_coverage_note']]
+    reason: str
+    status: NotRequired[Literal['not_available']]
 
 
 class DocumentsCoverage(TypedDict):
@@ -250,6 +259,34 @@ class EmployeeYear(TypedDict):
     year: int
 
 
+class EsRegisterBlock(TypedDict):
+    borme_url: str
+    constituted_on: NotRequired[str | None]
+    data_as_of: NotRequired[str | None]
+    moved_from_eu_id: NotRequired[str | None]
+    moved_to_eu_id: NotRequired[str | None]
+    object: NotRequired[Literal['es_register']]
+    operations_started_on: NotRequired[str | None]
+    register_status: NotRequired[str | None]
+    register_status_date: NotRequired[str | None]
+    status_kind: NotRequired[
+        Literal[
+            'active',
+            'in_liquidation',
+            'dissolved',
+            'extinct',
+            'absorbed',
+            'closed_dormant',
+            'closed_nif_revoked',
+            'closed_insolvency',
+            'insolvent',
+        ]
+        | None
+    ]
+    unipersonal: NotRequired[bool | None]
+    website: NotRequired[str | None]
+
+
 class EuSmeDeclaration(TypedDict):
     declared_on: str
     is_sme: bool
@@ -259,7 +296,7 @@ class EuSmeDeclaration(TypedDict):
 class FeedCompany(TypedDict):
     city: NotRequired[str | None]
     company_number: NotRequired[str | None]
-    country: Literal['DE', 'CH', 'AT', 'GB']
+    country: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     eu_id: NotRequired[str | None]
     legal_form: NotRequired[str | None]
     nace_code: NotRequired[str | None]
@@ -360,6 +397,19 @@ class HistoryCoverage(TypedDict):
     object: NotRequired[Literal['history_coverage']]
     reason: NotRequired[str | None]
     status: Literal['available', 'not_available']
+
+
+class IeFilingStatusBlock(TypedDict):
+    annual_return_overdue: NotRequired[bool | None]
+    company_number: NotRequired[str | None]
+    cro_search_url: str
+    data_as_of: NotRequired[str | None]
+    last_accounts_made_up_to: NotRequired[str | None]
+    last_annual_return_on: NotRequired[str | None]
+    next_annual_return_due: NotRequired[str | None]
+    object: NotRequired[Literal['ie_filing_status']]
+    register_status: NotRequired[str | None]
+    register_status_date: NotRequired[str | None]
 
 
 IndustrySlug: TypeAlias = Literal[
@@ -464,7 +514,11 @@ class LegalStatusEvent(TypedDict):
     object: NotRequired[Literal['legal_status_event']]
     self_administration: NotRequired[bool]
     sources: NotRequired[
-        list[Literal['si', 'cd', 'portal', 'shab', 'firmenbuch', 'companies_house']]
+        list[
+            Literal[
+                'si', 'cd', 'portal', 'shab', 'firmenbuch', 'companies_house', 'cro'
+            ]
+        ]
     ]
 
 
@@ -546,12 +600,14 @@ class Person(TypedDict):
     birth_year: NotRequired[int | None]
     city: NotRequired[str | None]
     date_of_birth: NotRequired[str | None]
+    display_name: NotRequired[str | None]
     first_name: NotRequired[str | None]
     full_name: str
     last_name: NotRequired[str | None]
     middle_name: NotRequired[str | None]
     object: NotRequired[Literal['person']]
     title: NotRequired[str | None]
+    title_after: NotRequired[str | None]
 
 
 class Phone(TypedDict):
@@ -719,6 +775,45 @@ Rechtsform: TypeAlias = Literal[
     'FE or sixth form college (UK)',
     'Converted or closed (UK)',
     'Other company type (UK)',
+    'Charitable trust (UK)',
+    'Unincorporated association (UK)',
+    'Educational endowment (UK)',
+    'Statutory corporation (UK)',
+    'Charity, other form (UK)',
+    'Private company limited by shares (IE)',
+    'DAC, limited by shares (IE)',
+    'DAC, limited by guarantee (IE)',
+    'CLG (IE)',
+    'PLC (IE)',
+    'Investment company (IE)',
+    'Private unlimited company (IE)',
+    'PUC (IE)',
+    'PULC (IE)',
+    'UCITS (IE)',
+    'External company (IE)',
+    'EEIG (IE)',
+    'SE (IE)',
+    'Inward migrating company (IE)',
+    'Sociedad Limitada',
+    'Sociedad Anónima',
+    'Sociedad Limitada Profesional',
+    'Sociedad Anónima Profesional',
+    'Sociedad Limitada Laboral',
+    'Sociedad Anónima Laboral',
+    'Sociedad Limitada Nueva Empresa',
+    'Sociedad Cooperativa',
+    'Sociedad Colectiva',
+    'Sociedad Comanditaria Simple',
+    'Sociedad Comanditaria por Acciones',
+    'Agrupación de Interés Económico',
+    'Sociedad Anónima Europea',
+    'Sociedad de Garantía Recíproca',
+    'Sucursal en España',
+    'Sociedad Agraria de Transformación',
+    'Sociedad Civil Profesional',
+    'Fondo de Pensiones',
+    'Unión Temporal de Empresas',
+    'Otra forma (ES)',
 ]
 
 
@@ -878,7 +973,7 @@ RegisterCourt: TypeAlias = Literal[
 
 
 RegisterType: TypeAlias = Literal[
-    'HRA', 'HRB', 'GnR', 'PR', 'VR', 'GsR', 'CH-HR', 'AT-FB', 'GB-CR'
+    'HRA', 'HRB', 'GnR', 'PR', 'VR', 'GsR', 'CH-HR', 'AT-FB', 'GB-CR', 'IE-CRO', 'ES-RM'
 ]
 
 
@@ -905,7 +1000,7 @@ class RelationshipsBlock(TypedDict):
 class SearchHit(TypedDict):
     address: NotRequired[Address | None]
     company_number: NotRequired[str | None]
-    country_code: Literal['DE', 'CH', 'AT', 'GB']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     cpv_award_codes: NotRequired[list[str]]
     display_name: str
     employee_count: NotRequired[int | None]
@@ -1146,7 +1241,15 @@ class Wz2025Score(TypedDict):
     score: NotRequired[float | None]
     section: NotRequired[str | None]
     source_classification: NotRequired[
-        Literal['wz_2008', 'nace_rev_2', 'nace_rev_2_1', 'oenace_2025', 'uk_sic_2007']
+        Literal[
+            'wz_2008',
+            'nace_rev_2',
+            'nace_rev_2_1',
+            'oenace_2025',
+            'uk_sic_2007',
+            'cnae_2009',
+            'cnae_2025',
+        ]
         | None
     ]
     source_code: NotRequired[str | None]
@@ -1226,6 +1329,7 @@ class BoardChange(TypedDict):
     object: NotRequired[Literal['board_change']]
     organization: NotRequired[OrganizationRef | None]
     person: NotRequired[Person | None]
+    reason: NotRequired[Literal['dissolution'] | None]
     representation: NotRequired[BoardRepresentation | None]
     role: NotRequired[str | None]
 
@@ -1306,7 +1410,7 @@ class CompanyDocumentDownload(TypedDict):
 
 
 class CompanyDocumentList(TypedDict):
-    country_code: Literal['DE', 'CH', 'AT', 'GB']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
     eu_id: str
@@ -1604,10 +1708,12 @@ class CompanyDetail(TypedDict):
     charity: NotRequired[CharityBlock | None]
     company_number: NotRequired[str | None]
     contact: ContactBlock
-    country_code: Literal['DE', 'CH', 'AT', 'GB']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+    data_coverage: NotRequired[list[DataCoverageNote] | None]
     display_name: str
     documents: NotRequired[list[CompanyDocument]]
     elf_code: NotRequired[str | None]
+    es_register: NotRequired[EsRegisterBlock | None]
     eu_id: str
     eu_sme_declaration: NotRequired[EuSmeDeclaration | None]
     financial_summary: NotRequired[FinancialSummaryBlock | None]
@@ -1616,6 +1722,7 @@ class CompanyDetail(TypedDict):
     founder_profile: NotRequired[FounderProfileBlock | None]
     founding_document_date: NotRequired[str | None]
     freshness: Freshness
+    ie_filing_status: NotRequired[IeFilingStatusBlock | None]
     industry_categorization: IndustryBlock
     insolvency: NotRequired[InsolvencyBlock | None]
     is_branch: NotRequired[bool]
@@ -1638,6 +1745,11 @@ class CompanyDetail(TypedDict):
     uid: NotRequired[str | None]
     uk_filing_status: NotRequired[UkFilingStatusBlock | None]
     ust_id_nr: NotRequired[str | None]
+    vat_verification_source: NotRequired[
+        Literal['vies', 'uid_register', 'revenue_htb'] | None
+    ]
+    vat_verified: NotRequired[bool | None]
+    vat_verified_at: NotRequired[str | None]
     wirtschafts_id_nr: NotRequired[str | None]
 
 
@@ -1706,6 +1818,7 @@ class FinancialHistoryBlock(TypedDict):
 
 
 class CompanyFinancials(TypedDict):
+    coverage: NotRequired[DataCoverageNote | None]
     employee_history: EmployeeHistoryBlock
     eu_id: str
     financial_publications: NotRequired[list[FinancialPublication]]
