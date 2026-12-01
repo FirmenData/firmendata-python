@@ -2350,6 +2350,17 @@
             "title": "Object",
             "type": "string"
           },
+          "payment_practices": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PaymentPracticesBlock"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Semi-annual UK payment practices and performance reports since 2017: average days to pay, shares paid within 30, 31–60 and over 60 days, share not paid within agreed terms, standard payment terms, e-invoicing and supply-chain finance indicators, attributed strictly to the filing entity. `null` unless the company is a UK (GB) company with published reports on record. Source: GOV.UK / Department for Business and Trade; contains public sector information licensed under the Open Government Licence v3.0."
+          },
           "previous_registration": {
             "anyOf": [
               {
@@ -6870,6 +6881,289 @@
         "title": "PaginationInfo",
         "type": "object"
       },
+      "PaymentPracticeReport": {
+        "description": "One UK payment practices and performance report for a single reporting period.\n\nPublished semi-annually by qualifying large UK companies and LLPs under the\nReporting on Payment Practices and Performance Regulations 2017.\nSource: GOV.UK / Department for Business and Trade (Open Government Licence v3.0).",
+        "properties": {
+          "average_days_to_pay": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Average number of days taken to pay invoices in the reporting period.",
+            "title": "Average Days To Pay"
+          },
+          "e_invoicing_offered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether e-invoicing is offered to suppliers.",
+            "title": "E Invoicing Offered"
+          },
+          "filing_date": {
+            "description": "Date the report was filed on GOV.UK.",
+            "format": "date",
+            "title": "Filing Date",
+            "type": "string"
+          },
+          "longest_standard_payment_period_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Longest standard payment period in days, when a range is stated.",
+            "title": "Longest Standard Payment Period Days"
+          },
+          "maximum_contractual_payment_period_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Maximum contractual payment period in days.",
+            "title": "Maximum Contractual Payment Period Days"
+          },
+          "object": {
+            "const": "payment_practice_report",
+            "default": "payment_practice_report",
+            "description": "Discriminator. Always `payment_practice_report`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "participates_in_payment_codes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Payment code(s) the company participates in (e.g. Prompt Payment Code), `null` when the company does not participate.",
+            "title": "Participates In Payment Codes"
+          },
+          "payments_made": {
+            "description": "Whether the company made payments under qualifying contracts in the period.",
+            "title": "Payments Made",
+            "type": "boolean"
+          },
+          "pct_not_paid_due_to_dispute": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of invoices not paid within agreed terms due to dispute (percent, 0–100).",
+            "title": "Pct Not Paid Due To Dispute"
+          },
+          "pct_not_paid_within_terms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of invoices not paid within agreed payment terms (percent, 0–100).",
+            "title": "Pct Not Paid Within Terms"
+          },
+          "pct_paid_31_to_60_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of invoices paid between 31 and 60 days (percent, 0–100).",
+            "title": "Pct Paid 31 To 60 Days"
+          },
+          "pct_paid_over_60_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of invoices paid later than 60 days (percent, 0–100).",
+            "title": "Pct Paid Over 60 Days"
+          },
+          "pct_paid_within_30_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of invoices paid within 30 days (percent, 0–100).",
+            "title": "Pct Paid Within 30 Days"
+          },
+          "period_end": {
+            "description": "End date of the reporting period.",
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "description": "Start date of the reporting period.",
+            "format": "date",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "qualifying_contracts": {
+            "description": "Whether the company had qualifying contracts in the reporting period.",
+            "title": "Qualifying Contracts",
+            "type": "boolean"
+          },
+          "report_id": {
+            "description": "GOV.UK payment practices report identifier.",
+            "title": "Report Id",
+            "type": "integer"
+          },
+          "report_url": {
+            "description": "Direct link to the published report on GOV.UK.",
+            "examples": [
+              "https://check-payment-practices.service.gov.uk/report/2"
+            ],
+            "title": "Report Url",
+            "type": "string"
+          },
+          "shortest_standard_payment_period_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Shortest (or only) standard payment period in days.",
+            "title": "Shortest Standard Payment Period Days"
+          },
+          "standard_payment_terms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Narrative summary of the company's standard payment terms as filed.",
+            "title": "Standard Payment Terms"
+          },
+          "supply_chain_finance_offered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether supply-chain finance is offered to suppliers.",
+            "title": "Supply Chain Finance Offered"
+          }
+        },
+        "required": [
+          "report_id",
+          "period_start",
+          "period_end",
+          "filing_date",
+          "qualifying_contracts",
+          "payments_made",
+          "report_url"
+        ],
+        "title": "PaymentPracticeReport",
+        "type": "object"
+      },
+      "PaymentPracticesBlock": {
+        "description": "Published UK payment practices reports for a qualifying large UK company or LLP.\n\nReports are attributed strictly to the filing entity (parent-group filings\nare never copied to subsidiaries). Present for UK (`GB`) companies with at\nleast one plausible published report; `null` otherwise.\nSource: GOV.UK / Department for Business and Trade (Open Government Licence v3.0).",
+        "properties": {
+          "attribution": {
+            "description": "Required attribution for UK payment practices data (OGL v3.0).",
+            "title": "Attribution",
+            "type": "string"
+          },
+          "data_as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Date the payment practices export was last refreshed.",
+            "title": "Data As Of"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/PaymentPracticeReport",
+            "description": "Most recent published payment practices report (by reporting period end)."
+          },
+          "object": {
+            "const": "payment_practices",
+            "default": "payment_practices",
+            "description": "Discriminator. Always `payment_practices`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "report_count": {
+            "description": "Number of published reporting periods included in `reports`.",
+            "title": "Report Count",
+            "type": "integer"
+          },
+          "reports": {
+            "description": "All published payment practices reports for this company, newest reporting period first.",
+            "items": {
+              "$ref": "#/components/schemas/PaymentPracticeReport"
+            },
+            "title": "Reports",
+            "type": "array"
+          },
+          "source_url": {
+            "description": "Link to the company's published reports listing on GOV.UK.",
+            "examples": [
+              "https://check-payment-practices.service.gov.uk/company/01070807/reports"
+            ],
+            "title": "Source Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_count",
+          "latest",
+          "source_url",
+          "attribution"
+        ],
+        "title": "PaymentPracticesBlock",
+        "type": "object"
+      },
       "Person": {
         "description": "A natural person referenced by the company (board member, shareholder, etc.).",
         "properties": {
@@ -10584,7 +10878,7 @@
       "email": "info@firmendata.com",
       "name": "firmendata Support"
     },
-    "description": "Programmatic access to German, Swiss, Austrian and UK company data: register profile, filed\nfinancial statements, company events, and current cap tables.\n\n## Data sources and licences\n\nUK company data: Source: Companies House. Contains public sector information licensed under the Open Government Licence v3.0.\n\nUK coordinates: Contains OS data © Crown copyright and database right; Contains Royal Mail data © Royal Mail copyright and database right; Source: Office for National Statistics licensed under the Open Government Licence v3.0\n\nIrish company data (register profile and filing dates; the register publishes no directors,\nowners, accounts figures or documents as open data): Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Source: Companies Registration Office (CRO). Data modified by FirmenData (addresses, industry codes and legal forms normalised, display names cased). Licence: https://creativecommons.org/licenses/by/4.0/\n\nSpanish company data (register profile and register acts from the official gazette BORME,\nfrom 2009 on; no accounts figures or shareholders): Basado en datos de la Agencia Estatal Boletín Oficial del Estado (www.boe.es), BORME. Datos procesados por FirmenData. Each Spanish company's\n`attribution` adds the date of its last update.\n\n## Documentation and machine-readable entry points\n\nEverything below is public and needs no API key:\n\n- `GET https://api.firmendata.com/v1/openapi.json`: this OpenAPI 3 document as plain JSON, for SDK generators and tooling.\n- `GET https://api.firmendata.com/v1`: a small JSON index linking the spec, the interactive references and the account endpoints.\n- Interactive references: [Scalar](https://api.firmendata.com/v1/scalar), [Swagger UI](https://api.firmendata.com/v1/docs), [ReDoc](https://api.firmendata.com/v1/redoc).\n- Guides and SDKs: [firmendata.com/en/developer](https://firmendata.com/en/developer).\n\n## Authentication\n\nBearer token in the `Authorization` header. Create and manage your\ntokens in [API Key Settings](https://firmendata.com/de/developer/api-keys).\n\n## Identifying your integration\n\nOptionally send `X-FirmenData-Client: <name>/<version>` (lower-case name of letters, digits, `.`, `_`, `-`, up to 32 characters; version up to 32 characters, e.g. `X-FirmenData-Client: acme-crm/2.1.0`) so we can tell integrations apart when you contact support. Our SDKs and the n8n node send it automatically. The header is informational only: it never changes pricing, rate limits or responses, and an invalid value is ignored.\n\n## Data freshness\n\nEvery company endpoint exposes a `freshness` object so you can see, at\na glance, how stale the response is and which fetch mode produced it:\n\n```jsonc\n\"freshness\": {\n  \"object\": \"freshness\",\n  \"last_checked_at\": \"2026-04-30T12:14:08Z\",\n  \"realtime_fetching_status\": \"realtime_fetching_disabled\"\n}\n```\n\n`last_checked_at` is the UTC timestamp of the last successful refresh\nof the underlying data slice from the register. Compare it\nagainst your own staleness tolerance to decide which of the three\nfetch modes below fits the call. `null` means the slice has never been\nsuccessfully fetched for this company.\n\nThere are three ways to consume the data, each with a different\nfreshness guarantee:\n\n1. **Cached read (default).** Returns the most recent data we already\n   have on file for the company. Cheapest and fastest. The data may\n   be stale — the `freshness.last_checked_at` field tells you exactly\n   how stale.\n\n2. **Realtime fetch (`fetch_realtime=true`).** Refreshes the\n   underlying slice inline before responding, from the German\n   registries or, for UK (GB) companies, from Companies House. Costs more\n   credits and adds upstream latency (typically several seconds, sometimes\n   longer). For company endpoints, this affects German (DE) and UK (GB)\n   companies; Swiss (CH) and Austrian (AT) companies ignore the flag and\n   incur no realtime surcharge. On upstream\n   failure, the response falls back to the most recent cached data\n   for the company; `freshness.realtime_fetching_status` reports the\n   outcome (`success`, `platform_unavailable`,\n   `documents_temporarily_unavailable`, `file_unavailable`,\n   `company_unavailable`, or `realtime_fetching_disabled`). When we\n   have no record of the company at all, the endpoint returns 404\n   the same as without `fetch_realtime`.\n\n   Realtime is opt-in per call and available to every API key (no plan\n   upgrade needed); only the call price differs. Without\n   `fetch_realtime=true`, every response is a cached read and reports\n   `realtime_fetching_status: realtime_fetching_disabled`. That is the\n   normal value, not an error and not a restriction of your key. The values:\n\n   | `realtime_fetching_status` | Meaning |\n   |---|---|\n   | `realtime_fetching_disabled` | No live fetch ran: `fetch_realtime` was not set (the default), or it does not apply to this company's country or this endpoint. Cached data. |\n   | `success` | The live fetch ran and its data is in this response. |\n   | `platform_unavailable` | The register could not be reached or the live fetch failed; cached data. |\n   | `documents_temporarily_unavailable` | The register answered but its documents could not be fetched right now; cached data. |\n   | `file_unavailable` | The register offers no file of the needed kind for this company; cached data. |\n   | `company_unavailable` | The register did not return this company; cached data. |\n\n   On `/companies/autocomplete` and `/companies/search` the flag means\n   *discovery* rather than refresh: the keyword is searched against the\n   German registers (German companies only; with `country` set to another\n   country the flag has no effect), so companies we do not have yet can appear in the\n   same response with their identity and registered seat. Their full\n   profile may become available shortly after at no extra cost.\n\n3. **Subscriptions** (DE, AT, CH and UK companies; each subscription type\n   lists the countries it covers). The only mode that *guarantees* you eventually\n   see fresh data: failed data checks are retried on the\n   configured cadence. Updates arrive by webhook or through the events API\n   when something changes. Manage subscriptions via `/subscriptions`.\n\n## Pagination\n\nList endpoints (`/companies/search`, `/lists/{list_id}`, `/subscriptions`,\n`/subscriptions/{id}/events`) use opaque cursor pagination and return the\nsame `pagination` object. Pass the `pagination.next_cursor` value from a\nresponse back unchanged as the `cursor` query parameter to fetch the next\npage. Cursors are signed: one that was edited, or issued by a different\nendpoint, is rejected with `422`. A search cursor also remembers the\nfilters of the request that issued it, so the next page needs only\n`cursor`; repeating the same filters is fine, changing them is a `422`.\nSearch and list cursors are not\nguaranteed to survive a deploy. Feed cursors under `/v1/feeds` persist\nacross deploys and restarts: keep `next_cursor` even after an empty page.\nFeed positions expire after seven days; restart with `since` if expired.\n\n## Rate limits\n\nEvery bearer token is capped at:\n\n- **5 requests per second** (burst protection)\n- **100 requests per minute** (sustained)\n\nBoth windows are enforced via a sliding-window counter, so limits degrade\ngracefully across window boundaries. Every response — success or error —\nincludes headers so clients can self-pace:\n\n- `RateLimit-Limit` — numeric limit of the tighter window currently applying\n- `RateLimit-Remaining` — calls left in that window (never negative)\n- `RateLimit-Reset` — seconds until the window resets\n- `RateLimit-Warning` — present only when fewer than 10% of the window\n  remains; a hint to slow down before hitting 429\n\nWhen a limit is exceeded the server returns `429 Too Many Requests` with\na `Retry-After` header (seconds) and an RFC 7807 body. Rejected requests\ndo not consume the limit or any credits — they are free to retry once\nthe reset period elapses.\n\n## Errors\n\nAll non-2xx responses follow [RFC 7807 `application/problem+json`](https://datatracker.ietf.org/doc/html/rfc7807).\nThe body always carries `type`, `title`, `status`, `detail`, `instance` and\n`request_id` (the same value as the `X-Request-Id` response header); 422\nresponses add `errors: [{param, message}]`, one entry per offending\nparameter.\n\nInput is validated strictly, so a mistake fails loudly instead of returning\nunfiltered data: an unknown query parameter, a value outside a parameter's\nvocabulary, and an inverted range (`revenue_min` above `revenue_max`,\n`founded_from` after `founded_to`) are all `422`. Enum values stay\ncase-insensitive and accept the documented alternative spellings.\n\nA `503 Service Unavailable` (problem type `service-unavailable`) means the\nservice was briefly too busy to answer in time. Like every error it costs\nno credits. It carries a `Retry-After` header (seconds): wait that long and\nsend the same request again, with the same `cursor` when paginating.\n\n## Stability\n\nObject types carry an `object` discriminator (e.g. `\"object\": \"company\"`).\nNullable fields are always present (never omitted) and list fields default\nto `[]` so client codegen output is stable across releases.\n\n## Subscriptions\n\nStay current without polling on a fixed schedule: subscribe a single\ncompany to one data slice and firmendata detects changes for you on the\ncadence you choose, under `/subscriptions`. Pick one of three delivery\nmodes via `notification_type`:\n\n* **Webhook** (`notification_type: \"webhook\"`) — firmendata POSTs a\n  signed JSON body to your `webhook_url` on each change. Every request is\n  HMAC-SHA256 signed; verify `X-Firmendata-Signature` against the\n  `webhook_secret` returned at creation. Requires `webhook_url`.\n\n* **Email** (`notification_type: \"email\"`) — a bilingual notification to\n  `recipient_email` (with the register document attached as a PDF for\n  `doc_*` subscriptions). Requires `recipient_email`.\n\n* **Poll-only / async** (`notification_type: null` — the **default**) —\n  no outbound delivery is performed. Each detected\n  change becomes a `subscription_event`, and you retrieve the payload\n  by polling `GET /subscriptions/{id}/events` with the subscription\n  (job) id returned on create. Omit both `webhook_url` and\n  `recipient_email`. Ideal when you can't expose an inbound webhook\n  endpoint and would rather pull changes on your own schedule.\n\n`mode` selects `recurring` (deliver on every change) or `one_time`\n(poll until the first successful delivery, then stop); `cadence` controls\nhow often the change check runs.\n\n## Pricing\n\nEvery successful 2xx call deducts credits from your account; 4xx and 5xx\nresponses are free — no credits are spent on failed requests. A 2xx that\ncarries no data is free too: a cap table or UBO report whose\n`coverage.status` says there is nothing on file, or a financials response\nfor a company without any financial data. Every response states what it\ncost in the `X-Credits-Charged` header (`0` when nothing was charged).\n\nCheck your balance at any time with `GET /v1/account/credits` (free):\nit returns `balance`, split into free monthly and purchased credits, and\nthe last 7 days' spend.\n\nPer-endpoint credit costs, subscription pricing, plan allowances, and\nrate-limit tiers are listed on the [pricing page](https://firmendata.com/en/plans)\n— the single source of truth, so this spec links there instead of\nduplicating numbers that can drift.",
+    "description": "Programmatic access to German, Swiss, Austrian and UK company data: register profile, filed\nfinancial statements, company events, and current cap tables.\n\n## Data sources and licences\n\nUK company data: Source: Companies House. Contains public sector information licensed under the Open Government Licence v3.0.\n\nUK coordinates: Contains OS data © Crown copyright and database right; Contains Royal Mail data © Royal Mail copyright and database right; Source: Office for National Statistics licensed under the Open Government Licence v3.0\n\nUK payment practices: Source: GOV.UK / Department for Business and Trade. Contains public sector information licensed under the Open Government Licence v3.0.\n\nIrish company data (register profile and filing dates; the register publishes no directors,\nowners, accounts figures or documents as open data): Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. Source: Companies Registration Office (CRO). Data modified by FirmenData (addresses, industry codes and legal forms normalised, display names cased). Licence: https://creativecommons.org/licenses/by/4.0/\n\nSpanish company data (register profile and register acts from the official gazette BORME,\nfrom 2009 on; no accounts figures or shareholders): Basado en datos de la Agencia Estatal Boletín Oficial del Estado (www.boe.es), BORME. Datos procesados por FirmenData. Each Spanish company's\n`attribution` adds the date of its last update.\n\n## Documentation and machine-readable entry points\n\nEverything below is public and needs no API key:\n\n- `GET https://api.firmendata.com/v1/openapi.json`: this OpenAPI 3 document as plain JSON, for SDK generators and tooling.\n- `GET https://api.firmendata.com/v1`: a small JSON index linking the spec, the interactive references and the account endpoints.\n- Interactive references: [Scalar](https://api.firmendata.com/v1/scalar), [Swagger UI](https://api.firmendata.com/v1/docs), [ReDoc](https://api.firmendata.com/v1/redoc).\n- Guides and SDKs: [firmendata.com/en/developer](https://firmendata.com/en/developer).\n\n## Authentication\n\nBearer token in the `Authorization` header. Create and manage your\ntokens in [API Key Settings](https://firmendata.com/de/developer/api-keys).\n\n## Identifying your integration\n\nOptionally send `X-FirmenData-Client: <name>/<version>` (lower-case name of letters, digits, `.`, `_`, `-`, up to 32 characters; version up to 32 characters, e.g. `X-FirmenData-Client: acme-crm/2.1.0`) so we can tell integrations apart when you contact support. Our SDKs and the n8n node send it automatically. The header is informational only: it never changes pricing, rate limits or responses, and an invalid value is ignored.\n\n## Data freshness\n\nEvery company endpoint exposes a `freshness` object so you can see, at\na glance, how stale the response is and which fetch mode produced it:\n\n```jsonc\n\"freshness\": {\n  \"object\": \"freshness\",\n  \"last_checked_at\": \"2026-04-30T12:14:08Z\",\n  \"realtime_fetching_status\": \"realtime_fetching_disabled\"\n}\n```\n\n`last_checked_at` is the UTC timestamp of the last successful refresh\nof the underlying data slice from the register. Compare it\nagainst your own staleness tolerance to decide which of the three\nfetch modes below fits the call. `null` means the slice has never been\nsuccessfully fetched for this company.\n\nThere are three ways to consume the data, each with a different\nfreshness guarantee:\n\n1. **Cached read (default).** Returns the most recent data we already\n   have on file for the company. Cheapest and fastest. The data may\n   be stale — the `freshness.last_checked_at` field tells you exactly\n   how stale.\n\n2. **Realtime fetch (`fetch_realtime=true`).** Refreshes the\n   underlying slice inline before responding, from the German\n   registries or, for UK (GB) companies, from Companies House. Costs more\n   credits and adds upstream latency (typically several seconds, sometimes\n   longer). For company endpoints, this affects German (DE) and UK (GB)\n   companies; Swiss (CH) and Austrian (AT) companies ignore the flag and\n   incur no realtime surcharge. On upstream\n   failure, the response falls back to the most recent cached data\n   for the company; `freshness.realtime_fetching_status` reports the\n   outcome (`success`, `platform_unavailable`,\n   `documents_temporarily_unavailable`, `file_unavailable`,\n   `company_unavailable`, or `realtime_fetching_disabled`). When we\n   have no record of the company at all, the endpoint returns 404\n   the same as without `fetch_realtime`.\n\n   Realtime is opt-in per call and available to every API key (no plan\n   upgrade needed); only the call price differs. Without\n   `fetch_realtime=true`, every response is a cached read and reports\n   `realtime_fetching_status: realtime_fetching_disabled`. That is the\n   normal value, not an error and not a restriction of your key. The values:\n\n   | `realtime_fetching_status` | Meaning |\n   |---|---|\n   | `realtime_fetching_disabled` | No live fetch ran: `fetch_realtime` was not set (the default), or it does not apply to this company's country or this endpoint. Cached data. |\n   | `success` | The live fetch ran and its data is in this response. |\n   | `platform_unavailable` | The register could not be reached or the live fetch failed; cached data. |\n   | `documents_temporarily_unavailable` | The register answered but its documents could not be fetched right now; cached data. |\n   | `file_unavailable` | The register offers no file of the needed kind for this company; cached data. |\n   | `company_unavailable` | The register did not return this company; cached data. |\n\n   On `/companies/autocomplete` and `/companies/search` the flag means\n   *discovery* rather than refresh: the keyword is searched against the\n   German registers (German companies only; with `country` set to another\n   country the flag has no effect), so companies we do not have yet can appear in the\n   same response with their identity and registered seat. Their full\n   profile may become available shortly after at no extra cost.\n\n3. **Subscriptions** (DE, AT, CH and UK companies; each subscription type\n   lists the countries it covers). The only mode that *guarantees* you eventually\n   see fresh data: failed data checks are retried on the\n   configured cadence. Updates arrive by webhook or through the events API\n   when something changes. Manage subscriptions via `/subscriptions`.\n\n## Pagination\n\nList endpoints (`/companies/search`, `/lists/{list_id}`, `/subscriptions`,\n`/subscriptions/{id}/events`) use opaque cursor pagination and return the\nsame `pagination` object. Pass the `pagination.next_cursor` value from a\nresponse back unchanged as the `cursor` query parameter to fetch the next\npage. Cursors are signed: one that was edited, or issued by a different\nendpoint, is rejected with `422`. A search cursor also remembers the\nfilters of the request that issued it, so the next page needs only\n`cursor`; repeating the same filters is fine, changing them is a `422`.\nSearch and list cursors are not\nguaranteed to survive a deploy. Feed cursors under `/v1/feeds` persist\nacross deploys and restarts: keep `next_cursor` even after an empty page.\nFeed positions expire after seven days; restart with `since` if expired.\n\n## Rate limits\n\nEvery bearer token is capped at:\n\n- **5 requests per second** (burst protection)\n- **100 requests per minute** (sustained)\n\nBoth windows are enforced via a sliding-window counter, so limits degrade\ngracefully across window boundaries. Every response — success or error —\nincludes headers so clients can self-pace:\n\n- `RateLimit-Limit` — numeric limit of the tighter window currently applying\n- `RateLimit-Remaining` — calls left in that window (never negative)\n- `RateLimit-Reset` — seconds until the window resets\n- `RateLimit-Warning` — present only when fewer than 10% of the window\n  remains; a hint to slow down before hitting 429\n\nWhen a limit is exceeded the server returns `429 Too Many Requests` with\na `Retry-After` header (seconds) and an RFC 7807 body. Rejected requests\ndo not consume the limit or any credits — they are free to retry once\nthe reset period elapses.\n\n## Errors\n\nAll non-2xx responses follow [RFC 7807 `application/problem+json`](https://datatracker.ietf.org/doc/html/rfc7807).\nThe body always carries `type`, `title`, `status`, `detail`, `instance` and\n`request_id` (the same value as the `X-Request-Id` response header); 422\nresponses add `errors: [{param, message}]`, one entry per offending\nparameter.\n\nInput is validated strictly, so a mistake fails loudly instead of returning\nunfiltered data: an unknown query parameter, a value outside a parameter's\nvocabulary, and an inverted range (`revenue_min` above `revenue_max`,\n`founded_from` after `founded_to`) are all `422`. Enum values stay\ncase-insensitive and accept the documented alternative spellings.\n\nA `503 Service Unavailable` (problem type `service-unavailable`) means the\nservice was briefly too busy to answer in time. Like every error it costs\nno credits. It carries a `Retry-After` header (seconds): wait that long and\nsend the same request again, with the same `cursor` when paginating.\n\n## Stability\n\nObject types carry an `object` discriminator (e.g. `\"object\": \"company\"`).\nNullable fields are always present (never omitted) and list fields default\nto `[]` so client codegen output is stable across releases.\n\n## Subscriptions\n\nStay current without polling on a fixed schedule: subscribe a single\ncompany to one data slice and firmendata detects changes for you on the\ncadence you choose, under `/subscriptions`. Pick one of three delivery\nmodes via `notification_type`:\n\n* **Webhook** (`notification_type: \"webhook\"`) — firmendata POSTs a\n  signed JSON body to your `webhook_url` on each change. Every request is\n  HMAC-SHA256 signed; verify `X-Firmendata-Signature` against the\n  `webhook_secret` returned at creation. Requires `webhook_url`.\n\n* **Email** (`notification_type: \"email\"`) — a bilingual notification to\n  `recipient_email` (with the register document attached as a PDF for\n  `doc_*` subscriptions). Requires `recipient_email`.\n\n* **Poll-only / async** (`notification_type: null` — the **default**) —\n  no outbound delivery is performed. Each detected\n  change becomes a `subscription_event`, and you retrieve the payload\n  by polling `GET /subscriptions/{id}/events` with the subscription\n  (job) id returned on create. Omit both `webhook_url` and\n  `recipient_email`. Ideal when you can't expose an inbound webhook\n  endpoint and would rather pull changes on your own schedule.\n\n`mode` selects `recurring` (deliver on every change) or `one_time`\n(poll until the first successful delivery, then stop); `cadence` controls\nhow often the change check runs.\n\n## Pricing\n\nEvery successful 2xx call deducts credits from your account; 4xx and 5xx\nresponses are free — no credits are spent on failed requests. A 2xx that\ncarries no data is free too: a cap table or UBO report whose\n`coverage.status` says there is nothing on file, or a financials response\nfor a company without any financial data. Every response states what it\ncost in the `X-Credits-Charged` header (`0` when nothing was charged).\n\nCheck your balance at any time with `GET /v1/account/credits` (free):\nit returns `balance`, split into free monthly and purchased credits, and\nthe last 7 days' spend.\n\nPer-endpoint credit costs, subscription pricing, plan allowances, and\nrate-limit tiers are listed on the [pricing page](https://firmendata.com/en/plans)\n— the single source of truth, so this spec links there instead of\nduplicating numbers that can drift.",
     "license": {
       "name": "Commercial",
       "url": "https://firmendata.com/en/terms-and-conditions"

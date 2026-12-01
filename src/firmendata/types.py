@@ -594,6 +594,40 @@ class PaginationInfo(TypedDict):
     total_is_capped: NotRequired[bool]
 
 
+class PaymentPracticeReport(TypedDict):
+    average_days_to_pay: NotRequired[int | None]
+    e_invoicing_offered: NotRequired[bool | None]
+    filing_date: str
+    longest_standard_payment_period_days: NotRequired[int | None]
+    maximum_contractual_payment_period_days: NotRequired[int | None]
+    object: NotRequired[Literal['payment_practice_report']]
+    participates_in_payment_codes: NotRequired[str | None]
+    payments_made: bool
+    pct_not_paid_due_to_dispute: NotRequired[int | None]
+    pct_not_paid_within_terms: NotRequired[int | None]
+    pct_paid_31_to_60_days: NotRequired[int | None]
+    pct_paid_over_60_days: NotRequired[int | None]
+    pct_paid_within_30_days: NotRequired[int | None]
+    period_end: str
+    period_start: str
+    qualifying_contracts: bool
+    report_id: int
+    report_url: str
+    shortest_standard_payment_period_days: NotRequired[int | None]
+    standard_payment_terms: NotRequired[str | None]
+    supply_chain_finance_offered: NotRequired[bool | None]
+
+
+class PaymentPracticesBlock(TypedDict):
+    attribution: str
+    data_as_of: NotRequired[str | None]
+    latest: PaymentPracticeReport
+    object: NotRequired[Literal['payment_practices']]
+    report_count: int
+    reports: NotRequired[list[PaymentPracticeReport]]
+    source_url: str
+
+
 class Person(TypedDict):
     age: NotRequired[int | None]
     birth_month: NotRequired[int | None]
@@ -1735,6 +1769,7 @@ class CompanyDetail(TypedDict):
     lei_graph: NotRequired[LeiGraphBlock | None]
     management: NotRequired[list[Member]]
     object: NotRequired[Literal['company']]
+    payment_practices: NotRequired[PaymentPracticesBlock | None]
     previous_registration: NotRequired[PreviousRegistration | None]
     register_canton: NotRequired[str | None]
     register_court: NotRequired[str | None]
