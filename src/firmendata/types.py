@@ -572,6 +572,15 @@ NotificationLanguage: TypeAlias = Literal['en', 'de']
 NotificationType: TypeAlias = Literal['webhook', 'email']
 
 
+class OfficerDisqualification(TypedDict):
+    company_names: NotRequired[list[str]]
+    end_date: NotRequired[str | None]
+    object: NotRequired[Literal['officer_disqualification']]
+    section: NotRequired[str | None]
+    start_date: NotRequired[str | None]
+    type: NotRequired[Literal['order', 'undertaking', 'sanction'] | None]
+
+
 class OrganizationRef(TypedDict):
     country_code: NotRequired[str | None]
     display_name: str
@@ -592,6 +601,40 @@ class PaginationInfo(TypedDict):
     previous_cursor: NotRequired[str | None]
     total_approx: NotRequired[int | None]
     total_is_capped: NotRequired[bool]
+
+
+class PaymentPracticeReport(TypedDict):
+    average_days_to_pay: NotRequired[int | None]
+    e_invoicing_offered: NotRequired[bool | None]
+    filing_date: str
+    longest_standard_payment_period_days: NotRequired[int | None]
+    maximum_contractual_payment_period_days: NotRequired[int | None]
+    object: NotRequired[Literal['payment_practice_report']]
+    participates_in_payment_codes: NotRequired[str | None]
+    payments_made: bool
+    pct_not_paid_due_to_dispute: NotRequired[int | None]
+    pct_not_paid_within_terms: NotRequired[int | None]
+    pct_paid_31_to_60_days: NotRequired[int | None]
+    pct_paid_over_60_days: NotRequired[int | None]
+    pct_paid_within_30_days: NotRequired[int | None]
+    period_end: str
+    period_start: str
+    qualifying_contracts: bool
+    report_id: int
+    report_url: str
+    shortest_standard_payment_period_days: NotRequired[int | None]
+    standard_payment_terms: NotRequired[str | None]
+    supply_chain_finance_offered: NotRequired[bool | None]
+
+
+class PaymentPracticesBlock(TypedDict):
+    attribution: str
+    data_as_of: NotRequired[str | None]
+    latest: PaymentPracticeReport
+    object: NotRequired[Literal['payment_practices']]
+    report_count: int
+    reports: NotRequired[list[PaymentPracticeReport]]
+    source_url: str
 
 
 class Person(TypedDict):
@@ -1444,6 +1487,24 @@ class ContactBlock(TypedDict):
     websites: NotRequired[list[WebsiteEntry]]
 
 
+class DisqualifiedOfficer(TypedDict):
+    disqualifications: NotRequired[list[OfficerDisqualification]]
+    disqualified_until: NotRequired[str | None]
+    name: str
+    object: NotRequired[Literal['disqualified_officer']]
+    open_ended: NotRequired[bool]
+    role: NotRequired[str | None]
+    role_code: NotRequired[str | None]
+
+
+class DisqualifiedOfficersBlock(TypedDict):
+    attribution: str
+    count: int
+    data_as_of: NotRequired[str | None]
+    object: NotRequired[Literal['disqualified_officers']]
+    officers: NotRequired[list[DisqualifiedOfficer]]
+
+
 class EmployeeHistoryBlock(TypedDict):
     object: NotRequired[Literal['employee_history']]
     series: NotRequired[list[EmployeeYear]]
@@ -1711,6 +1772,7 @@ class CompanyDetail(TypedDict):
     country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     data_coverage: NotRequired[list[DataCoverageNote] | None]
     display_name: str
+    disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
     documents: NotRequired[list[CompanyDocument]]
     elf_code: NotRequired[str | None]
     es_register: NotRequired[EsRegisterBlock | None]
@@ -1735,6 +1797,7 @@ class CompanyDetail(TypedDict):
     lei_graph: NotRequired[LeiGraphBlock | None]
     management: NotRequired[list[Member]]
     object: NotRequired[Literal['company']]
+    payment_practices: NotRequired[PaymentPracticesBlock | None]
     previous_registration: NotRequired[PreviousRegistration | None]
     register_canton: NotRequired[str | None]
     register_court: NotRequired[str | None]
