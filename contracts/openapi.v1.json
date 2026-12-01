@@ -2124,6 +2124,17 @@
             "title": "Display Name",
             "type": "string"
           },
+          "disqualified_officers": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DisqualifiedOfficersBlock"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current officers of a UK (GB) company who are disqualified today on the Companies House register of disqualified directors (orders, undertakings, sanctions): officer name and role, type, statutory section, start and end date and the companies the conduct related to. Matched by the Companies House person number. `null` for other countries; `count: 0` when no current officer is disqualified. Removed or ended disqualifications drop out with the next weekly snapshot. Source: Companies House; contains public sector information licensed under the Open Government Licence v3.0."
+          },
           "documents": {
             "description": "Downloadable register documents available for this company (Aktueller Abdruck, Chronologischer Abdruck, Liste der Gesellschafter, Articles of Association — Gesellschaftsvertrag / Satzung / Statut depending on legal form, Anmeldung, Musterprotokoll). Use `GET /companies/{eu_id}/documents/download` to obtain a presigned URL for any entry.",
             "items": {
@@ -3558,6 +3569,127 @@
           "reason"
         ],
         "title": "DataCoverageNote",
+        "type": "object"
+      },
+      "DisqualifiedOfficer": {
+        "description": "A current officer of the company who is currently disqualified.",
+        "properties": {
+          "disqualifications": {
+            "description": "Running disqualifications, most recent start first.",
+            "items": {
+              "$ref": "#/components/schemas/OfficerDisqualification"
+            },
+            "title": "Disqualifications",
+            "type": "array"
+          },
+          "disqualified_until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Latest end date among the officer's running disqualifications; `null` when one of them has no end date (`open_ended`).",
+            "title": "Disqualified Until"
+          },
+          "name": {
+            "description": "Officer name as on the company's officer record (see `management`).",
+            "title": "Name",
+            "type": "string"
+          },
+          "object": {
+            "const": "disqualified_officer",
+            "default": "disqualified_officer",
+            "description": "Discriminator. Always `disqualified_officer`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "open_ended": {
+            "default": false,
+            "description": "True when a running disqualification has no end date (sanctions).",
+            "title": "Open Ended",
+            "type": "boolean"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Officer role label as filed.",
+            "title": "Role"
+          },
+          "role_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stable machine-readable role code (as in `management`).",
+            "title": "Role Code"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "DisqualifiedOfficer",
+        "type": "object"
+      },
+      "DisqualifiedOfficersBlock": {
+        "description": "Current officers of a UK company who appear on the Companies House\nregister of disqualified directors with a disqualification running today.\n\nOfficers are matched to the register by the Companies House person number,\nnever by name. The register is a weekly full snapshot: a disqualification\nthat ends, or that Companies House removes, disappears with the next\nsnapshot (within 7 days). No address, date of birth, nationality, court or\ncase number is served. Source: Companies House. Contains public sector\ninformation licensed under the Open Government Licence v3.0.",
+        "properties": {
+          "attribution": {
+            "description": "Required attribution text.",
+            "title": "Attribution",
+            "type": "string"
+          },
+          "count": {
+            "description": "Number of distinct current officers currently disqualified.",
+            "title": "Count",
+            "type": "integer"
+          },
+          "data_as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Date of the Companies House disqualified-directors snapshot used.",
+            "title": "Data As Of"
+          },
+          "object": {
+            "const": "disqualified_officers",
+            "default": "disqualified_officers",
+            "description": "Discriminator. Always `disqualified_officers`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "officers": {
+            "items": {
+              "$ref": "#/components/schemas/DisqualifiedOfficer"
+            },
+            "title": "Officers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "attribution"
+        ],
+        "title": "DisqualifiedOfficersBlock",
         "type": "object"
       },
       "DocumentsCoverage": {
@@ -6703,6 +6835,87 @@
         ],
         "title": "NotificationType",
         "type": "string"
+      },
+      "OfficerDisqualification": {
+        "description": "One running disqualification of a UK officer, as the Companies House\nregister of disqualified directors lists it.",
+        "properties": {
+          "company_names": {
+            "description": "Names of the companies the conduct related to, as the register lists them (empty for sanctions).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Company Names",
+            "type": "array"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Last day of the disqualification; `null` when it has no end date (sanctions).",
+            "title": "End Date"
+          },
+          "object": {
+            "const": "officer_disqualification",
+            "default": "officer_disqualification",
+            "description": "Discriminator. Always `officer_disqualification`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Statutory basis as the register states it.",
+            "examples": [
+              "CDDA 1986 S7",
+              "SAMLA 2018 S3A"
+            ],
+            "title": "Section"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "First day of the disqualification.",
+            "title": "Start Date"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "order",
+                  "undertaking",
+                  "sanction"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`order` (a court disqualification order), `undertaking` (a disqualification undertaking accepted by the Secretary of State) or `sanction` (a director disqualification sanction under the Sanctions and Anti-Money Laundering Act 2018).",
+            "title": "Type"
+          }
+        },
+        "title": "OfficerDisqualification",
+        "type": "object"
       },
       "OrganizationRef": {
         "description": "Reference to another organisation (parent, subsidiary, shareholder org).",

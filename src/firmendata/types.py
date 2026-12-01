@@ -572,6 +572,15 @@ NotificationLanguage: TypeAlias = Literal['en', 'de']
 NotificationType: TypeAlias = Literal['webhook', 'email']
 
 
+class OfficerDisqualification(TypedDict):
+    company_names: NotRequired[list[str]]
+    end_date: NotRequired[str | None]
+    object: NotRequired[Literal['officer_disqualification']]
+    section: NotRequired[str | None]
+    start_date: NotRequired[str | None]
+    type: NotRequired[Literal['order', 'undertaking', 'sanction'] | None]
+
+
 class OrganizationRef(TypedDict):
     country_code: NotRequired[str | None]
     display_name: str
@@ -1478,6 +1487,24 @@ class ContactBlock(TypedDict):
     websites: NotRequired[list[WebsiteEntry]]
 
 
+class DisqualifiedOfficer(TypedDict):
+    disqualifications: NotRequired[list[OfficerDisqualification]]
+    disqualified_until: NotRequired[str | None]
+    name: str
+    object: NotRequired[Literal['disqualified_officer']]
+    open_ended: NotRequired[bool]
+    role: NotRequired[str | None]
+    role_code: NotRequired[str | None]
+
+
+class DisqualifiedOfficersBlock(TypedDict):
+    attribution: str
+    count: int
+    data_as_of: NotRequired[str | None]
+    object: NotRequired[Literal['disqualified_officers']]
+    officers: NotRequired[list[DisqualifiedOfficer]]
+
+
 class EmployeeHistoryBlock(TypedDict):
     object: NotRequired[Literal['employee_history']]
     series: NotRequired[list[EmployeeYear]]
@@ -1745,6 +1772,7 @@ class CompanyDetail(TypedDict):
     country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     data_coverage: NotRequired[list[DataCoverageNote] | None]
     display_name: str
+    disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
     documents: NotRequired[list[CompanyDocument]]
     elf_code: NotRequired[str | None]
     es_register: NotRequired[EsRegisterBlock | None]
