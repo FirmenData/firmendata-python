@@ -232,11 +232,14 @@ class AsyncFirmenData(_BaseClient):
             years: int | None = None,
             scope: Sequence[Literal["entity", "group"]] | None = None,
             year: int | None = None,
+            fetch_realtime: bool = False,
+            timeout: float | None = None,
     ) -> CompanyFinancials:
         """Multi-year financial statements. See the sync client.
 
         ``scope`` selects full entity/group histories in ``history.by_scope`` (default both).
         ``year`` selects one fiscal year (1900–2100); combining it with ``years`` returns 422.
+        ``fetch_realtime=True`` checks for new annual accounts first (20 credits).
 
         A German id without its register-number suffix or branch-court part is accepted
         when it identifies exactly one company; otherwise ``AmbiguousCompanyIdError``
@@ -244,7 +247,12 @@ class AsyncFirmenData(_BaseClient):
         """
         return await self._request(
             "GET", f"/v1/companies/{_segment(eu_id)}/financials",
-            params=_financial_params(details, include_line_items, years, scope, year),
+            params={
+                **_financial_params(details, include_line_items, years, scope, year),
+                # Sent only when set, so ordinary calls keep their exact query string.
+                "fetch_realtime": True if fetch_realtime else None,
+            },
+            timeout=timeout,
         )
 
     async def get_shareholders(
