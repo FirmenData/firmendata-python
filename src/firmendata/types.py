@@ -487,6 +487,258 @@ InsolvencyCategory: TypeAlias = Literal[
 ]
 
 
+Jurisdiction: TypeAlias = Literal[
+    'AD',
+    'AE',
+    'AF',
+    'AG',
+    'AI',
+    'AL',
+    'AM',
+    'AO',
+    'AQ',
+    'AR',
+    'AS',
+    'AT',
+    'AU',
+    'AW',
+    'AX',
+    'AZ',
+    'BA',
+    'BB',
+    'BD',
+    'BE',
+    'BF',
+    'BG',
+    'BH',
+    'BI',
+    'BJ',
+    'BL',
+    'BM',
+    'BN',
+    'BO',
+    'BQ',
+    'BR',
+    'BS',
+    'BT',
+    'BV',
+    'BW',
+    'BY',
+    'BZ',
+    'CA',
+    'CC',
+    'CD',
+    'CF',
+    'CG',
+    'CH',
+    'CI',
+    'CK',
+    'CL',
+    'CM',
+    'CN',
+    'CO',
+    'CR',
+    'CU',
+    'CV',
+    'CW',
+    'CX',
+    'CY',
+    'CZ',
+    'DE',
+    'DJ',
+    'DK',
+    'DM',
+    'DO',
+    'DZ',
+    'EC',
+    'EE',
+    'EG',
+    'EH',
+    'ER',
+    'ES',
+    'ET',
+    'FI',
+    'FJ',
+    'FK',
+    'FM',
+    'FO',
+    'FR',
+    'GA',
+    'GD',
+    'GE',
+    'GF',
+    'GG',
+    'GH',
+    'GI',
+    'GL',
+    'GM',
+    'GN',
+    'GP',
+    'GQ',
+    'GR',
+    'GS',
+    'GT',
+    'GU',
+    'GW',
+    'GY',
+    'HK',
+    'HM',
+    'HN',
+    'HR',
+    'HT',
+    'HU',
+    'ID',
+    'IE',
+    'IL',
+    'IM',
+    'IN',
+    'IO',
+    'IQ',
+    'IR',
+    'IS',
+    'IT',
+    'JE',
+    'JM',
+    'JO',
+    'JP',
+    'KE',
+    'KG',
+    'KH',
+    'KI',
+    'KM',
+    'KN',
+    'KP',
+    'KR',
+    'KW',
+    'KY',
+    'KZ',
+    'LA',
+    'LB',
+    'LC',
+    'LI',
+    'LK',
+    'LR',
+    'LS',
+    'LT',
+    'LU',
+    'LV',
+    'LY',
+    'MA',
+    'MC',
+    'MD',
+    'ME',
+    'MF',
+    'MG',
+    'MH',
+    'MK',
+    'ML',
+    'MM',
+    'MN',
+    'MO',
+    'MP',
+    'MQ',
+    'MR',
+    'MS',
+    'MT',
+    'MU',
+    'MV',
+    'MW',
+    'MX',
+    'MY',
+    'MZ',
+    'NA',
+    'NC',
+    'NE',
+    'NF',
+    'NG',
+    'NI',
+    'NL',
+    'NO',
+    'NP',
+    'NR',
+    'NU',
+    'NZ',
+    'OM',
+    'PA',
+    'PE',
+    'PF',
+    'PG',
+    'PH',
+    'PK',
+    'PL',
+    'PM',
+    'PN',
+    'PR',
+    'PS',
+    'PT',
+    'PW',
+    'PY',
+    'QA',
+    'RE',
+    'RO',
+    'RS',
+    'RU',
+    'RW',
+    'SA',
+    'SB',
+    'SC',
+    'SD',
+    'SE',
+    'SG',
+    'SH',
+    'SI',
+    'SJ',
+    'SK',
+    'SL',
+    'SM',
+    'SN',
+    'SO',
+    'SR',
+    'SS',
+    'ST',
+    'SV',
+    'SX',
+    'SY',
+    'SZ',
+    'TC',
+    'TD',
+    'TF',
+    'TG',
+    'TH',
+    'TJ',
+    'TK',
+    'TL',
+    'TM',
+    'TN',
+    'TO',
+    'TR',
+    'TT',
+    'TV',
+    'TW',
+    'TZ',
+    'UA',
+    'UG',
+    'UM',
+    'US',
+    'UY',
+    'UZ',
+    'VA',
+    'VC',
+    'VE',
+    'VG',
+    'VI',
+    'VN',
+    'VU',
+    'WF',
+    'WS',
+    'YE',
+    'YT',
+    'ZA',
+    'ZM',
+    'ZW',
+]
+
+
 class LegalFormEntry(TypedDict):
     entry_date: NotRequired[str | None]
     entry_number: NotRequired[int | None]
@@ -572,6 +824,15 @@ NotificationLanguage: TypeAlias = Literal['en', 'de']
 NotificationType: TypeAlias = Literal['webhook', 'email']
 
 
+class OfficerDisqualification(TypedDict):
+    company_names: NotRequired[list[str]]
+    end_date: NotRequired[str | None]
+    object: NotRequired[Literal['officer_disqualification']]
+    section: NotRequired[str | None]
+    start_date: NotRequired[str | None]
+    type: NotRequired[Literal['order', 'undertaking', 'sanction'] | None]
+
+
 class OrganizationRef(TypedDict):
     country_code: NotRequired[str | None]
     display_name: str
@@ -592,6 +853,40 @@ class PaginationInfo(TypedDict):
     previous_cursor: NotRequired[str | None]
     total_approx: NotRequired[int | None]
     total_is_capped: NotRequired[bool]
+
+
+class PaymentPracticeReport(TypedDict):
+    average_days_to_pay: NotRequired[int | None]
+    e_invoicing_offered: NotRequired[bool | None]
+    filing_date: str
+    longest_standard_payment_period_days: NotRequired[int | None]
+    maximum_contractual_payment_period_days: NotRequired[int | None]
+    object: NotRequired[Literal['payment_practice_report']]
+    participates_in_payment_codes: NotRequired[str | None]
+    payments_made: bool
+    pct_not_paid_due_to_dispute: NotRequired[int | None]
+    pct_not_paid_within_terms: NotRequired[int | None]
+    pct_paid_31_to_60_days: NotRequired[int | None]
+    pct_paid_over_60_days: NotRequired[int | None]
+    pct_paid_within_30_days: NotRequired[int | None]
+    period_end: str
+    period_start: str
+    qualifying_contracts: bool
+    report_id: int
+    report_url: str
+    shortest_standard_payment_period_days: NotRequired[int | None]
+    standard_payment_terms: NotRequired[str | None]
+    supply_chain_finance_offered: NotRequired[bool | None]
+
+
+class PaymentPracticesBlock(TypedDict):
+    attribution: str
+    data_as_of: NotRequired[str | None]
+    latest: PaymentPracticeReport
+    object: NotRequired[Literal['payment_practices']]
+    report_count: int
+    reports: NotRequired[list[PaymentPracticeReport]]
+    source_url: str
 
 
 class Person(TypedDict):
@@ -661,6 +956,16 @@ class Problem(TypedDict):
     status: int
     title: str
     type: str
+
+
+class ProcurementNotice(TypedDict):
+    contract_type: str | None
+    date: str | None
+    object: NotRequired[Literal['procurement_notice']]
+    publication_number: str
+    role: Literal['buyer', 'winner']
+    title: str | None
+    url: str
 
 
 class PurposeEntry(TypedDict):
@@ -1185,27 +1490,16 @@ class UboNode(TypedDict):
     ]
 
 
-class UkFilingStatusBlock(TypedDict):
-    accounting_reference_day: NotRequired[int | None]
-    accounting_reference_month: NotRequired[int | None]
-    accounts_category: NotRequired[str | None]
-    accounts_last_made_up_to: NotRequired[str | None]
-    accounts_next_due: NotRequired[str | None]
-    accounts_overdue: NotRequired[bool | None]
-    charges_outstanding: NotRequired[int | None]
-    charges_part_satisfied: NotRequired[int | None]
-    charges_satisfied: NotRequired[int | None]
-    charges_total: NotRequired[int | None]
-    confirmation_statement_last_made_up_to: NotRequired[str | None]
-    confirmation_statement_next_due: NotRequired[str | None]
-    confirmation_statement_overdue: NotRequired[bool | None]
-    country_of_origin: NotRequired[str | None]
-    data_as_of: NotRequired[str | None]
-    dormant: NotRequired[bool | None]
-    general_partners: NotRequired[int | None]
-    limited_partners: NotRequired[int | None]
-    object: NotRequired[Literal['uk_filing_status']]
-    registered_office_country: NotRequired[str | None]
+class UkJurisdiction(TypedDict):
+    code: NotRequired[str | None]
+    name: str
+
+
+class VatCheck(TypedDict):
+    checked_at: str | None
+    name_and_address_confirmed: bool
+    object: NotRequired[Literal['vat_check']]
+    valid: bool | None
 
 
 class WebhookTestAttempt(TypedDict):
@@ -1444,6 +1738,24 @@ class ContactBlock(TypedDict):
     websites: NotRequired[list[WebsiteEntry]]
 
 
+class DisqualifiedOfficer(TypedDict):
+    disqualifications: NotRequired[list[OfficerDisqualification]]
+    disqualified_until: NotRequired[str | None]
+    name: str
+    object: NotRequired[Literal['disqualified_officer']]
+    open_ended: NotRequired[bool]
+    role: NotRequired[str | None]
+    role_code: NotRequired[str | None]
+
+
+class DisqualifiedOfficersBlock(TypedDict):
+    attribution: str
+    count: int
+    data_as_of: NotRequired[str | None]
+    object: NotRequired[Literal['disqualified_officers']]
+    officers: NotRequired[list[DisqualifiedOfficer]]
+
+
 class EmployeeHistoryBlock(TypedDict):
     object: NotRequired[Literal['employee_history']]
     series: NotRequired[list[EmployeeYear]]
@@ -1675,6 +1987,30 @@ class UboReport(TypedDict):
     potential_beneficial_owners: NotRequired[list[PotentialBeneficialOwner]]
 
 
+class UkFilingStatusBlock(TypedDict):
+    accounting_reference_day: NotRequired[int | None]
+    accounting_reference_month: NotRequired[int | None]
+    accounts_category: NotRequired[str | None]
+    accounts_last_made_up_to: NotRequired[str | None]
+    accounts_next_due: NotRequired[str | None]
+    accounts_overdue: NotRequired[bool | None]
+    charges_outstanding: NotRequired[int | None]
+    charges_part_satisfied: NotRequired[int | None]
+    charges_satisfied: NotRequired[int | None]
+    charges_total: NotRequired[int | None]
+    confirmation_statement_last_made_up_to: NotRequired[str | None]
+    confirmation_statement_next_due: NotRequired[str | None]
+    confirmation_statement_overdue: NotRequired[bool | None]
+    country_of_origin: NotRequired[str | None]
+    data_as_of: NotRequired[str | None]
+    dormant: NotRequired[bool | None]
+    general_partners: NotRequired[int | None]
+    jurisdiction: NotRequired[UkJurisdiction | None]
+    limited_partners: NotRequired[int | None]
+    object: NotRequired[Literal['uk_filing_status']]
+    registered_office_country: NotRequired[str | None]
+
+
 class CharityBlock(TypedDict):
     activities: NotRequired[str | None]
     areas_of_operation: NotRequired[list[CharityAreaOfOperation]]
@@ -1703,6 +2039,8 @@ class CompanyDetail(TypedDict):
     address: NotRequired[Address | None]
     ai_insights: NotRequired[AiInsightsBlock | None]
     attribution: NotRequired[str | None]
+    auditors: NotRequired[list[Member]]
+    authorised_signatories: NotRequired[list[Member]]
     business_info: NotRequired[BusinessBlock | None]
     business_purpose: NotRequired[str | None]
     charity: NotRequired[CharityBlock | None]
@@ -1711,6 +2049,7 @@ class CompanyDetail(TypedDict):
     country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
     data_coverage: NotRequired[list[DataCoverageNote] | None]
     display_name: str
+    disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
     documents: NotRequired[list[CompanyDocument]]
     elf_code: NotRequired[str | None]
     es_register: NotRequired[EsRegisterBlock | None]
@@ -1735,7 +2074,9 @@ class CompanyDetail(TypedDict):
     lei_graph: NotRequired[LeiGraphBlock | None]
     management: NotRequired[list[Member]]
     object: NotRequired[Literal['company']]
+    payment_practices: NotRequired[PaymentPracticesBlock | None]
     previous_registration: NotRequired[PreviousRegistration | None]
+    procurement_notices: NotRequired[list[ProcurementNotice]]
     register_canton: NotRequired[str | None]
     register_court: NotRequired[str | None]
     register_number: NotRequired[int | None]
@@ -1745,6 +2086,7 @@ class CompanyDetail(TypedDict):
     uid: NotRequired[str | None]
     uk_filing_status: NotRequired[UkFilingStatusBlock | None]
     ust_id_nr: NotRequired[str | None]
+    vat_check: NotRequired[VatCheck | None]
     vat_verification_source: NotRequired[
         Literal['vies', 'uid_register', 'revenue_htb'] | None
     ]
