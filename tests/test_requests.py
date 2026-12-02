@@ -271,6 +271,25 @@ async def test_financials_year_and_years_validation_is_left_to_server(make_clien
     assert exc.value.errors[0]["param"] == "year"
 
 
+async def test_financials_fetch_realtime_is_sent_only_when_true(make_client):
+    seen = []
+
+    def handler(request):
+        assert request.url.path == "/v1/companies/DE1/financials"
+        seen.append(request.url.params.multi_items())
+        return httpx.Response(200, json={})
+
+    client = make_client(handler)
+    await call(client, "get_financials", "DE1", fetch_realtime=False)
+    await call(client, "get_financials", "DE1", fetch_realtime=True)
+    await call(client, "get_financials", "DE1", details=False, fetch_realtime=True)
+    assert seen == [
+        [],
+        [("fetch_realtime", "true")],
+        [("details", "false"), ("fetch_realtime", "true")],
+    ]
+
+
 async def test_include_line_items_is_deprecated_and_maps_to_details(make_client):
     seen = []
 
@@ -295,6 +314,7 @@ LIVE_CALLS = [
     ("get_shareholders", {"fetch_realtime": True}),
     ("get_ubo", {"fetch_realtime": True}),
     ("get_history", {"fetch_realtime": True}),
+    ("get_financials", {"fetch_realtime": True}),
     ("list_documents", {}),
     ("download_document", {"file_type": "shareholder_list"}),
 ]

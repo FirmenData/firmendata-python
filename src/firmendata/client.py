@@ -187,8 +187,8 @@ class FirmenData(_BaseClient):
     ) -> AutocompleteResponse:
         """Company-name suggestions for a search box.
 
-        ``country`` restricts suggestions to DE, CH or AT; omit it to search
-        all countries.
+        ``country`` restricts suggestions to one country's register (see
+        :data:`~firmendata.types.Country`); omit it to search all countries.
 
         Free and callable without an API key — the one endpoint that is.
         Keyless calls are rate limited by address; supplying a key raises
@@ -280,6 +280,8 @@ class FirmenData(_BaseClient):
             years: int | None = None,
             scope: Sequence[Literal["entity", "group"]] | None = None,
             year: int | None = None,
+            fetch_realtime: bool = False,
+            timeout: float | None = None,
     ) -> CompanyFinancials:
         """Multi-year financial statements.
 
@@ -299,13 +301,25 @@ class FirmenData(_BaseClient):
         ``scope`` selects full entity/group histories in ``history.by_scope`` (default both).
         ``year`` selects one fiscal year (1900–2100); combining it with ``years`` returns 422.
 
+        ``fetch_realtime=True`` first checks for new annual accounts — German
+        filings via the register, or Companies House accounts for UK companies —
+        and costs 20 credits instead of 5. A company already checked today (UTC)
+        is answered from that check. Other companies ignore the flag. A live,
+        billed call: never retried once it may have reached the server, and it
+        waits at least 150 seconds unless ``timeout`` is given.
+
         A German id without its register-number suffix or branch-court part is accepted
         when it identifies exactly one company; otherwise ``AmbiguousCompanyIdError``
         lists the candidates.
         """
         return self._request(
             "GET", f"/v1/companies/{_segment(eu_id)}/financials",
-            params=_financial_params(details, include_line_items, years, scope, year),
+            params={
+                **_financial_params(details, include_line_items, years, scope, year),
+                # Sent only when set, so ordinary calls keep their exact query string.
+                "fetch_realtime": True if fetch_realtime else None,
+            },
+            timeout=timeout,
         )
 
     def get_shareholders(

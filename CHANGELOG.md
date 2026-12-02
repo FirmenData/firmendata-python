@@ -1,5 +1,76 @@
 # Changelog
 
+## 1.5.0
+
+Regenerated from the updated API contract. **Additive, non-breaking.**
+
+**Coverage and fields**
+
+- UK (GB) companies from Companies House. Search hits, autocomplete hits,
+  feed companies and company profiles carry `company_number`; UK legal forms
+  (including charity forms) and UK insolvency categories (`Administration`,
+  `Winding-up order`, …) are in the vocabularies. Company profiles add
+  `uk_filing_status`, `charity`, `payment_practices` and
+  `disqualified_officers`. Beneficial owners carry `share_band` and
+  `control_types`; ownership edges carry `share_band`.
+- Types for the upcoming Irish (`country="IE"`, register type `IE-CRO`) and
+  Spanish (`country="ES"`, register type `ES-RM`) coverage, with their legal
+  forms; these countries are not yet available through the API. Company profiles add
+  `ie_filing_status` and `es_register`, and `data_coverage` lists the data
+  areas a register does not publish, with the reason. For these companies
+  `get_financials()` returns `coverage` instead of figures and is not charged.
+- Company profiles include `attribution` (display it wherever you show the
+  data), `founded_at`, `vat_check` (the latest EU VIES check of the VAT
+  number), `vat_verified` with `vat_verified_at` and
+  `vat_verification_source`, `authorised_signatories` (Prokura,
+  Zeichnungsberechtigte), `auditors` (statutory auditors where the register
+  names one) and `procurement_notices` (EU public procurement notices naming
+  the company as buyer or winner).
+- People carry `birth_year`, `birth_month`, `display_name` and `title_after`;
+  `date_of_birth` is set only for full dates. Previous registrations include
+  `name` and `original_founded_at`.
+- History board changes carry a departure `reason`: `dissolution` when the
+  member held office until the company was dissolved.
+
+**Search and feeds**
+
+- New `jurisdiction` search filter: the home jurisdiction of UK companies
+  incorporated outside the UK, as ISO country codes (`JE`, `KY`, `US`, …);
+  country names are accepted too. Any value restricts results to those
+  companies.
+- New `company_name_match` (`"words"`, the default, or `"prefix"`).
+  `company_name` now matches by words and ranks by relevance: a name matches
+  when it starts with the query or contains every query word, and legal forms
+  in the query are ignored. Pass `company_name_match="prefix"` for a
+  prefix-only match.
+- `q` tries looser name rewrites when no other reading finds anything.
+- The insolvency feed accepts the UK proceeding names in `category` for
+  `country="GB"`; `register_court` does not apply to UK companies.
+
+**Financials**
+
+- `get_financials()` takes `fetch_realtime` on both clients. With
+  `fetch_realtime=True` the API first checks for new annual accounts — German
+  filings via the register, or Companies House accounts for UK companies — and
+  the call costs 20 credits instead of 5. Other companies ignore the flag at
+  no surcharge. Like every live call it waits at least 150 seconds, takes a
+  per-call `timeout`, and is never retried once it may have reached the
+  server.
+
+**Live fetches**
+
+- Live fetches use one register check per company per day: a German
+  register-file or financials fetch for a company already checked today (UTC)
+  is answered from that check, at the realtime price, without a new register
+  request.
+- A live German register-file or financials fetch that exceeds its time limit
+  of about 75 seconds returns stored data with `realtime_fetching_status`
+  `platform_unavailable` while the fetch finishes in the background; a retry
+  a minute later usually returns the new data. While a register court is
+  failing repeatedly, live fetches against it are skipped for a few minutes.
+- `fetch_realtime` on `get_company()` and `get_history()` also refreshes UK
+  companies from Companies House.
+
 ## 1.4.0
 
 Regenerated from the updated API contract. **Additive, non-breaking.**

@@ -172,6 +172,11 @@ both_scopes = fd.get_financials(eu_id, scope=["entity", "group"], year=2025)
 `include_line_items` from earlier versions still works but is deprecated: it
 emits a `DeprecationWarning` and is sent as `details`.
 
+`fetch_realtime=True` checks for new annual accounts before answering —
+German filings via the register, or Companies House accounts for UK
+companies — and costs 20 credits instead of 5. A company already checked today
+(UTC) is answered from that check. See [Realtime calls](#realtime-calls).
+
 `employee_history` and the underlying `financial_publications` are always
 included; `relationships["subsidiaries"]` lists the first 25, with
 `subsidiaries_total` for the count.
@@ -264,7 +269,8 @@ print(ubo["coverage"]["status"], ubo["beneficial_owners"])
 ## Realtime calls
 
 Calls with `fetch_realtime=True` (`autocomplete`, `search`, `get_company`,
-`get_shareholders`, `get_ubo`, `get_history`, `download_document`),
+`get_financials`, `get_shareholders`, `get_ubo`, `get_history`,
+`download_document`),
 `list_documents` and every `download_document` reach the registers live.
 Realtime calls cost more credits (see
 [pricing](https://firmendata.com/en/plans)) and can take up to about two
