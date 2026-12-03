@@ -36,7 +36,7 @@ class ArticlesEntry(TypedDict):
 
 class AutocompleteHit(TypedDict):
     company_number: NotRequired[str | None]
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
     display_name: str
     eu_id: str
     legal_name: str
@@ -222,7 +222,7 @@ CompanyNameMatch: TypeAlias = Literal['words', 'prefix']
 CompanySize: TypeAlias = Literal['kleinst', 'klein', 'mittelgross']
 
 
-Country: TypeAlias = Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+Country: TypeAlias = Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
 
 
 class CreditBalance(TypedDict):
@@ -276,6 +276,7 @@ class EsRegisterBlock(TypedDict):
             'dissolved',
             'extinct',
             'absorbed',
+            'moved',
             'closed_dormant',
             'closed_nif_revoked',
             'closed_insolvency',
@@ -296,7 +297,7 @@ class EuSmeDeclaration(TypedDict):
 class FeedCompany(TypedDict):
     city: NotRequired[str | None]
     company_number: NotRequired[str | None]
-    country: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+    country: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
     eu_id: NotRequired[str | None]
     legal_form: NotRequired[str | None]
     nace_code: NotRequired[str | None]
@@ -748,7 +749,7 @@ class LegalFormEntry(TypedDict):
 
 
 LegalStatus: TypeAlias = Literal[
-    'active', 'in_liquidation', 'insolvent', 'dissolved', 'deleted'
+    'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
 ]
 
 
@@ -1119,6 +1120,89 @@ Rechtsform: TypeAlias = Literal[
     'Fondo de Pensiones',
     'Unión Temporal de Empresas',
     'Otra forma (ES)',
+    'Spółka z ograniczoną odpowiedzialnością',
+    'Spółka akcyjna',
+    'Prosta spółka akcyjna',
+    'Spółka komandytowa',
+    'Spółka komandytowo-akcyjna',
+    'Spółka jawna',
+    'Spółka partnerska',
+    'Spółka europejska',
+    'Spółdzielnia',
+    'Przedsiębiorstwo państwowe',
+    'Oddział przedsiębiorcy zagranicznego',
+    'Oddział zagr. zakładu ubezpieczeń',
+    'Oddział zagr. zakładu reasekuracji',
+    'Towarzystwo ubezpieczeń wzajemnych',
+    'Towarzystwo reasekuracji wzajemnej',
+    'Instytut badawczy',
+    'Europejskie zgrupowanie (EZIG)',
+    'Fundacja',
+    'Stowarzyszenie',
+    'Związek stowarzyszeń',
+    'Związek zawodowy',
+    'Organizacja pracodawców',
+    'Izba gospodarcza',
+    'Cech lub izba rzemieślnicza',
+    'Samorząd gospodarczy',
+    'Samorząd zawodowy',
+    'Stowarzyszenie kultury fizycznej',
+    'Klub sportowy',
+    'Związek sportowy',
+    'Samodzielny publiczny ZOZ',
+    'Kółko rolnicze',
+    'Organizacja rolników',
+    'Inna forma (PL)',
+    'Společnost s ručením omezeným',
+    'Akciová společnost',
+    'Veřejná obchodní společnost',
+    'Komanditní společnost',
+    'Evropská společnost',
+    'Družstvo',
+    'Evropská družstevní společnost',
+    'Evropské hospodářské zájmové sdružení',
+    'Odštěpný závod zahr. právnické osoby',
+    'Odštěpný závod',
+    'Státní podnik',
+    'Národní podnik',
+    'Společný podnik',
+    'Příspěvková organizace',
+    'Zdravotní pojišťovna',
+    'Komoditní burza',
+    'Garanční fond obchodníků s CP',
+    'Státní fond ze zákona',
+    'Správa železnic, státní organizace',
+    'Česká tisková kancelář',
+    'Právnická osoba zřízená zvl. zákonem',
+    'Obec',
+    'Samostatná drobná provozovna',
+    'Podnik sdružení',
+    'Podnik politické strany',
+    'Spolek',
+    'Pobočný spolek',
+    'Zahraniční pobočný spolek',
+    'Občanské sdružení',
+    'Společenství vlastníků jednotek',
+    'Nadace',
+    'Nadační fond',
+    'Organizační složka zahr. nadace',
+    'Org. složka zahr. nadačního fondu',
+    'Ústav',
+    'Obecně prospěšná společnost',
+    'Svěřenský fond',
+    'Zahraniční svěřenský fond',
+    'Odborová organizace',
+    'Mezinárodní odborová organizace',
+    'Pobočná odborová organizace',
+    'Organizace zaměstnavatelů',
+    'Komora (hospodářská, agrární)',
+    'Zájmové sdružení právnických osob',
+    'Zájmové sdružení PO (zapsané v OR)',
+    'Zájmové sdružení',
+    'Mezinárodní nevládní organizace',
+    'Org. jednotka mez. nevládní organizace',
+    'Zvláštní org. pro zastoupení zájmů ČR',
+    'Jiná forma (CZ)',
 ]
 
 
@@ -1277,8 +1361,27 @@ RegisterCourt: TypeAlias = Literal[
 ]
 
 
+class RegisterIndustry(TypedDict):
+    classification: NotRequired[str]
+    code: str
+    source: Literal['declared', 'derived']
+    title: str
+
+
 RegisterType: TypeAlias = Literal[
-    'HRA', 'HRB', 'GnR', 'PR', 'VR', 'GsR', 'CH-HR', 'AT-FB', 'GB-CR', 'IE-CRO', 'ES-RM'
+    'HRA',
+    'HRB',
+    'GnR',
+    'PR',
+    'VR',
+    'GsR',
+    'CH-HR',
+    'AT-FB',
+    'GB-CR',
+    'IE-CRO',
+    'ES-RM',
+    'PL-KRS',
+    'CZ-VR',
 ]
 
 
@@ -1305,7 +1408,7 @@ class RelationshipsBlock(TypedDict):
 class SearchHit(TypedDict):
     address: NotRequired[Address | None]
     company_number: NotRequired[str | None]
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
     cpv_award_codes: NotRequired[list[str]]
     display_name: str
     employee_count: NotRequired[int | None]
@@ -1316,7 +1419,9 @@ class SearchHit(TypedDict):
     is_branch: NotRequired[bool]
     legal_name: str
     legal_status: NotRequired[
-        Literal['active', 'in_liquidation', 'insolvent', 'dissolved', 'deleted']
+        Literal[
+            'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
+        ]
     ]
     object: NotRequired[Literal['search_hit']]
     profit: NotRequired[float | None]
@@ -1532,6 +1637,7 @@ class Wz2025Score(TypedDict):
     description: NotRequired[str | None]
     object: NotRequired[Literal['wz_2025_score']]
     other_classifications: NotRequired[list[ClassificationRepresentation]]
+    register_industry: NotRequired[RegisterIndustry | None]
     score: NotRequired[float | None]
     section: NotRequired[str | None]
     source_classification: NotRequired[
@@ -1704,7 +1810,7 @@ class CompanyDocumentDownload(TypedDict):
 
 
 class CompanyDocumentList(TypedDict):
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
     eu_id: str
@@ -2046,7 +2152,7 @@ class CompanyDetail(TypedDict):
     charity: NotRequired[CharityBlock | None]
     company_number: NotRequired[str | None]
     contact: ContactBlock
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES']
+    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
     data_coverage: NotRequired[list[DataCoverageNote] | None]
     display_name: str
     disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
@@ -2069,7 +2175,9 @@ class CompanyDetail(TypedDict):
     legal_form: NotRequired[str | None]
     legal_name: NotRequired[str | None]
     legal_status: NotRequired[
-        Literal['active', 'in_liquidation', 'insolvent', 'dissolved', 'deleted']
+        Literal[
+            'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
+        ]
     ]
     lei_graph: NotRequired[LeiGraphBlock | None]
     management: NotRequired[list[Member]]

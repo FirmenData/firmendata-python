@@ -213,7 +213,7 @@ class FirmenData(_BaseClient):
     def search(
             self, *, timeout: float | None = None, **filters: Unpack[SearchFilters],
     ) -> SearchResponse:
-        """Advanced search over the German, Swiss and Austrian commercial registers.
+        """Advanced search over the supported company registers (DE, AT, CH, GB, IE, ES, PL, CZ).
 
         Every filter is optional. Different filters combine with AND;
         ``city``, ``bundesland`` and ``canton`` form one OR location filter.
