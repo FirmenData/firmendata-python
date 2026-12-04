@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.6.0 (2026-12-04)
+
+Regenerated from the updated API contract. Additive, non-breaking.
+
+**Ireland, Spain and Czechia**
+
+- Irish (`IE`, register type `IE-CRO`), Spanish (`ES`, `ES-RM`) and Czech
+  (`CZ`, `CZ-VR`) companies are now available through the API: search,
+  autocomplete, company profiles and the feeds accept and return them.
+  `Country`, `country_code` and `RegisterType` carry `CZ` and `CZ-VR`, and
+  `rechtsform` adds the Czech legal forms (for example
+  `'Společnost s ručením omezeným'`, `'Akciová společnost'`).
+- Company profiles include `cz_register` for Czech companies: identification
+  number (IČO), register part, file number and court, registration and
+  deletion dates, objects of business, activity codes and the employee size
+  class.
+- For Irish companies, `industry_categorization.wz_2025_codes` entries carry
+  `register_industry`: the register's own NACE Rev. 2 class (`code`, `title`,
+  `source` — `declared` or `derived`).
+- `es_register.status_kind` adds `moved` (seat moved to another province);
+  `register_status_date` is then the first publication for the new register
+  sheet.
+- Legal status events list the Irish, Spanish and Czech registers and
+  gazettes among their `sources`.
+
+**Legal status**
+
+- `legal_status` adds `inactive`: the register shows the company as closed or
+  dormant without a deletion, and the company can be reopened. It appears on
+  company profiles, search hits and feed companies, and as a `legal_status`
+  search filter value. Code that switches exhaustively over `legal_status`
+  should handle the new value.
+
+**Shareholders**
+
+- Shareholder rows carry `source`: `gesellschafterliste` (the default) or
+  `register` for the partners of a KG read from the commercial register, with
+  their `role` (limited or general partner).
+
 ## 1.5.0
 
 Regenerated from the updated API contract. **Additive, non-breaking.**
