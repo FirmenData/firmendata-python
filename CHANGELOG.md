@@ -19,12 +19,6 @@ Regenerated from the updated API contract. Additive, non-breaking.
 - Legal status events can name the Latvian register (`urlv`) among their
   `sources`.
 
-**Upcoming coverage**
-
-- The vocabularies also list `BE` / `BE-KBO` and `DK` / `DK-CVR` with their
-  legal forms, company profiles carry a `be_register` type, and legal status
-  `sources` add `kbo`. These countries are not yet available through the API.
-
 ## 1.6.0 (2026-12-04)
 
 Regenerated from the updated API contract. Additive, non-breaking.
