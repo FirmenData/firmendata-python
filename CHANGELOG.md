@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.7.0 (2026-12-05)
+
+Regenerated from the updated API contract. Additive, non-breaking.
+
+**Latvia**
+
+- Latvian companies (`LV`, register type `LV-UR`) are now available through
+  the API: search, autocomplete, company profiles and the feeds accept and
+  return them. `Country`, `country_code` and `RegisterType` carry `LV` and
+  `LV-UR`, and `rechtsform` adds the Latvian legal forms (for example
+  `'Sabiedrība ar ierobežotu atbildību'`, `'Akciju sabiedrība'`).
+- Company profiles include `lv_register` for Latvian companies: registration
+  number, SEPA creditor identifier, legal form and its code, status and its
+  date, registration and removal dates, how a deleted company ended
+  (`liquidated` or `reorganised`), capital and former names.
+  `company_number` carries the Latvian registration number.
+- Legal status events can name the Latvian register (`urlv`) among their
+  `sources`.
+
 ## 1.6.0 (2026-12-04)
 
 Regenerated from the updated API contract. Additive, non-breaking.

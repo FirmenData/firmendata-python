@@ -2,7 +2,7 @@
 
 Official Python client for the [firmendata](https://firmendata.com) API — company
 data from the public registers of Germany, Austria, Switzerland, the UK,
-Ireland, Spain and Czechia: register search, parsed annual financial statements, company profiles,
+Ireland, Spain, Czechia and Latvia: register search, parsed annual financial statements, company profiles,
 register documents, and ownership chains for KYC.
 
 [![PyPI](https://img.shields.io/pypi/v/firmendata)](https://pypi.org/project/firmendata/)
@@ -24,8 +24,8 @@ for hit in FirmenData().autocomplete("siemens")["data"]:
     print(hit["eu_id"], hit["display_name"])
 ```
 
-Optionally pass `country="DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"` or
-`"CZ"` to restrict autocomplete to one country; omitting it searches all
+Optionally pass `country="DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"`, `"CZ"`
+or `"LV"` to restrict autocomplete to one country; omitting it searches all
 countries.
 
 Keyless calls are rate limited, modestly and by address — enough to try the
@@ -90,17 +90,18 @@ register court, federal state, city, industry, founding date, size, web
 presence, connected person or EU public-procurement role; see the
 [filter reference](https://api.firmendata.com/v1/docs#tag/Search).
 
-Use `country="DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"` or `"CZ"` for a single
-country, `register_type` (for example `"IE-CRO"`, `"ES-RM"` or `"CZ-VR"`) for
+Use `country="DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"`, `"CZ"` or `"LV"` for a
+single country, `register_type` (for example `"IE-CRO"`, `"ES-RM"`, `"CZ-VR"` or `"LV-UR"`) for
 a single register, and `canton=["ZH", "BE"]` for Swiss cantons; `bundesland` also takes the Austrian
 states (`"Wien"`, `"Tirol"`, …). `rechtsform` includes Swiss and Austrian
 forms such as `"AG (CH)"`, `"GmbH (CH)"` and `"GmbH (AT)"`, and
 `register_court` the Austrian Firmenbuch courts (`"Handelsgericht Wien"`, …).
-Irish, Spanish and Czech legal forms are accepted as well, such as
-`"PLC (IE)"`, `"Sociedad Limitada"` or `"Společnost s ručením omezeným"`.
+Irish, Spanish, Czech and Latvian legal forms are accepted as well, such as
+`"PLC (IE)"`, `"Sociedad Limitada"`, `"Společnost s ručením omezeným"` or
+`"Sabiedrība ar ierobežotu atbildību"`.
 `sort="name"` defaults to ascending. Search and autocomplete hits include
 `registered_seat`; company profiles, search and autocomplete hits include
-`country_code` (`"DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"` or `"CZ"`).
+`country_code` (`"DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"`, `"CZ"` or `"LV"`).
 
 > **Filtering on size? Use `total_assets`, not `revenue`.** Small and
 > medium-sized German companies file abridged accounts — a balance sheet, but

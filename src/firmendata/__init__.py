@@ -1,5 +1,5 @@
 """Official Python client for the firmendata API: company data from Germany, Austria,
-Switzerland, the UK, Ireland, Spain and Czechia.
+Switzerland, the UK, Ireland, Spain, Czechia and Latvia.
 
 Autocomplete is free and needs no API key::
 
