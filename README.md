@@ -36,14 +36,20 @@ does this for you (see [Retries](#retries)).
 
 ## With an API key
 
-Create one at [firmendata.com](https://firmendata.com/de/developer/api-keys) — the
-free plan includes 100 credits.
+Create one at [firmendata.com](https://firmendata.com/de/developer/api-keys) —
+every account gets 800 free credits every month.
 
 ```python
 from firmendata import FirmenData
 
-fd = FirmenData(api_key="firmendata_live_...")
+with FirmenData(api_key="firmendata_live_...") as fd:
+    company = fd.get_company("DEF1103R.HRB12300B")
+    print(company["display_name"])
 ```
+
+The client holds a connection pool. Use it as a context manager, as above, or
+create it once and call `fd.close()` when you are done with it. The examples
+below assume such a client named `fd`.
 
 ## Search the register
 
@@ -190,6 +196,29 @@ companies — and costs 20 credits instead of 5. A company already checked today
 included; `relationships["subsidiaries"]` lists the first 25, with
 `subsidiaries_total` for the count.
 
+### Annual-accounts files
+
+The filed Jahresabschluss or Konzernabschluss itself, for German and Austrian
+companies: pass the `attachment["file_id"]` of an entry in
+`financial_publications` whose attachment has `downloadable` set.
+
+```python
+fin = fd.get_financials(eu_id)
+for pub in fin["financial_publications"]:
+    attachment = pub.get("attachment")
+    if attachment and attachment.get("downloadable"):
+        doc = fd.download_financial_document(eu_id, attachment["file_id"])
+        print(doc["file_name"], doc["content_type"], doc["download_url"])
+        break
+```
+
+Files come as filed: HTML or XHTML for German filings, XML or PDF for Austrian
+ones. Austrian files carry the Firmenbuch's CC BY 4.0 credit in
+`attribution`; keep it with the file wherever you pass it on. The
+`download_url` is valid for one day. You pay once per file, so asking again
+for a new URL is free; a file that cannot be served raises `NotFoundError`
+and costs nothing.
+
 `summary` is `None` when nothing is on file. Within it, figures resolve to the
 most recent filing that actually carries each one, so revenue and profit can
 come from *different* fiscal years — don't assume two share a year when
@@ -293,6 +322,12 @@ has already given up**, so the client treats them differently:
   once the request was sent — the retry could be billed a second time. It
   raises `APITimeoutError` (or `APIConnectionError`) instead; the call may
   still have completed and been billed.
+- It retries a server error (5xx) only when the response is the API's own
+  error document (`application/problem+json`): the API never bills a call
+  that failed on the server. Any other 5xx, such as a proxy's `502`, a
+  Cloudflare `520`–`524` or an HTML error page, and every `504` or `408`, is
+  not retried: the `ServerError` says the call may have completed and been
+  billed.
 
 ## Event feeds (Beta)
 
@@ -408,6 +443,22 @@ Webhook bodies are HMAC-SHA256 signed — verify `X-Firmendata-Signature` agains
 the secret returned at creation. Omit `notification_type` to poll
 `list_events()` on your own schedule instead.
 
+Manage subscriptions and read their delivery events:
+
+```python
+subs = fd.list_subscriptions(eu_id=eu_id)          # filter by company, or omit
+for s in subs.get("data", []):
+    print(s["id"], s["eu_id"], s["subscription_type"], s["cadence"])
+
+sub = fd.get_subscription(sub["id"])
+events = fd.list_events(sub["id"], limit=20)       # pass pagination.next_cursor as cursor
+for e in events.get("data", []):
+    print(e["event_id"], e["outcome"], e["started_at"])
+    detail = fd.get_event(e["event_id"])           # one event, with the delivery details
+
+fd.delete_subscription(sub["id"])                  # stops checks and notifications
+```
+
 Check your receiver before subscribing with `fd.test_delivery(eu_id=eu_id,
 subscription_type="details", notification_type="webhook", webhook_url=...)`,
 and deliver a past event again with `fd.resend_event(event_id)`. Both bodies
@@ -474,7 +525,7 @@ except AmbiguousCompanyIdError as e:
 | `AmbiguousCompanyIdError` | 409 | Incomplete German id matches several companies — see `.candidates` |
 | `ValidationError` | 422 | Bad parameters — see `.errors` (`{"param", "message"}` each) |
 | `RateLimitError` | 429 | Retries exhausted, or a long `Retry-After` — see `.retry_after` |
-| `ServerError` | 5xx | Retried automatically for idempotent calls |
+| `ServerError` | 5xx | Retried automatically for idempotent calls (realtime calls: see [Realtime calls](#realtime-calls)); a `503` carries `.retry_after` |
 | `APIConnectionError` / `APITimeoutError` | — | No response at all |
 
 ### Retries
@@ -483,19 +534,26 @@ Automatic and deliberately conservative:
 
 - **429 is retried on any method** — the server rejects rate-limited calls
   before the handler runs, so nothing happened and nothing was billed. The
-  client waits for the server's `Retry-After`, up to 20 seconds. When the
-  server asks for longer — the keyless daily limit can ask for hours — the
-  `RateLimitError` is raised at once, with `retry_after` in seconds, instead of
-  holding your call open.
+  client waits for the server's `Retry-After` plus a random 0–0.25 seconds, up
+  to 20 seconds in total. When the server asks for longer — the keyless daily
+  limit can ask for hours — the `RateLimitError` is raised at once, with
+  `retry_after` in seconds, instead of holding your call open.
 - **5xx and connection failures are retried only for idempotent methods.** A
   `create_subscription` that times out may already have been applied; replaying
-  it would create a second one.
-- **Realtime calls are never retried once they may have reached the server**
-  — see [Realtime calls](#realtime-calls).
-- Backoff is exponential with full jitter, so clients that trip the same limit
-  together don't all return at the same instant.
+  it would create a second one. A `503` with `Retry-After` is waited out the
+  same way as a 429 (up to 20 seconds); a longer wait raises `ServerError` at
+  once with `retry_after` set.
+- **Realtime calls are not retried once they may have been billed** — see
+  [Realtime calls](#realtime-calls).
+- Otherwise backoff is exponential with full jitter, so clients that trip the
+  same limit together don't all return at the same instant.
 
-Tune with `FirmenData(max_retries=...)`; `0` disables it.
+Tune with `FirmenData(max_retries=...)`; the default is 2 retries (3 attempts),
+and `0` disables them.
+
+The rate limit applies per account, across all its keys. **Keep at most 5
+requests in flight per account**; more parallel calls only collect 429s and
+wait.
 
 ## Credits and response metadata
 
@@ -524,6 +582,10 @@ An exception raised in the callback reaches the caller of the method. On
 `AsyncFirmenData` the callback may also be an `async def`; the client awaits
 it.
 
+`get_credit_balance()` returns what is left — `balance`, split into
+`free_monthly` (expires at `next_free_reset`) and `purchased` — plus
+`spent_last_7_days`. It is free and works with a balance of 0.
+
 ## Configuration
 
 ```python
@@ -531,7 +593,7 @@ FirmenData(
     api_key="...",            # optional — omit for the free autocomplete tier
     base_url="...",           # default https://api.firmendata.com
     timeout=30.0,             # per attempt; realtime calls wait at least 150
-    max_retries=2,
+    max_retries=2,            # 0 disables retries
     app_info={"name": "acme-crm", "version": "2.1.0", "url": "https://acme.example"},
     on_response=track,
     http_client=None,         # bring your own httpx.Client (AsyncClient for async)

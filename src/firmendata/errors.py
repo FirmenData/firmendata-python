@@ -23,6 +23,7 @@ quote it in support requests and it identifies the exact call in our logs.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from typing import Any
 
@@ -73,6 +74,7 @@ class APIError(FirmenDataError):
             request_id: str | None = None,
             errors: list[Mapping[str, Any]] | None = None,
             headers: Mapping[str, str] | None = None,
+            retry_after: float | None = None,
     ) -> None:
         super().__init__(message)
         self.status_code = status_code
@@ -85,6 +87,9 @@ class APIError(FirmenDataError):
         #: Only populated on 422.
         self.errors = list(errors or [])
         self.headers = dict(headers or {})
+        #: The server's ``Retry-After`` in seconds, on a 429 or 503 that sent
+        #: one; ``None`` otherwise. Wait at least this long before trying again.
+        self.retry_after = retry_after
 
     def __str__(self) -> str:  # pragma: no cover - trivial
         base = super().__str__()
@@ -135,13 +140,12 @@ class RateLimitError(APIError):
     the keyless daily limit, for example — and it was raised at once.
     """
 
-    def __init__(self, *args: Any, retry_after: float | None = None, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self.retry_after = retry_after
-
 
 class ServerError(APIError):
-    """5xx. Retried automatically for idempotent requests."""
+    """5xx. Retried automatically for idempotent requests (live calls: see the README).
+
+    A 503 carries the server's ``Retry-After`` in ``retry_after`` when it sent one.
+    """
 
 
 # Slug → exception. Slugs are the trailing segment of the problem `type` URI
@@ -173,20 +177,27 @@ def _retry_after_seconds(headers: Mapping[str, str]) -> float | None:
     if not raw:
         return None
     try:
-        return float(raw)
+        seconds = float(raw)
     except ValueError:
         # The HTTP-date form is legal but the API always sends seconds; if
         # that ever changes, fall back to the caller's backoff rather than
         # guessing at a date parse.
         return None
+    return seconds if math.isfinite(seconds) else None
 
 
 def build_error(
         status_code: int,
         body: Any,
         headers: Mapping[str, str],
+        *,
+        note: str | None = None,
 ) -> APIError:
-    """Turn a non-2xx response into the most specific exception available."""
+    """Turn a non-2xx response into the most specific exception available.
+
+    ``note`` is appended to the message (the client uses it to say a live call
+    may have been billed).
+    """
     problem: Mapping[str, Any] = body if isinstance(body, dict) else {}
 
     problem_type = problem.get("type")
@@ -200,6 +211,8 @@ def build_error(
     title = problem.get("title")
     # ``message`` repeats ``detail`` (or ``title``) for clients that read that name.
     message = detail or problem.get("message") or title or f"HTTP {status_code}"
+    if note:
+        message = f"{message}. {note}" if not message.endswith(".") else f"{message} {note}"
 
     kwargs: dict[str, Any] = dict(
         status_code=status_code,
@@ -211,7 +224,7 @@ def build_error(
         errors=problem.get("errors"),
         headers=headers,
     )
-    if cls is RateLimitError:
+    if status_code in (429, 503) or cls is RateLimitError:
         kwargs["retry_after"] = _retry_after_seconds(headers)
     if cls is AmbiguousCompanyIdError:
         kwargs["candidates"] = problem.get("candidates")

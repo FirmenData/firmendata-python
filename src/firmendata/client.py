@@ -21,7 +21,6 @@ from ._base import (
 from ._feeds import FeedIterator
 from ._pagination import next_page_params, search_plan
 from ._retry import DEFAULT_MAX_RETRIES, backoff_seconds, should_retry
-from .errors import RateLimitError, build_error
 from .params import (
     CompanyListFilters,
     FeedInsolvenciesFilters,
@@ -39,7 +38,9 @@ from .types import (
     CompanyListDetailResponse,
     CompanyListsResponse,
     Country,
+    CreditBalance,
     FeedResponse,
+    FinancialDocumentDownload,
     SearchHit,
     SearchResponse,
     ShareholdersReport,
@@ -78,7 +79,8 @@ class FirmenData(_BaseClient):
     them before doing any work) unless ``Retry-After`` asks for more than 20
     seconds, 5xx and connection failures only for idempotent methods, and live
     calls (``fetch_realtime=True``, document listings and downloads) never once
-    they may have reached the server. See :mod:`firmendata._retry`.
+    they may have been billed: after a timeout, a broken connection, or a 5xx
+    that is not the API's own problem document. See :mod:`firmendata._retry`.
 
     ``timeout`` is per attempt; live calls wait at least
     :data:`~firmendata.REALTIME_TIMEOUT` (150 s) unless the call passes its
@@ -139,6 +141,7 @@ class FirmenData(_BaseClient):
             status: int | None = None
             retry_after: float | None = None
             sent = True
+            from_api = False
             try:
                 response = self._http.request(
                     method, url,
@@ -160,14 +163,16 @@ class FirmenData(_BaseClient):
                     self.on_response(self._response_info(status, response.headers, body))
                 if 200 <= status < 300:
                     return body
-                error = build_error(status, body, response.headers)
-                if isinstance(error, RateLimitError):
-                    retry_after = error.retry_after
+                api_error, from_api = self._status_error(
+                    status, response.headers, body, live=live,
+                )
+                retry_after = api_error.retry_after
+                error = api_error
 
             if not should_retry(
                 method=method, status_code=status,
                 attempt=attempt, max_retries=self.max_retries,
-                retry_after=retry_after, live=live, request_sent=sent,
+                retry_after=retry_after, live=live, request_sent=sent, from_api=from_api,
             ):
                 raise error
 
@@ -416,6 +421,32 @@ class FirmenData(_BaseClient):
             timeout=timeout,
         )
 
+    def download_financial_document(
+            self, eu_id: str, file_id: str, *, timeout: float | None = None,
+    ) -> FinancialDocumentDownload:
+        """Presigned download URL for one filed annual-accounts file.
+
+        ``file_id`` is the ``attachment["file_id"]`` of an entry in
+        ``financial_publications`` from :meth:`get_financials`; entries whose
+        attachment has ``downloadable`` set can be served. German and Austrian
+        companies only; other countries, and files that do not belong to the
+        company, raise ``NotFoundError`` (unbilled).
+
+        The file is served as filed: HTML or XHTML for German filings, XML or
+        PDF for Austrian ones. Austrian files carry the Firmenbuch's CC BY 4.0
+        credit in ``attribution``; keep it with the file wherever you pass it
+        on. ``download_url`` is valid for one day; call again for a new one.
+        Each file is billed once per account, so calling again is free.
+        A German id without its register-number suffix or branch-court part is accepted
+        when it identifies exactly one company; otherwise ``AmbiguousCompanyIdError``
+        lists the candidates.
+        """
+        return self._request(
+            "GET",
+            f"/v1/companies/{_segment(eu_id)}/financials/documents/{_segment(file_id)}/download",
+            timeout=timeout,
+        )
+
     # -- event feeds (Beta) ------------------------------------------------
 
     def feed_new_companies(self, **filters: Unpack[FeedNewCompaniesFilters]) -> FeedResponse:
@@ -532,3 +563,15 @@ class FirmenData(_BaseClient):
     ) -> SubscriptionTestResponse:
         """Send a synthetic event to a webhook URL or email address to verify delivery."""
         return self._request("POST", "/v1/subscriptions/test", json=dict(body))
+
+    # -- account -------------------------------------------------------------
+
+    def get_credit_balance(self, *, timeout: float | None = None) -> CreditBalance:
+        """Credits left on the account: free monthly and purchased.
+
+        Free (0 credits) and works with a balance of 0. Free monthly credits
+        are spent first and expire at ``next_free_reset``; purchased credits
+        never expire. To track spend without polling, read ``credits_charged``
+        in an ``on_response`` hook.
+        """
+        return self._request("GET", "/v1/account/credits", timeout=timeout)

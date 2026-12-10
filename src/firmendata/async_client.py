@@ -28,7 +28,6 @@ from ._base import (
 from ._feeds import AsyncFeedIterator
 from ._pagination import next_page_params, search_plan
 from ._retry import DEFAULT_MAX_RETRIES, backoff_seconds, should_retry
-from .errors import RateLimitError, build_error
 from .params import (
     CompanyListFilters,
     FeedInsolvenciesFilters,
@@ -46,7 +45,9 @@ from .types import (
     CompanyListDetailResponse,
     CompanyListsResponse,
     Country,
+    CreditBalance,
     FeedResponse,
+    FinancialDocumentDownload,
     SearchHit,
     SearchResponse,
     ShareholdersReport,
@@ -128,6 +129,7 @@ class AsyncFirmenData(_BaseClient):
             status: int | None = None
             retry_after: float | None = None
             sent = True
+            from_api = False
             try:
                 response = await self._http.request(
                     method, url,
@@ -150,14 +152,16 @@ class AsyncFirmenData(_BaseClient):
                         await result
                 if 200 <= status < 300:
                     return body
-                error = build_error(status, body, response.headers)
-                if isinstance(error, RateLimitError):
-                    retry_after = error.retry_after
+                api_error, from_api = self._status_error(
+                    status, response.headers, body, live=live,
+                )
+                retry_after = api_error.retry_after
+                error = api_error
 
             if not should_retry(
                 method=method, status_code=status,
                 attempt=attempt, max_retries=self.max_retries,
-                retry_after=retry_after, live=live, request_sent=sent,
+                retry_after=retry_after, live=live, request_sent=sent, from_api=from_api,
             ):
                 raise error
 
@@ -338,6 +342,20 @@ class AsyncFirmenData(_BaseClient):
             timeout=timeout,
         )
 
+    async def download_financial_document(
+            self, eu_id: str, file_id: str, *, timeout: float | None = None,
+    ) -> FinancialDocumentDownload:
+        """Presigned download URL for one filed annual-accounts file. See the sync client.
+        A German id without its register-number suffix or branch-court part is accepted
+        when it identifies exactly one company; otherwise ``AmbiguousCompanyIdError``
+        lists the candidates.
+        """
+        return await self._request(
+            "GET",
+            f"/v1/companies/{_segment(eu_id)}/financials/documents/{_segment(file_id)}/download",
+            timeout=timeout,
+        )
+
     # -- event feeds (Beta) ------------------------------------------------
 
     async def feed_new_companies(
@@ -432,3 +450,9 @@ class AsyncFirmenData(_BaseClient):
             self, **body: Unpack[SubscriptionTestRequest],
     ) -> SubscriptionTestResponse:
         return await self._request("POST", "/v1/subscriptions/test", json=dict(body))
+
+    # -- account -------------------------------------------------------------
+
+    async def get_credit_balance(self, *, timeout: float | None = None) -> CreditBalance:
+        """Credits left on the account. Free. See the sync client."""
+        return await self._request("GET", "/v1/account/credits", timeout=timeout)
