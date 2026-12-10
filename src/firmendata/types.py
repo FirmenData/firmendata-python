@@ -36,7 +36,9 @@ class ArticlesEntry(TypedDict):
 
 class AutocompleteHit(TypedDict):
     company_number: NotRequired[str | None]
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
+    country_code: Literal[
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+    ]
     display_name: str
     eu_id: str
     legal_name: str
@@ -49,7 +51,48 @@ class AutocompleteHit(TypedDict):
     uid: NotRequired[str | None]
 
 
+class BeLegalForm(TypedDict):
+    abbreviation_fr: NotRequired[str | None]
+    abbreviation_nl: NotRequired[str | None]
+    code: str
+    name_de: NotRequired[str | None]
+    name_en: NotRequired[str | None]
+    name_fr: NotRequired[str | None]
+    name_nl: NotRequired[str | None]
+    object: NotRequired[Literal['be_legal_form']]
+
+
+class BeMainActivity(TypedDict):
+    code: str
+    object: NotRequired[Literal['be_main_activity']]
+    title: NotRequired[str | None]
+    version: str
+
+
+class BeRegisterBlock(TypedDict):
+    data_as_of: NotRequired[str | None]
+    ended_on: NotRequired[str | None]
+    enterprise_number: str
+    establishments: NotRequired[int]
+    filed_legal_form: NotRequired[BeLegalForm | None]
+    juridical_situation: NotRequired[str | None]
+    juridical_situation_code: NotRequired[str | None]
+    legal_form: NotRequired[BeLegalForm | None]
+    main_activity: NotRequired[BeMainActivity | None]
+    object: NotRequired[Literal['be_register']]
+    replaced_by: NotRequired[str | None]
+    seat_country: NotRequired[str | None]
+    situation_since: NotRequired[str | None]
+    started_on: NotRequired[str | None]
+    status: NotRequired[
+        Literal['active', 'in_liquidation', 'insolvent', 'dissolved', 'deleted']
+    ]
+    status_since: NotRequired[str | None]
+
+
 class BilanzAttachment(TypedDict):
+    content_type: NotRequired[str | None]
+    downloadable: NotRequired[bool]
     fetched_at: NotRequired[str | None]
     file_id: str
     file_name: NotRequired[str | None]
@@ -222,7 +265,9 @@ CompanyNameMatch: TypeAlias = Literal['words', 'prefix']
 CompanySize: TypeAlias = Literal['kleinst', 'klein', 'mittelgross']
 
 
-Country: TypeAlias = Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
+Country: TypeAlias = Literal[
+    'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+]
 
 
 class CreditBalance(TypedDict):
@@ -278,6 +323,21 @@ class DataCoverageNote(TypedDict):
     status: NotRequired[Literal['not_available']]
 
 
+class DkIndustry(TypedDict):
+    code: str
+    object: NotRequired[Literal['dk_industry']]
+    scheme: str
+    text: NotRequired[str | None]
+
+
+class DkLegalForm(TypedDict):
+    abbreviation: NotRequired[str | None]
+    code: int
+    label: str
+    label_en: str
+    object: NotRequired[Literal['dk_legal_form']]
+
+
 class DocumentsCoverage(TypedDict):
     external_url: NotRequired[str | None]
     object: NotRequired[Literal['documents_coverage']]
@@ -331,7 +391,9 @@ class EuSmeDeclaration(TypedDict):
 class FeedCompany(TypedDict):
     city: NotRequired[str | None]
     company_number: NotRequired[str | None]
-    country: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
+    country: Literal[
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+    ]
     eu_id: NotRequired[str | None]
     legal_form: NotRequired[str | None]
     nace_code: NotRequired[str | None]
@@ -352,6 +414,26 @@ class FeedInsolvency(TypedDict):
 
 class FeedLinks(TypedDict):
     company: NotRequired[str | None]
+
+
+class FinancialDocumentDownload(TypedDict):
+    attribution: NotRequired[str | None]
+    content_type: str
+    download_url: str
+    download_url_expires_at: str
+    eu_id: str
+    file_id: str
+    file_name: str
+    file_size_bytes: NotRequired[int | None]
+    fiscal_year: NotRequired[int | None]
+    object: NotRequired[Literal['financial_document_download']]
+    published_at: NotRequired[str | None]
+    title: str
+    type: Literal[
+        'financial_statement_annual',
+        'financial_statement_consolidated',
+        'financial_statement_combined',
+    ]
 
 
 class FinancialPublication(TypedDict):
@@ -498,27 +580,73 @@ class InsolvencyBlock(TypedDict):
 InsolvencyCategory: TypeAlias = Literal[
     'Abweisungen mangels Masse',
     'Administration',
+    'Apertura de la fase de liquidación',
     'Aufhebung der Nachlassstundung',
     'Bestätigung des Nachlassvertrages',
     'Company voluntary arrangement',
+    'Conclusión del concurso',
     "Creditors' voluntary liquidation",
+    'Declaración de concurso',
     'Definitive Nachlassstundung',
     'Einstellung mangels Aktiven',
     'Eröffnungen',
+    'Iesniegts maksātnespējas procesa pieteikums',
+    'Izpildīts kreditoru prasījumu segšanas plāns',
+    'Izpildīts tiesiskās aizsardzības pasākumu plāns',
+    'Konkurs opphevet',
+    'Konkurs åpnet',
     'Konkurseröffnung',
     'Konkursverfahren eröffnet',
+    'Maksātnespējas process',
+    'Maksātnespējas process izbeigts mantas neesamības dēļ',
     'Moratorium',
     'Nachlassvertrag mit Vermögensabtretung',
     'Nichteröffnung mangels Vermögens',
+    'Noslēgts izlīgums',
+    'Oddalenie wniosku o ogłoszenie upadłości',
+    'Ogłoszenie upadłości',
+    'Otwarcie postępowania restrukturyzacyjnego',
     'Overseas winding up',
+    'Pabeigta bankrota procedūra',
+    'Pabeigta sanācija',
+    'Parādnieks nokārtojis saistības',
+    'Pasludināts maksātnespējas process',
+    'Povolení reorganizace',
+    'Process izbeigts',
+    'Prohlášení konkursu',
     'Provisorische Nachlassstundung',
+    'Pāreja uz tiesiskās aizsardzības procesu',
     'Receivership',
+    'Rekonstruksjon',
+    'Rekonstruksjon avsluttet',
     'Sanierungsverfahren eröffnet',
     'Schluss des Konkursverfahrens',
     'Schuldenruf',
     'Sicherungsmaßnahmen',
+    'Slettet etter konkurs',
+    'Tiesiskās aizsardzības pasākumu plāns neatbilst likumam',
+    'Tiesiskās aizsardzības pasākumu plāns netiek pildīts',
+    'Tiesiskās aizsardzības pasākumu plāns noraidīts',
+    'Tiesiskās aizsardzības process',
+    'Tiesvedības izbeigšana',
+    'Utenlandsk insolvensbehandling',
+    'Utenlandsk insolvensbehandling avsluttet',
     'Widerruf des Konkurses',
     'Winding-up order',
+    'Zahájení insolvenčního řízení',
+    'Zakończenie postępowania restrukturyzacyjnego',
+    'Zakończenie postępowania upadłościowego',
+    'Zamítnutí insolvenčního návrhu pro nedostatek majetku',
+    'Zrušení konkursu',
+    'bankruptcy',
+    'creditors_voluntary_liquidation',
+    'examiner_appointed',
+    'judicial_reorganisation',
+    'receiver_appointed',
+    'winding_up_order',
+    'winding_up_petition',
+    'Úpadek',
+    'Ārpustiesas tiesiskās aizsardzības process',
 ]
 
 
@@ -774,6 +902,23 @@ Jurisdiction: TypeAlias = Literal[
 ]
 
 
+LegalFormCategory: TypeAlias = Literal[
+    'limited_company',
+    'stock_company',
+    'general_partnership',
+    'limited_partnership',
+    'professional_partnership',
+    'sole_trader',
+    'cooperative',
+    'association',
+    'foundation',
+    'public_body',
+    'branch',
+    'foreign',
+    'other',
+]
+
+
 class LegalFormEntry(TypedDict):
     entry_date: NotRequired[str | None]
     entry_number: NotRequired[int | None]
@@ -815,6 +960,10 @@ class LegalStatusEvent(TypedDict):
                 'krs',
                 'czvr',
                 'cz_isir',
+                'kbo',
+                'urlv',
+                'dkcvr',
+                'brreg',
             ]
         ]
     ]
@@ -859,6 +1008,18 @@ class NameEntry(TypedDict):
     entry_number: NotRequired[int | None]
     name: str
     object: NotRequired[Literal['name_entry']]
+
+
+class NoRegisterMembership(TypedDict):
+    name: Literal[
+        'foretaksregisteret',
+        'mva',
+        'frivillighetsregisteret',
+        'stiftelsesregisteret',
+        'partiregisteret',
+    ]
+    object: NotRequired[Literal['no_register_membership']]
+    since: NotRequired[str | None]
 
 
 NotificationCadence: TypeAlias = Literal['immediately', 'daily', 'weekly', 'monthly']
@@ -1301,6 +1462,463 @@ Rechtsform: TypeAlias = Literal[
     'Org. jednotka mez. nevládní organizace',
     'Zvláštní org. pro zastoupení zájmů ČR',
     'Jiná forma (CZ)',
+    'SCE (BE)',
+    'OFP (BE)',
+    'CVOA / SCRI (BE)',
+    'CVBA / SCRL (BE)',
+    'VOF / SNC (BE)',
+    'Comm.V / SCS (BE)',
+    'Comm.VA / SCA (BE)',
+    'NV / SA (BE)',
+    'BVBA / SPRL (BE)',
+    'VZW / ASBL (BE)',
+    'Ziekenfonds / Mutualité (BE)',
+    'B. Ver. / UP (BE)',
+    'OVV / AAM (BE)',
+    'IWO BR / OSI DB (BE)',
+    'Foreign private association (BE)',
+    'LV / S. Agr. (BE)',
+    'PS / FP (BE)',
+    'SE (BE)',
+    'IZW / ISBL (BE)',
+    'SON / FUP (BE)',
+    'Foreign entity (BE)',
+    'Other private legal person (BE)',
+    'ESV / GIE (BE)',
+    'EESV / GEIE (BE)',
+    'VME / ACP (BE)',
+    'CVOA CD / SCRI CP (BE)',
+    'CVBA PR / SCRL DPU (BE)',
+    'NV PR / SA DPU (BE)',
+    'VZW PR / ASBL DPU (BE)',
+    'OVV PR / SAM DPU (BE)',
+    'Public institution (BE)',
+    'IVZW / AISBL (BE)',
+    'Pawnshop (BE)',
+    'Polders and water boards (BE)',
+    'Other legal form (BE)',
+    'Foreign public body (BE)',
+    'Company in formation (BE)',
+    'BV CVOA / SC SCRI (BE)',
+    'BV CVBA / SC SCRL (BE)',
+    'BV VOF / SC SNC (BE)',
+    'BV GCV / SC SCS (BE)',
+    'BV CVA / SC SCA (BE)',
+    'BV NV / SC SA (BE)',
+    'BV BVBA / SC SPRL (BE)',
+    'European political party (BE)',
+    'European political foundation (BE)',
+    'Federal public service (BE)',
+    'Federal public planning service (BE)',
+    'Other federal services (BE)',
+    'Flemish authorities (BE)',
+    'Walloon region authorities (BE)',
+    'IVZW PR / AISBL DPU (BE)',
+    'Brussels-Capital region authorities (BE)',
+    'French community authorities (BE)',
+    'German-speaking Community (BE)',
+    'Provincial authorities (BE)',
+    'Registered via the ONSSAPL (BE)',
+    'Cities and municipalities (BE)',
+    'Pubic social action centre (BE)',
+    'Local police (BE)',
+    'Intercommunal (BE)',
+    'Project association (BE)',
+    'Service provider association (BE)',
+    'Representative association (BE)',
+    'Autonomous municipal company (BE)',
+    'Autonomous provincial company (BE)',
+    'CPAS / OCMW Association (BE)',
+    'Prezone (BE)',
+    'Hulpverleningszone (BE)',
+    'CVOA SO / SCRI FS (BE)',
+    'CVBA SO / SCRL FS (BE)',
+    'VOF SO / SNC FS (BE)',
+    'GCW SO / SCS FS (BE)',
+    'CVA SO / SCA FS (BE)',
+    'NV SO / SA FS (BE)',
+    'BVBA SO / SPRL FS (BE)',
+    'ESV SO / GIE FS (BE)',
+    'BV / SRL (BE)',
+    'CommV / SComm (BE)',
+    'BV PR / SRL DPU (BE)',
+    'CommV PR / ScommDPU (BE)',
+    'Other social-purpose public body (BE)',
+    'Maatschap / SDC (BE)',
+    'CV / SC (BE)',
+    'CV PR / SC DPU (BE)',
+    'Entity without legal personality (BE)',
+    'Sabiedrība ar ierobežotu atbildību',
+    'Akciju sabiedrība',
+    'Eiropas komercsabiedrība',
+    'Pilnsabiedrība',
+    'Komandītsabiedrība',
+    'Kooperatīvā sabiedrība',
+    'Kooperatīvo biedrību savienība',
+    'Kooperatīvo biedrību uzņēmums',
+    'Kooperatīvo biedrību savienības uzņēmums',
+    'Ārvalsts komersanta filiāle',
+    'Filiāle',
+    'Ārvalsts komersanta pārstāvniecība',
+    'Ārvalsts organizācijas pārstāvniecība',
+    'Eiropas ekonomisko interešu grupa',
+    'Biedrība',
+    'Nodibinājums',
+    'Arodbiedrība',
+    'Arodbiedrības patstāvīgā vienība',
+    'Arodbiedrību apvienība',
+    'Draudze',
+    'Baznīca',
+    'Katoļu baznīcas publisko tiesību persona',
+    'Diecēze',
+    'Klosteris',
+    'Misija',
+    'Iestāde',
+    'Nodaļa',
+    'Savienība',
+    'Reliģiskas organizācijas uzņēmums',
+    'Politiskā partija',
+    'Politisko partiju apvienība',
+    'Politiska organizācija (partija)',
+    'Šķīrējtiesa',
+    'Valsts uzņēmums',
+    'Pašvaldības uzņēmums',
+    'Paju sabiedrība',
+    'Līgumsabiedrība ar pilnu atbildību',
+    'Sabiedrība ar papildu atbildību',
+    'Uzņēmējsabiedrības uzņēmums',
+    'Sabiedriskās organizācijas uzņēmums',
+    'Sabiedriskā organizācija',
+    'Vēsturiska forma SPO',
+    'Vēsturiska forma ASF',
+    'Vēsturiska forma KOR',
+    'Vēsturiska forma SAA',
+    'Vēsturiska forma SPA',
+    'Vēsturiska forma PRO',
+    'Cita forma (LV)',
+    'Interessentskab',
+    'Kommanditselskab',
+    'Medarbejderinvesteringsselskab',
+    'Partrederi',
+    'Aktieselskab',
+    'Kommanditaktieselskab/Partnerselskab',
+    'Anpartsselskab',
+    'Iværksætterselskab',
+    'Fonde og andre selvejende institutioner',
+    'Trust',
+    'Erhvervsdrivende fond',
+    'Forening',
+    'Frivillig forening',
+    'Andelsselskab (-forening)',
+    'Andelsselskab med begrænset ansvar',
+    'Forening/selskab med begrænset ansvar',
+    'Selskab med begrænset ansvar',
+    'Forening med begrænset ansvar',
+    'Europæisk økonomisk firmagruppe',
+    'Filial af udenlandsk aktieselskab',
+    'Filial af udenlandsk anpartsselskab',
+    'Filial af udl. virksomhed m.b.a.',
+    'SCE-selskab',
+    'Filial af udenlandsk SCE-selskab',
+    'Filial af anden udenlandsk virksomhed',
+    'Anden udenlandsk virksomhed',
+    'Fast forretningssted af EØFG',
+    'Statslig administrativ enhed',
+    'Selvstændig offentlig virksomhed',
+    'Amtskommune',
+    'Region',
+    'Primærkommune',
+    'Folkekirkelige institutioner',
+    'Enhed under oprettelse',
+    'Øvrige virksomhedsformer',
+    'Særlig finansiel virksomhed',
+    'SE-selskab',
+    'Filial af SE-selskab',
+    'Grønlandsk afdeling af udl. virksomhed',
+    'Anden form (DK)',
+    'Aksjeselskap',
+    'Allmennaksjeselskap',
+    'Europeisk selskap',
+    'Ansvarlig selskap med solidarisk ansvar',
+    'Ansvarlig selskap med delt ansvar',
+    'Kommandittselskap',
+    'Samvirkeforetak',
+    'Selskap med begrenset ansvar',
+    'Boligbyggelag',
+    'Borettslag',
+    'Gjensidig forsikringsselskap',
+    'Sparebank',
+    'Pensjonskasse',
+    'Verdipapirfond',
+    'Stiftelse',
+    'Forening/lag/innretning',
+    'Organisasjonsledd',
+    'Den norske kirke',
+    'Eierseksjonssameie',
+    'Tingsrettslig sameie',
+    'Annen juridisk person',
+    'Annet foretak ifølge særskilt lov',
+    'Europeisk økonomisk foretaksgruppe',
+    'Norskregistrert utenlandsk foretak',
+    'Utenlandsk enhet',
+    'Staten',
+    'Fylkeskommune',
+    'Kommune',
+    'Statsforetak',
+    'Kommunalt foretak',
+    'Fylkeskommunalt foretak',
+    'Interkommunalt selskap',
+    'Administrativ enhet - offentlig sektor',
+]
+
+
+RegionCode: TypeAlias = Literal[
+    'DE-BW',
+    'DE-BY',
+    'DE-BE',
+    'DE-BB',
+    'DE-HB',
+    'DE-HH',
+    'DE-HE',
+    'DE-MV',
+    'DE-NI',
+    'DE-NW',
+    'DE-RP',
+    'DE-SL',
+    'DE-SN',
+    'DE-ST',
+    'DE-SH',
+    'DE-TH',
+    'CH-AG',
+    'CH-AI',
+    'CH-AR',
+    'CH-BE',
+    'CH-BL',
+    'CH-BS',
+    'CH-FR',
+    'CH-GE',
+    'CH-GL',
+    'CH-GR',
+    'CH-JU',
+    'CH-LU',
+    'CH-NE',
+    'CH-NW',
+    'CH-OW',
+    'CH-SG',
+    'CH-SH',
+    'CH-SO',
+    'CH-SZ',
+    'CH-TG',
+    'CH-TI',
+    'CH-UR',
+    'CH-VD',
+    'CH-VS',
+    'CH-ZG',
+    'CH-ZH',
+    'AT-1',
+    'AT-2',
+    'AT-3',
+    'AT-4',
+    'AT-5',
+    'AT-6',
+    'AT-7',
+    'AT-8',
+    'AT-9',
+    'GB-E12000001',
+    'GB-E12000002',
+    'GB-E12000003',
+    'GB-E12000004',
+    'GB-E12000005',
+    'GB-E12000006',
+    'GB-E12000007',
+    'GB-E12000008',
+    'GB-E12000009',
+    'GB-W92000004',
+    'GB-S92000003',
+    'GB-N92000002',
+    'IE-CW',
+    'IE-CN',
+    'IE-CE',
+    'IE-CO',
+    'IE-DL',
+    'IE-D',
+    'IE-G',
+    'IE-KY',
+    'IE-KE',
+    'IE-KK',
+    'IE-LS',
+    'IE-LM',
+    'IE-LK',
+    'IE-LD',
+    'IE-LH',
+    'IE-MO',
+    'IE-MH',
+    'IE-MN',
+    'IE-OY',
+    'IE-RN',
+    'IE-SO',
+    'IE-TA',
+    'IE-WD',
+    'IE-WH',
+    'IE-WX',
+    'IE-WW',
+    'ES-A',
+    'ES-AB',
+    'ES-AL',
+    'ES-O',
+    'ES-AV',
+    'ES-B',
+    'ES-BA',
+    'ES-BI',
+    'ES-BU',
+    'ES-C',
+    'ES-CA',
+    'ES-CC',
+    'ES-CE',
+    'ES-CO',
+    'ES-CR',
+    'ES-CS',
+    'ES-CU',
+    'ES-GC',
+    'ES-GI',
+    'ES-GR',
+    'ES-GU',
+    'ES-H',
+    'ES-HU',
+    'ES-PM',
+    'ES-J',
+    'ES-L',
+    'ES-LE',
+    'ES-LO',
+    'ES-LU',
+    'ES-M',
+    'ES-MA',
+    'ES-ML',
+    'ES-MU',
+    'ES-NA',
+    'ES-OR',
+    'ES-P',
+    'ES-PO',
+    'ES-S',
+    'ES-SA',
+    'ES-SE',
+    'ES-SG',
+    'ES-SO',
+    'ES-SS',
+    'ES-T',
+    'ES-TE',
+    'ES-TF',
+    'ES-TO',
+    'ES-V',
+    'ES-VA',
+    'ES-VI',
+    'ES-Z',
+    'ES-ZA',
+    'PL-02',
+    'PL-04',
+    'PL-06',
+    'PL-08',
+    'PL-10',
+    'PL-12',
+    'PL-14',
+    'PL-16',
+    'PL-18',
+    'PL-20',
+    'PL-22',
+    'PL-24',
+    'PL-26',
+    'PL-28',
+    'PL-30',
+    'PL-32',
+    'CZ-10',
+    'CZ-20',
+    'CZ-31',
+    'CZ-32',
+    'CZ-41',
+    'CZ-42',
+    'CZ-51',
+    'CZ-52',
+    'CZ-53',
+    'CZ-63',
+    'CZ-64',
+    'CZ-71',
+    'CZ-72',
+    'CZ-80',
+    'BE-VAN',
+    'BE-VBR',
+    'BE-VWV',
+    'BE-VOV',
+    'BE-VLI',
+    'BE-WBR',
+    'BE-WHT',
+    'BE-WLG',
+    'BE-WLX',
+    'BE-WNA',
+    'BE-BRU',
+    'LV-RIX',
+    'LV-DGV',
+    'LV-JEL',
+    'LV-JUR',
+    'LV-LPX',
+    'LV-REZ',
+    'LV-VEN',
+    'LV-002',
+    'LV-007',
+    'LV-111',
+    'LV-011',
+    'LV-015',
+    'LV-016',
+    'LV-022',
+    'LV-112',
+    'LV-026',
+    'LV-033',
+    'LV-041',
+    'LV-042',
+    'LV-047',
+    'LV-050',
+    'LV-052',
+    'LV-054',
+    'LV-056',
+    'LV-058',
+    'LV-059',
+    'LV-062',
+    'LV-067',
+    'LV-068',
+    'LV-073',
+    'LV-077',
+    'LV-080',
+    'LV-087',
+    'LV-088',
+    'LV-089',
+    'LV-091',
+    'LV-094',
+    'LV-097',
+    'LV-099',
+    'LV-101',
+    'LV-113',
+    'LV-106',
+    'DK-81',
+    'DK-82',
+    'DK-83',
+    'DK-84',
+    'DK-85',
+    'NO-03',
+    'NO-11',
+    'NO-15',
+    'NO-18',
+    'NO-21',
+    'NO-22',
+    'NO-31',
+    'NO-32',
+    'NO-33',
+    'NO-34',
+    'NO-39',
+    'NO-40',
+    'NO-42',
+    'NO-46',
+    'NO-50',
+    'NO-55',
+    'NO-56',
 ]
 
 
@@ -1480,6 +2098,10 @@ RegisterType: TypeAlias = Literal[
     'ES-RM',
     'PL-KRS',
     'CZ-VR',
+    'BE-KBO',
+    'LV-UR',
+    'DK-CVR',
+    'NO-ENH',
 ]
 
 
@@ -1506,7 +2128,9 @@ class RelationshipsBlock(TypedDict):
 class SearchHit(TypedDict):
     address: NotRequired[Address | None]
     company_number: NotRequired[str | None]
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
+    country_code: Literal[
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+    ]
     cpv_award_codes: NotRequired[list[str]]
     display_name: str
     employee_count: NotRequired[int | None]
@@ -1520,6 +2144,7 @@ class SearchHit(TypedDict):
         Literal[
             'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
         ]
+        | None
     ]
     object: NotRequired[Literal['search_hit']]
     profit: NotRequired[float | None]
@@ -1910,7 +2535,9 @@ class CompanyDocumentDownload(TypedDict):
 
 
 class CompanyDocumentList(TypedDict):
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
+    country_code: Literal[
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+    ]
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
     eu_id: str
@@ -1935,6 +2562,7 @@ class CompanyListsResponse(TypedDict):
 
 
 class ContactBlock(TypedDict):
+    direct_marketing_notice: NotRequired[str | None]
     impressum_url: NotRequired[str | None]
     object: NotRequired[Literal['company_contact']]
     phones: NotRequired[list[Phone]]
@@ -1960,6 +2588,16 @@ class DisqualifiedOfficersBlock(TypedDict):
     data_as_of: NotRequired[str | None]
     object: NotRequired[Literal['disqualified_officers']]
     officers: NotRequired[list[DisqualifiedOfficer]]
+
+
+class DkTaxYear(TypedDict):
+    admin_cvr: NotRequired[str | None]
+    company_type: NotRequired[str | None]
+    corporate_tax: NotRequired[Money | None]
+    deficit: NotRequired[Money | None]
+    income_year: int
+    object: NotRequired[Literal['dk_tax_year']]
+    taxable_income: NotRequired[Money | None]
 
 
 class EmployeeHistoryBlock(TypedDict):
@@ -2055,6 +2693,7 @@ class LeiGraphBlock(TypedDict):
     direct_parent: NotRequired[LeiRelative | None]
     lei_code: NotRequired[str | None]
     object: NotRequired[Literal['lei_graph']]
+    ultimate_parent: NotRequired[LeiRelative | None]
 
 
 class LimitedPartner(TypedDict):
@@ -2067,12 +2706,59 @@ class LimitedPartner(TypedDict):
     share_percent: NotRequired[float | None]
 
 
+class LvRegisterBlock(TypedDict):
+    capital: NotRequired[Money | None]
+    closure: NotRequired[Literal['liquidated', 'reorganised'] | None]
+    data_as_of: NotRequired[str | None]
+    former_names: NotRequired[list[str]]
+    latest_quarter_employees: NotRequired[int | None]
+    latest_quarter_employees_as_of: NotRequired[str | None]
+    legal_form: NotRequired[str | None]
+    legal_form_code: NotRequired[str | None]
+    object: NotRequired[Literal['lv_register']]
+    registered_on: NotRequired[str | None]
+    registration_number: str
+    sepa_id: NotRequired[str | None]
+    status: NotRequired[
+        Literal[
+            'active', 'inactive', 'in_liquidation', 'insolvent', 'dissolved', 'deleted'
+        ]
+    ]
+    status_since: NotRequired[str | None]
+    tax_rating: NotRequired[Literal['A', 'B', 'C', 'N', 'J'] | None]
+    tax_rating_as_of: NotRequired[str | None]
+    terminated_on: NotRequired[str | None]
+
+
 class Member(TypedDict):
     object: NotRequired[Literal['member']]
     organization: NotRequired[OrganizationRef | None]
     person: NotRequired[Person | None]
     role: NotRequired[str | None]
     role_code: NotRequired[str | None]
+
+
+class NoRegisterBlock(TypedDict):
+    bankrupt: NotRequired[bool]
+    bankrupt_since: NotRequired[str | None]
+    capital: NotRequired[Money | None]
+    data_as_of: NotRequired[str | None]
+    deleted_on: NotRequired[str | None]
+    employees: NotRequired[int | None]
+    employees_registered: NotRequired[bool | None]
+    founded_on: NotRequired[str | None]
+    in_compulsory_dissolution: NotRequired[bool]
+    in_compulsory_dissolution_since: NotRequired[str | None]
+    in_liquidation: NotRequired[bool]
+    in_liquidation_since: NotRequired[str | None]
+    last_accounts_year: NotRequired[int | None]
+    legal_form: NotRequired[str | None]
+    legal_form_code: str
+    legal_form_en: NotRequired[str | None]
+    memberships: NotRequired[list[NoRegisterMembership]]
+    object: NotRequired[Literal['no_register']]
+    orgnr: str
+    registered_on: NotRequired[str | None]
 
 
 class ShareholdersReport(TypedDict):
@@ -2241,70 +2927,6 @@ class CharityBlock(TypedDict):
     status: Literal['registered', 'removed']
 
 
-class CompanyDetail(TypedDict):
-    address: NotRequired[Address | None]
-    ai_insights: NotRequired[AiInsightsBlock | None]
-    attribution: NotRequired[str | None]
-    auditors: NotRequired[list[Member]]
-    authorised_signatories: NotRequired[list[Member]]
-    business_info: NotRequired[BusinessBlock | None]
-    business_purpose: NotRequired[str | None]
-    charity: NotRequired[CharityBlock | None]
-    company_number: NotRequired[str | None]
-    contact: ContactBlock
-    country_code: Literal['DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ']
-    cz_register: NotRequired[CzRegisterBlock | None]
-    data_coverage: NotRequired[list[DataCoverageNote] | None]
-    display_name: str
-    disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
-    documents: NotRequired[list[CompanyDocument]]
-    elf_code: NotRequired[str | None]
-    es_register: NotRequired[EsRegisterBlock | None]
-    eu_id: str
-    eu_sme_declaration: NotRequired[EuSmeDeclaration | None]
-    financial_summary: NotRequired[FinancialSummaryBlock | None]
-    first_register_entry_at: NotRequired[str | None]
-    founded_at: NotRequired[str | None]
-    founder_profile: NotRequired[FounderProfileBlock | None]
-    founding_document_date: NotRequired[str | None]
-    freshness: Freshness
-    ie_filing_status: NotRequired[IeFilingStatusBlock | None]
-    industry_categorization: IndustryBlock
-    insolvency: NotRequired[InsolvencyBlock | None]
-    is_branch: NotRequired[bool]
-    latest_register_entry_date: NotRequired[str | None]
-    legal_form: NotRequired[str | None]
-    legal_name: NotRequired[str | None]
-    legal_status: NotRequired[
-        Literal[
-            'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
-        ]
-    ]
-    lei_graph: NotRequired[LeiGraphBlock | None]
-    management: NotRequired[list[Member]]
-    object: NotRequired[Literal['company']]
-    payment_practices: NotRequired[PaymentPracticesBlock | None]
-    pl_register: NotRequired[PlRegisterBlock | None]
-    previous_registration: NotRequired[PreviousRegistration | None]
-    procurement_notices: NotRequired[list[ProcurementNotice]]
-    register_canton: NotRequired[str | None]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
-    share_capital: NotRequired[Money | None]
-    uid: NotRequired[str | None]
-    uk_filing_status: NotRequired[UkFilingStatusBlock | None]
-    ust_id_nr: NotRequired[str | None]
-    vat_check: NotRequired[VatCheck | None]
-    vat_verification_source: NotRequired[
-        Literal['vies', 'uid_register', 'revenue_htb'] | None
-    ]
-    vat_verified: NotRequired[bool | None]
-    vat_verified_at: NotRequired[str | None]
-    wirtschafts_id_nr: NotRequired[str | None]
-
-
 class CompanyHistory(TypedDict):
     articles_of_association: NotRequired[list[ArticlesEntry]]
     board_changes: NotRequired[list[BoardChange]]
@@ -2324,6 +2946,33 @@ class CompanyHistory(TypedDict):
     object: NotRequired[Literal['company_history']]
     seats: NotRequired[list[SeatEntry]]
     share_capital: NotRequired[list[CapitalEntry]]
+
+
+class DkRegisterBlock(TypedDict):
+    cvr: str
+    data_as_of: NotRequired[str | None]
+    ended_on: NotRequired[str | None]
+    legal_form: NotRequired[DkLegalForm | None]
+    main_industry: NotRequired[DkIndustry | None]
+    object: NotRequired[Literal['dk_register']]
+    production_units: NotRequired[int | None]
+    reklamebeskyttet: NotRequired[bool]
+    reklamebeskyttet_notice: NotRequired[str | None]
+    secondary_names: NotRequired[list[str]]
+    started_on: NotRequired[str | None]
+    status: NotRequired[
+        Literal[
+            'active',
+            'in_liquidation',
+            'insolvent',
+            'dissolution_proceedings',
+            'dissolved',
+            'merged',
+            'closed',
+            'deleted',
+        ]
+    ]
+    tax_years: NotRequired[list[DkTaxYear]]
 
 
 class FinancialMetric(TypedDict):
@@ -2352,6 +3001,76 @@ class FinancialStatementHistory(TypedDict):
     object: NotRequired[Literal['financial_statement_history']]
     profit_and_loss: NotRequired[list[FinancialRow]]
     scope: Literal['entity', 'group']
+
+
+class CompanyDetail(TypedDict):
+    address: NotRequired[Address | None]
+    ai_insights: NotRequired[AiInsightsBlock | None]
+    attribution: NotRequired[str | None]
+    auditors: NotRequired[list[Member]]
+    authorised_signatories: NotRequired[list[Member]]
+    be_register: NotRequired[BeRegisterBlock | None]
+    business_info: NotRequired[BusinessBlock | None]
+    business_purpose: NotRequired[str | None]
+    charity: NotRequired[CharityBlock | None]
+    company_number: NotRequired[str | None]
+    contact: ContactBlock
+    country_code: Literal[
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+    ]
+    cz_register: NotRequired[CzRegisterBlock | None]
+    data_coverage: NotRequired[list[DataCoverageNote] | None]
+    display_name: str
+    disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
+    dk_register: NotRequired[DkRegisterBlock | None]
+    documents: NotRequired[list[CompanyDocument]]
+    elf_code: NotRequired[str | None]
+    es_register: NotRequired[EsRegisterBlock | None]
+    eu_id: str
+    eu_sme_declaration: NotRequired[EuSmeDeclaration | None]
+    financial_summary: NotRequired[FinancialSummaryBlock | None]
+    first_register_entry_at: NotRequired[str | None]
+    founded_at: NotRequired[str | None]
+    founder_profile: NotRequired[FounderProfileBlock | None]
+    founding_document_date: NotRequired[str | None]
+    freshness: Freshness
+    ie_filing_status: NotRequired[IeFilingStatusBlock | None]
+    industry_categorization: IndustryBlock
+    insolvency: NotRequired[InsolvencyBlock | None]
+    is_branch: NotRequired[bool]
+    latest_register_entry_date: NotRequired[str | None]
+    legal_form: NotRequired[str | None]
+    legal_name: NotRequired[str | None]
+    legal_status: NotRequired[
+        Literal[
+            'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
+        ]
+    ]
+    lei_graph: NotRequired[LeiGraphBlock | None]
+    lv_register: NotRequired[LvRegisterBlock | None]
+    management: NotRequired[list[Member]]
+    no_register: NotRequired[NoRegisterBlock | None]
+    object: NotRequired[Literal['company']]
+    payment_practices: NotRequired[PaymentPracticesBlock | None]
+    pl_register: NotRequired[PlRegisterBlock | None]
+    previous_registration: NotRequired[PreviousRegistration | None]
+    procurement_notices: NotRequired[list[ProcurementNotice]]
+    register_canton: NotRequired[str | None]
+    register_court: NotRequired[str | None]
+    register_number: NotRequired[int | None]
+    register_type: NotRequired[str | None]
+    registered_seat: NotRequired[str | None]
+    share_capital: NotRequired[Money | None]
+    uid: NotRequired[str | None]
+    uk_filing_status: NotRequired[UkFilingStatusBlock | None]
+    ust_id_nr: NotRequired[str | None]
+    vat_check: NotRequired[VatCheck | None]
+    vat_verification_source: NotRequired[
+        Literal['vies', 'uid_register', 'revenue_htb', 'tax_register'] | None
+    ]
+    vat_verified: NotRequired[bool | None]
+    vat_verified_at: NotRequired[str | None]
+    wirtschafts_id_nr: NotRequired[str | None]
 
 
 class FinancialScopesBlock(TypedDict):
