@@ -1,5 +1,58 @@
 # Changelog
 
+## 1.7.0 (2026-12-10)
+
+Regenerated from the updated API contract. Additive; one response field is
+now nullable (see **Search**).
+
+**Poland, Belgium, Latvia, Denmark and Norway**
+
+- Polish (`PL`, register type `PL-KRS`), Belgian (`BE`, `BE-KBO`), Latvian
+  (`LV`, `LV-UR`), Danish (`DK`, `DK-CVR`) and Norwegian (`NO`, `NO-ENH`)
+  companies are now available through the API: search, autocomplete, company
+  profiles and the feeds accept and return them. `Country`, `country_code`
+  and `RegisterType` carry `BE`, `LV`, `DK`, `NO` and their register types,
+  and `rechtsform` adds the Belgian, Latvian, Danish and Norwegian legal forms
+  (for example `'BV / SRL (BE)'`, `'Sabiedrība ar ierobežotu atbildību'`,
+  `'Anpartsselskab'`, `'Aksjeselskap'`).
+- Company profiles include a register block per country: `be_register`,
+  `lv_register`, `dk_register` and `no_register` (identification number,
+  legal form, status and dates, activity, and the country's own register
+  facts such as Belgian establishments, Latvian former names, Danish
+  production units or Norwegian register memberships).
+- `contact.direct_marketing_notice` is set when the register forbids using
+  the company's contact data for direct marketing (Danish companies marked
+  reklamebeskyttet); show it with the contact data.
+- `InsolvencyCategory` adds the insolvency notice kinds of more countries,
+  and legal status events list the new registers among their `sources`.
+
+**Search**
+
+- New filters `region` (region keys in any country: ISO 3166-2 such as
+  `DE-BY` or `NO-03`, ONS region codes for the UK) and `legal_form_category`
+  (`limited_company`, `stock_company`, `general_partnership`, … across
+  countries), both typed on `SearchFilters`.
+- `SearchHit.legal_status` is now `null` for a company appended by
+  `fetch_realtime` whose status is not known yet. Code that reads it as always
+  set should handle `None`.
+
+**Financials**
+
+- `financial_publications[].attachment` carries `downloadable` (whether the
+  API's annual-accounts file download serves the file; DE and AT) and
+  `content_type`. The client has no method for that download yet.
+
+**Other**
+
+- `vat_verification_source` adds `tax_register`: the country's own VAT
+  register lists the company as an active VAT payer under the number.
+- `lei_graph.ultimate_parent`: the ultimate parent in the LEI graph, when reported
+  and not the direct parent.
+- `get_list`: `sort_direction` defaults to `asc` for `sort="name"`, `desc`
+  otherwise, as in search.
+- `revenue_max` on the insolvency feed is documented as inclusive, like
+  `revenue_min`.
+
 ## 1.6.0 (2026-12-04)
 
 Regenerated from the updated API contract. Additive, non-breaking.
