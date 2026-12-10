@@ -12,9 +12,9 @@ from urllib.parse import quote
 
 import httpx
 
-from ._retry import DEFAULT_MAX_RETRIES
+from ._retry import DEFAULT_MAX_RETRIES, live_call_may_have_completed
 from ._version import __version__
-from .errors import APIConnectionError, APITimeoutError
+from .errors import APIConnectionError, APIError, APITimeoutError, build_error
 
 DEFAULT_BASE_URL = "https://api.firmendata.com"
 DEFAULT_TIMEOUT = 30.0
@@ -38,6 +38,13 @@ _LIVE_NOTE = (
     "once they may have reached the server: the server can still finish this one, and it "
     "is billed when it does."
 )
+_LIVE_STATUS_NOTE = (
+    "This live call (fetch_realtime=True, document listing or download) was not retried: "
+    "the error did not come from the API itself, so the call may have completed and been "
+    "billed."
+)
+#: The API's own RFC 7807 problem documents carry a ``type`` under this URI.
+_PROBLEM_TYPE_PREFIX = "https://api.firmendata.com/problems/"
 
 
 class AppInfo(TypedDict):
@@ -69,12 +76,29 @@ ResponseHook = Callable[[ResponseInfo], object]
 def _segment(value: str) -> str:
     """Percent-encode a caller-supplied path segment.
 
-    ``safe=""`` so ``/``, ``?`` and ``#`` are encoded too — otherwise an id
-    taken from untrusted input could rewrite the request path or smuggle in
-    extra query parameters (e.g. ``fetch_realtime=true``) under the caller's
-    API key.
+    ``safe=""`` so ``/``, ``?`` and ``#`` are encoded too, so an id taken from
+    untrusted input cannot add path segments or smuggle in extra query
+    parameters (e.g. ``fetch_realtime=true``) under the caller's API key.
+    Encoding alone does not cover ``.`` and ``..``: they survive it unchanged
+    and HTTP clients resolve them as "this" and "parent" segment, which would
+    send the call to a different endpoint. Those, and the empty string, are
+    rejected with ``ValueError`` before anything is sent.
     """
+    if value in ("", ".", ".."):
+        raise ValueError(f"invalid path segment {value!r}: ids must not be empty, '.' or '..'")
     return quote(value, safe="")
+
+
+def _is_api_problem(headers: Mapping[str, str], body: Any) -> bool:
+    """Whether an error body is the API's own RFC 7807 problem document.
+
+    A proxy's 502, Cloudflare's 520–524 or an HTML error page is not.
+    """
+    content_type = headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    if content_type != "application/problem+json" or not isinstance(body, dict):
+        return False
+    problem_type = body.get("type")
+    return isinstance(problem_type, str) and problem_type.startswith(_PROBLEM_TYPE_PREFIX)
 
 
 def _app_info_part(field: str, value: object) -> str | None:
@@ -225,6 +249,18 @@ class _BaseClient:
         return ResponseInfo(
             status=status, headers=headers, request_id=request_id, credits_charged=credits,
         )
+
+    @staticmethod
+    def _status_error(
+            status: int, headers: Mapping[str, str], body: Any, *, live: bool,
+    ) -> tuple[APIError, bool]:
+        """The exception for a non-2xx response, and whether it is the API's own problem."""
+        from_api = _is_api_problem(headers, body)
+        note = (
+            _LIVE_STATUS_NOTE
+            if live and live_call_may_have_completed(status, from_api=from_api) else None
+        )
+        return build_error(status, body, headers, note=note), from_api
 
     @staticmethod
     def _transport_error(

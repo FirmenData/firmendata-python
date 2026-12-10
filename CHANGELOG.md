@@ -10,6 +10,34 @@ Additive, non-breaking.
   attachment has `downloadable` set. Billed once per file.
 - `get_credit_balance()`: the account's free monthly and purchased credits.
   Free.
+- Both new methods take an optional per-call `timeout`.
+
+**Fixed**
+
+- Live calls (`fetch_realtime=True`, document listings and downloads) are no
+  longer retried after a server error that did not come from the API itself,
+  such as a proxy's 502, Cloudflare's 520–524 or an HTML error page. Such a
+  call may have completed and been billed; the `ServerError` now says so. A
+  server error from the API itself (`application/problem+json`) is still
+  retried, because the API never bills a call that failed on the server.
+- A `503` with `Retry-After` is now waited out like a 429 (up to 20 seconds);
+  a longer wait is raised at once.
+- Ids that are empty, `.` or `..` now raise `ValueError` before anything is
+  sent. Encoded or not, they would have reached a different endpoint.
+
+**Changed**
+
+- `retry_after` is now available on every `APIError`: set from the server's
+  `Retry-After` on a 429 or a 503, otherwise `None`.
+- A random 0–0.25 seconds is added to the server's `Retry-After`, still
+  within the 20-second cap, so clients that were told the same wait do not
+  all return at the same moment. The default stays at 2 retries.
+- README: 800 free credits every month; `with FirmenData(...) as fd` and
+  `close()`; the subscription methods `list_subscriptions`,
+  `get_subscription`, `delete_subscription`, `list_events` and `get_event`;
+  keep at most 5 requests in flight per account.
+- The publish workflow only publishes from a version tag; a manual run from
+  a branch is skipped.
 
 ## 1.7.0 (2026-12-10)
 

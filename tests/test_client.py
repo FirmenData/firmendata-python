@@ -211,6 +211,28 @@ class TestRequestShaping:
             "?fetch_realtime=false"
         )
 
+    @pytest.mark.parametrize("segment", ["", ".", ".."])
+    def test_dot_and_empty_segments_are_rejected_before_sending(self, segment):
+        """``.`` and ``..`` survive percent-encoding and would be resolved as
+        path navigation — ``/v1/companies/..`` is a different endpoint."""
+        sent = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            sent.append(request)
+            return httpx.Response(200, json={})
+
+        client = client_with(handler, api_key="k")
+        for call in (
+            lambda: client.get_company(segment),
+            lambda: client.get_ubo(segment, fetch_realtime=True),
+            lambda: client.download_financial_document("DE1", segment),
+            lambda: client.get_subscription(segment),
+            lambda: client.get_event(segment),
+        ):
+            with pytest.raises(ValueError, match="path segment"):
+                call()
+        assert sent == []
+
 
 # ---------------------------------------------------------------------------
 # Errors
@@ -319,7 +341,13 @@ class TestRetryPolicy:
         assert not should_retry(method="GET", status_code=500, attempt=2, max_retries=2)
 
     def test_retry_after_wins_over_backoff(self):
-        assert backoff_seconds(0, retry_after=3.0) == 3.0
+        """The server's wait, plus at most a quarter second of jitter."""
+        values = {backoff_seconds(0, retry_after=3.0) for _ in range(50)}
+        assert len(values) > 1
+        assert all(3.0 <= v <= 3.25 for v in values)
+
+    def test_retry_after_jitter_stays_within_the_cap(self):
+        assert backoff_seconds(0, retry_after=20.0) == 20.0
 
     def test_backoff_is_jittered_within_the_ceiling(self):
         """Full jitter: without it, every client that trips the same limit

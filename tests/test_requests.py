@@ -491,11 +491,104 @@ def test_should_retry_live_rules():
     assert not should_retry(status_code=None, live=True, **base)
     assert should_retry(status_code=None, live=True, request_sent=False, **base)
     assert not should_retry(status_code=504, live=True, **base)
+    assert not should_retry(status_code=504, live=True, from_api=True, **base)
     assert not should_retry(status_code=408, live=True, **base)
-    assert should_retry(status_code=503, live=True, **base)
+    for status in (500, 502, 503, 520, 522, 524):
+        assert not should_retry(status_code=status, live=True, **base)
+    assert should_retry(status_code=500, live=True, from_api=True, **base)
+    assert should_retry(status_code=503, live=True, from_api=True, **base)
     assert should_retry(status_code=429, live=True, **base)
     assert should_retry(status_code=None, **base)
     assert should_retry(status_code=504, **base)
+    assert should_retry(status_code=502, **base)
+
+
+def problem_response(status, slug="server-error", headers=None):
+    """The API's own RFC 7807 answer: ``application/problem+json``."""
+    return httpx.Response(
+        status,
+        content=httpx.Response(200, json=problem(slug, status)).content,
+        headers={"Content-Type": "application/problem+json", **(headers or {})},
+    )
+
+
+NOT_FROM_THE_API = [
+    pytest.param(lambda: httpx.Response(502, text="Bad Gateway"), id="502-text"),
+    pytest.param(
+        lambda: httpx.Response(520, html="<html>Cloudflare</html>"), id="520-html",
+    ),
+    pytest.param(lambda: httpx.Response(522, content=b""), id="522-empty"),
+    pytest.param(
+        lambda: httpx.Response(524, html="<html>A timeout occurred</html>"), id="524-html",
+    ),
+    pytest.param(
+        # Looks like a problem, but is plain JSON — not the API's problem document.
+        lambda: httpx.Response(500, json=problem("server-error", 500)), id="500-plain-json",
+    ),
+    pytest.param(
+        lambda: httpx.Response(
+            503, json={"type": "https://example.com/problems/server-error"},
+            headers={"Content-Type": "application/problem+json"},
+        ),
+        id="503-foreign-problem",
+    ),
+]
+
+
+@pytest.mark.parametrize("respond", NOT_FROM_THE_API)
+@pytest.mark.parametrize("method,kwargs", LIVE_CALLS)
+async def test_live_call_is_not_retried_on_a_5xx_not_from_the_api(
+        make_client, respond, method, kwargs,
+):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return respond()
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler, max_retries=2), method, "DE1", **kwargs)
+    assert len(calls) == 1
+    assert "billed" in str(exc.value)
+
+
+@pytest.mark.parametrize("status,slug", [
+    (500, "server-error"), (503, "service-unavailable"), (502, "bad-gateway"),
+])
+async def test_live_call_is_retried_on_the_apis_own_5xx_problem(make_client, status, slug):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return problem_response(status, slug)
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler, max_retries=2), "get_ubo", "DE1", fetch_realtime=True)
+    assert len(calls) == 3
+    assert "billed" not in str(exc.value)
+
+
+async def test_live_gateway_timeout_says_it_may_be_billed(make_client):
+    def handler(request):
+        return problem_response(504, "gateway-timeout")
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler, max_retries=2), "list_documents", "DE1")
+    assert "billed" in str(exc.value)
+
+
+@pytest.mark.parametrize("respond", NOT_FROM_THE_API)
+async def test_ordinary_get_is_retried_on_any_5xx(make_client, respond):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return respond()
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler, max_retries=2), "get_company", "DE1")
+    assert len(calls) == 3
+    assert "billed" not in str(exc.value)
 
 
 # ---------------------------------------------------------------------------
@@ -539,6 +632,56 @@ def test_should_retry_caps_retry_after():
     assert should_retry(retry_after=20.0, **base)
     assert not should_retry(retry_after=21.0, **base)
     assert should_retry(**base)
+
+
+def test_should_retry_caps_retry_after_on_503():
+    base = {"method": "GET", "status_code": 503, "attempt": 0, "max_retries": 2}
+    assert should_retry(retry_after=20.0, **base)
+    assert not should_retry(retry_after=21.0, **base)
+    assert should_retry(**base)
+
+
+async def test_503_retry_after_is_honoured_and_exposed(make_client, monkeypatch):
+    waits = []
+    monkeypatch.setattr(firmendata.client, "time", SimpleNamespace(sleep=waits.append))
+
+    async def record(seconds):
+        waits.append(seconds)
+
+    monkeypatch.setattr(firmendata.async_client, "asyncio", SimpleNamespace(sleep=record))
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return problem_response(503, "service-unavailable", headers={"Retry-After": "4"})
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler, max_retries=2), "search", q="acme")
+    assert exc.value.retry_after == 4.0
+    assert len(calls) == 3
+    assert len(waits) == 2 and all(4.0 <= w <= 4.25 for w in waits)
+
+
+async def test_long_503_retry_after_raises_at_once(make_client):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        return problem_response(503, "service-unavailable", headers={"Retry-After": "120"})
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler, max_retries=2), "search", q="acme")
+    assert exc.value.retry_after == 120.0
+    assert len(calls) == 1
+
+
+async def test_retry_after_is_none_on_other_errors(make_client):
+    def handler(request):
+        return problem_response(500, headers={"Retry-After": "4"})
+
+    with pytest.raises(ServerError) as exc:
+        await call(make_client(handler), "search", q="acme")
+    assert exc.value.retry_after is None
 
 
 # ---------------------------------------------------------------------------
