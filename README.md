@@ -190,6 +190,29 @@ companies — and costs 20 credits instead of 5. A company already checked today
 included; `relationships["subsidiaries"]` lists the first 25, with
 `subsidiaries_total` for the count.
 
+### Annual-accounts files
+
+The filed Jahresabschluss or Konzernabschluss itself, for German and Austrian
+companies: pass the `attachment["file_id"]` of an entry in
+`financial_publications` whose attachment has `downloadable` set.
+
+```python
+fin = fd.get_financials(eu_id)
+for pub in fin["financial_publications"]:
+    attachment = pub.get("attachment")
+    if attachment and attachment.get("downloadable"):
+        doc = fd.download_financial_document(eu_id, attachment["file_id"])
+        print(doc["file_name"], doc["content_type"], doc["download_url"])
+        break
+```
+
+Files come as filed: HTML or XHTML for German filings, XML or PDF for Austrian
+ones. Austrian files carry the Firmenbuch's CC BY 4.0 credit in
+`attribution`; keep it with the file wherever you pass it on. The
+`download_url` is valid for one day. You pay once per file, so asking again
+for a new URL is free; a file that cannot be served raises `NotFoundError`
+and costs nothing.
+
 `summary` is `None` when nothing is on file. Within it, figures resolve to the
 most recent filing that actually carries each one, so revenue and profit can
 come from *different* fiscal years — don't assume two share a year when
@@ -523,6 +546,10 @@ print("credits used so far:", credits_used)
 An exception raised in the callback reaches the caller of the method. On
 `AsyncFirmenData` the callback may also be an `async def`; the client awaits
 it.
+
+`get_credit_balance()` returns what is left — `balance`, split into
+`free_monthly` (expires at `next_free_reset`) and `purchased` — plus
+`spent_last_7_days`. It is free and works with a balance of 0.
 
 ## Configuration
 

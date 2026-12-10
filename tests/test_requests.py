@@ -306,6 +306,71 @@ async def test_include_line_items_is_deprecated_and_maps_to_details(make_client)
 
 
 # ---------------------------------------------------------------------------
+# Annual-accounts files and the credit balance
+# ---------------------------------------------------------------------------
+
+async def test_download_financial_document(make_client):
+    body = {
+        "object": "financial_document_download",
+        "eu_id": "ATBRA.034170-000",
+        "file_id": "file_12345",
+        "type": "financial_statement_annual",
+        "download_url": "https://files.example/x",
+    }
+    seen = []
+
+    def handler(request):
+        seen.append((request.method, request.url.raw_path, request.extensions["timeout"]["read"]))
+        return httpx.Response(200, json=body)
+
+    result = await call(
+        make_client(handler, api_key="k"),
+        "download_financial_document", "ATBRA.034170-000", "file_12345",
+    )
+    assert result == body
+    # Served from storage, not the register: an ordinary call with the client timeout.
+    assert seen == [(
+        "GET", b"/v1/companies/ATBRA.034170-000/financials/documents/file_12345/download", 30.0,
+    )]
+
+
+async def test_download_financial_document_encodes_both_segments(make_client):
+    seen = []
+
+    def handler(request):
+        seen.append(request.url.raw_path)
+        return httpx.Response(200, json={})
+
+    await call(make_client(handler, api_key="k"), "download_financial_document", "DE/1", "file 1")
+    assert seen == [b"/v1/companies/DE%2F1/financials/documents/file%201/download"]
+
+
+async def test_download_financial_document_not_found(make_client):
+    def handler(request):
+        return httpx.Response(404, json=problem("not-found", 404))
+
+    with pytest.raises(NotFoundError):
+        await call(
+            make_client(handler, api_key="k"), "download_financial_document", "CH1", "file_1",
+        )
+
+
+async def test_get_credit_balance(make_client):
+    body = {
+        "object": "credit_balance", "balance": 120, "free_monthly": 20,
+        "free_monthly_allowance": 50, "purchased": 100, "spent_last_7_days": 30,
+        "next_free_reset": "2027-01-01T00:00:00Z",
+    }
+
+    def handler(request):
+        assert request.method == "GET"
+        assert (request.url.path, request.url.query) == ("/v1/account/credits", b"")
+        return httpx.Response(200, json=body)
+
+    assert await call(make_client(handler, api_key="k"), "get_credit_balance") == body
+
+
+# ---------------------------------------------------------------------------
 # Live calls are never billed twice
 # ---------------------------------------------------------------------------
 

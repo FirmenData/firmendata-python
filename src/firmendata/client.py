@@ -39,7 +39,9 @@ from .types import (
     CompanyListDetailResponse,
     CompanyListsResponse,
     Country,
+    CreditBalance,
     FeedResponse,
+    FinancialDocumentDownload,
     SearchHit,
     SearchResponse,
     ShareholdersReport,
@@ -416,6 +418,31 @@ class FirmenData(_BaseClient):
             timeout=timeout,
         )
 
+    def download_financial_document(
+            self, eu_id: str, file_id: str,
+    ) -> FinancialDocumentDownload:
+        """Presigned download URL for one filed annual-accounts file.
+
+        ``file_id`` is the ``attachment["file_id"]`` of an entry in
+        ``financial_publications`` from :meth:`get_financials`; entries whose
+        attachment has ``downloadable`` set can be served. German and Austrian
+        companies only; other countries, and files that do not belong to the
+        company, raise ``NotFoundError`` (unbilled).
+
+        The file is served as filed: HTML or XHTML for German filings, XML or
+        PDF for Austrian ones. Austrian files carry the Firmenbuch's CC BY 4.0
+        credit in ``attribution``; keep it with the file wherever you pass it
+        on. ``download_url`` is valid for one day; call again for a new one.
+        Each file is billed once per account, so calling again is free.
+        A German id without its register-number suffix or branch-court part is accepted
+        when it identifies exactly one company; otherwise ``AmbiguousCompanyIdError``
+        lists the candidates.
+        """
+        return self._request(
+            "GET",
+            f"/v1/companies/{_segment(eu_id)}/financials/documents/{_segment(file_id)}/download",
+        )
+
     # -- event feeds (Beta) ------------------------------------------------
 
     def feed_new_companies(self, **filters: Unpack[FeedNewCompaniesFilters]) -> FeedResponse:
@@ -532,3 +559,15 @@ class FirmenData(_BaseClient):
     ) -> SubscriptionTestResponse:
         """Send a synthetic event to a webhook URL or email address to verify delivery."""
         return self._request("POST", "/v1/subscriptions/test", json=dict(body))
+
+    # -- account -------------------------------------------------------------
+
+    def get_credit_balance(self) -> CreditBalance:
+        """Credits left on the account: free monthly and purchased.
+
+        Free (0 credits) and works with a balance of 0. Free monthly credits
+        are spent first and expire at ``next_free_reset``; purchased credits
+        never expire. To track spend without polling, read ``credits_charged``
+        in an ``on_response`` hook.
+        """
+        return self._request("GET", "/v1/account/credits")

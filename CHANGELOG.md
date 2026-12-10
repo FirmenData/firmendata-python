@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0 (unreleased)
+
+Additive, non-breaking.
+
+- `download_financial_document(eu_id, file_id)`: presigned download URL for a
+  filed annual-accounts file (German and Austrian companies), using the
+  `attachment["file_id"]` of a `financial_publications` entry whose
+  attachment has `downloadable` set. Billed once per file.
+- `get_credit_balance()`: the account's free monthly and purchased credits.
+  Free.
+
 ## 1.7.0 (2026-12-10)
 
 Regenerated from the updated API contract. Additive; one response field is
