@@ -36,8 +36,9 @@ does this for you (see [Retries](#retries)).
 
 ## With an API key
 
-Create one at [firmendata.com](https://firmendata.com/de/developer/api-keys) —
-every account gets 800 free credits every month.
+Create one at [firmendata.com](https://firmendata.com/en/developer/api-keys) —
+every account gets 800 free credits every month, plus a one-time
+1,000 credits with its first API call (accounts with a confirmed email).
 
 ```python
 from firmendata import FirmenData
