@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.9.0 (2026-12-16)
+
+Regenerated from the updated API contract. Additive.
+
+**Estonia**
+
+- Estonian companies (`EE`, register type `EE-AR`) are now available through
+  the API: search, autocomplete, company profiles and the feeds accept and
+  return them. `Country`, `country_code` and `RegisterType` carry `EE` and
+  `EE-AR`, and `rechtsform` adds the Estonian legal forms (for example
+  `"Osaühing"`, `"Aktsiaselts"`, `"Mittetulundusühing"`).
+- Company profiles include `ee_register`: registry code, legal form (Estonian
+  and English), status and its date, registration and deletion dates, VAT
+  registration, share capital, financial-year end and the newest
+  annual-report year.
+- `region` accepts the Estonian counties (`"EE-37"` Harju, `"EE-79"` Tartu, …).
+- `InsolvencyCategory` adds the Estonian bankruptcy notice kinds, and legal
+  status events list the Estonian register (`arireg`) among their `sources`.
+
+**Also in the contract**
+
+- Search: `ust_id_nr` is accepted as another spelling of the `ust_idnr`
+  filter, matching the field name in company responses.
+- `FinancialMetric["revenue_basis"]` (`turnover`, `premiums` or
+  `insurance_revenue`) says what `revenue` measures; `claims` carries an
+  insurer's claims incurred.
+- Feed responses also carry the `pagination` object of the other list
+  endpoints.
+- Error bodies document `allowed` (422 for unknown query parameters),
+  `balance` and `cost` (402) and `existing_subscription_id` (409 on
+  subscription create).
+- Webhook payload schemas (`WebhookBody` and related) are part of the
+  generated types.
+- Response `TypedDict`s now mark every field the API always sends as
+  required: a field without a value is sent as `None`, never left out.
+
 ## 1.8.0 (2026-12-11)
 
 Additive, non-breaking.
