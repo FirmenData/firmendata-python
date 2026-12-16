@@ -38,7 +38,20 @@ class ArticlesEntry(TypedDict):
 class AutocompleteHit(TypedDict):
     company_number: str | None
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
+        'DE',
+        'CH',
+        'AT',
+        'GB',
+        'IE',
+        'ES',
+        'PL',
+        'CZ',
+        'BE',
+        'LV',
+        'DK',
+        'NO',
+        'EE',
+        'FR',
     ]
     display_name: str
     eu_id: str
@@ -265,7 +278,7 @@ CompanySize: TypeAlias = Literal['kleinst', 'klein', 'mittelgross']
 
 
 Country: TypeAlias = Literal[
-    'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
+    'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE', 'FR'
 ]
 
 
@@ -391,7 +404,20 @@ class FeedCompany(TypedDict):
     city: str | None
     company_number: str | None
     country: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
+        'DE',
+        'CH',
+        'AT',
+        'GB',
+        'IE',
+        'ES',
+        'PL',
+        'CZ',
+        'BE',
+        'LV',
+        'DK',
+        'NO',
+        'EE',
+        'FR',
     ]
     eu_id: str | None
     legal_form: str | None
@@ -575,11 +601,15 @@ class InsolvencyBlock(TypedDict):
 InsolvencyCategory: TypeAlias = Literal[
     'Abweisungen mangels Masse',
     'Administration',
+    "Adoption d'un plan",
     'Apertura de la fase de liquidación',
     'Aufhebung der Nachlassstundung',
     'Bestätigung des Nachlassvertrages',
+    "Clôture pour insuffisance d'actif",
     'Company voluntary arrangement',
     'Conclusión del concurso',
+    'Conversion en liquidation judiciaire',
+    'Conversion en redressement judiciaire',
     "Creditors' voluntary liquidation",
     'Declaración de concurso',
     'Definitive Nachlassstundung',
@@ -602,6 +632,9 @@ InsolvencyCategory: TypeAlias = Literal[
     'Oddalenie wniosku o ogłoszenie upadłości',
     'Ogłoszenie upadłości',
     'Otwarcie postępowania restrukturyzacyjnego',
+    "Ouverture d'une procédure de redressement judiciaire",
+    "Ouverture d'une procédure de sauvegarde",
+    'Ouverture de liquidation judiciaire',
     'Overseas winding up',
     'Pabeigta bankrota procedūra',
     'Pabeigta sanācija',
@@ -968,6 +1001,8 @@ class LegalStatusEvent(TypedDict):
             'dkcvr',
             'brreg',
             'arireg',
+            'sirene',
+            'bodacc',
             'msig',
         ]
     ]
@@ -1693,6 +1728,98 @@ Rechtsform: TypeAlias = Literal[
     'Kohaliku omavalitsuse asutus',
     'Riigiasutus',
     'Avalik-õiguslik juriidiline isik',
+    "Agence commerciale d'État étranger (RCS)",
+    'Société commerciale étrangère (RCS)',
+    'Société de caution mutuelle',
+    'Société coopérative de banque populaire',
+    'Caisse de crédit maritime mutuel',
+    'Caisse (fédérale) de crédit mutuel',
+    'Association coopérative inscrite',
+    "Caisse d'épargne coopérative",
+    'Société en nom collectif',
+    'Société en nom collectif coopérative',
+    'Société en commandite simple',
+    'Société en commandite simple coopérative',
+    'Société en commandite par actions',
+    'SCA coopérative',
+    'Société en libre partenariat (SLP)',
+    'SPFPL SCA',
+    'SELCA',
+    'SARL nationale',
+    "SARL d'économie mixte",
+    'SARL SICOMI',
+    'SARL immobilière de gestion',
+    'SARL SAFER',
+    "SARL mixte d'intérêt agricole (SMIA)",
+    "SARL d'intérêt collectif agricole (SICA)",
+    "SARL d'attribution",
+    'SARL coopérative de construction',
+    'SARL coopérative de consommation',
+    'SARL coopérative artisanale',
+    "SARL coopérative d'intérêt maritime",
+    'SARL coopérative de transport',
+    'SARL coopérative de production (SCOP)',
+    'SARL union de sociétés coopératives',
+    'Autre SARL coopérative',
+    'SPFPL SARL',
+    'SELARL',
+    'SARL (s.a.i.)',
+    'SA à participation ouvrière à CA',
+    "SA nationale à conseil d'administration",
+    "SA d'économie mixte à CA",
+    'Fonds à forme sociétale à CA',
+    'SA SICOMI à CA',
+    "SA immobilière d'investissement à CA",
+    'SA SAFER à CA',
+    'SA SMIA à CA',
+    'SA SICA à CA',
+    "SA d'attribution à CA",
+    'SA coop. de construction à CA',
+    "SA de HLM à conseil d'administration",
+    'SA coop. de production de HLM à CA',
+    'SA de crédit immobilier à CA',
+    'SA coop. de consommation à CA',
+    'SA coop. de commerçants-détaillants à CA',
+    'SA coop. artisanale à CA',
+    "SA coop. d'intérêt maritime à CA",
+    'SA coop. de transport à CA',
+    'SA SCOP à CA',
+    'SA union de coopératives à CA',
+    'Autre SA coopérative à CA',
+    'SPFPL SA à CA',
+    'SELAFA à CA',
+    "SA à conseil d'administration (s.a.i.)",
+    'SA à participation ouvrière à directoire',
+    'SA nationale à directoire',
+    "SA d'économie mixte à directoire",
+    'Fonds à forme sociétale\xa0à directoire',
+    'SA SICOMI à directoire',
+    "SA immob. d'investissement à directoire",
+    'Safer anonyme à directoire',
+    "SA mixte d'intérêt agricole (SMIA)",
+    "SA d'intérêt collectif agricole (SICA)",
+    "SA d'attribution à directoire",
+    'SA coop. de construction à directoire',
+    'SA de HLM à directoire',
+    'SA coop. de production HLM à directoire',
+    'SA de crédit immobilier à directoire',
+    'SA coop. de consommation à directoire',
+    'SA coop. de détaillants à directoire',
+    'SA coopérative artisanale à directoire',
+    "SA coop. d'intérêt maritime à directoire",
+    'SA coopérative de transport à directoire',
+    'SA SCOP à directoire',
+    'SA union de coopératives à directoire',
+    'Autre SA coopérative à directoire',
+    'SPFPL SA à directoire',
+    'SELAFA à directoire',
+    'SA à directoire (s.a.i.)',
+    'SAS, société par actions simplifiée',
+    'SPFPL SAS',
+    'SELAS',
+    'Société européenne',
+    'GEIE',
+    "Groupement d'intérêt économique (GIE)",
 ]
 
 
@@ -1958,6 +2085,27 @@ RegionCode: TypeAlias = Literal[
     'EE-81',
     'EE-84',
     'EE-87',
+    'FR-ARA',
+    'FR-BFC',
+    'FR-BRE',
+    'FR-CVL',
+    'FR-20R',
+    'FR-GES',
+    'FR-HDF',
+    'FR-IDF',
+    'FR-NOR',
+    'FR-NAQ',
+    'FR-OCC',
+    'FR-PDL',
+    'FR-PAC',
+    'FR-971',
+    'FR-972',
+    'FR-973',
+    'FR-974',
+    'FR-976',
+    'FR-MF',
+    'FR-BL',
+    'FR-PM',
 ]
 
 
@@ -2142,6 +2290,7 @@ RegisterType: TypeAlias = Literal[
     'DK-CVR',
     'NO-ENH',
     'EE-AR',
+    'FR-SIREN',
 ]
 
 
@@ -2169,7 +2318,20 @@ class SearchHit(TypedDict):
     address: Address | None
     company_number: str | None
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
+        'DE',
+        'CH',
+        'AT',
+        'GB',
+        'IE',
+        'ES',
+        'PL',
+        'CZ',
+        'BE',
+        'LV',
+        'DK',
+        'NO',
+        'EE',
+        'FR',
     ]
     cpv_award_codes: list[str]
     display_name: str
@@ -2624,7 +2786,20 @@ class CompanyDocumentDownload(TypedDict):
 
 class CompanyDocumentList(TypedDict):
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
+        'DE',
+        'CH',
+        'AT',
+        'GB',
+        'IE',
+        'ES',
+        'PL',
+        'CZ',
+        'BE',
+        'LV',
+        'DK',
+        'NO',
+        'EE',
+        'FR',
     ]
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
@@ -2758,6 +2933,32 @@ class FounderProfileBlock(TypedDict):
     object: Literal['founder_profile']
     oldest_founder_birth_year: int | None
     succession_risk: bool | None
+
+
+class FrRegisterBlock(TypedDict):
+    capital: Money | None
+    created_on: str | None
+    data_as_of: str | None
+    dissolved_on: str | None
+    domains: list[str]
+    dormant_since: str | None
+    enterprise_category: Literal['PME', 'ETI', 'GE'] | None
+    enterprise_category_year: int | None
+    ess: bool | None
+    greffe_code: str | None
+    liquidation_closed_on: str | None
+    mission_company: bool | None
+    naf25_code: str | None
+    naf_code: str | None
+    object: Literal['fr_register']
+    partial_diffusion: bool
+    prospecting_opt_out: bool
+    purpose: str | None
+    registered_on: str | None
+    seat_siret: str | None
+    siren: str
+    size_band: str | None
+    size_band_year: int | None
 
 
 class GroupAccountsReference(TypedDict):
@@ -3125,7 +3326,20 @@ class CompanyDetail(TypedDict):
     company_number: str | None
     contact: ContactBlock
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
+        'DE',
+        'CH',
+        'AT',
+        'GB',
+        'IE',
+        'ES',
+        'PL',
+        'CZ',
+        'BE',
+        'LV',
+        'DK',
+        'NO',
+        'EE',
+        'FR',
     ]
     cz_register: CzRegisterBlock | None
     data_coverage: list[DataCoverageNote] | None
@@ -3143,6 +3357,7 @@ class CompanyDetail(TypedDict):
     founded_at: str | None
     founder_profile: FounderProfileBlock | None
     founding_document_date: str | None
+    fr_register: NotRequired[FrRegisterBlock | None]
     freshness: Freshness
     ie_filing_status: IeFilingStatusBlock | None
     industry_categorization: IndustryBlock
