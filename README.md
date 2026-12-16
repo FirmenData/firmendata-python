@@ -2,8 +2,8 @@
 
 Official Python client for the [firmendata](https://firmendata.com) API — company
 data from the public registers of Germany, Austria, Switzerland, the UK,
-Ireland, Spain, Poland, Czechia, Belgium, Latvia, Denmark and Norway: register
-search, parsed annual financial statements, company profiles, register
+Ireland, Spain, Poland, Czechia, Belgium, Latvia, Denmark, Norway and Estonia:
+register search, parsed annual financial statements, company profiles, register
 documents, and ownership chains for KYC.
 
 [![PyPI](https://img.shields.io/pypi/v/firmendata)](https://pypi.org/project/firmendata/)
@@ -26,7 +26,7 @@ for hit in FirmenData().autocomplete("siemens")["data"]:
 ```
 
 Optionally pass `country="DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"`,
-`"PL"`, `"CZ"`, `"BE"`, `"LV"`, `"DK"` or `"NO"` to restrict autocomplete to
+`"PL"`, `"CZ"`, `"BE"`, `"LV"`, `"DK"`, `"NO"` or `"EE"` to restrict autocomplete to
 one country; omitting it searches all countries.
 
 Keyless calls are rate limited, modestly and by address — enough to try the
@@ -99,21 +99,21 @@ presence, connected person or EU public-procurement role; see the
 [filter reference](https://api.firmendata.com/v1/docs#tag/Search).
 
 Use `country="DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"`, `"PL"`, `"CZ"`,
-`"BE"`, `"LV"`, `"DK"` or `"NO"` for a single country, `register_type` (for
-example `"IE-CRO"`, `"ES-RM"`, `"CZ-VR"` or `"NO-ENH"`) for a single register, and `canton=["ZH", "BE"]` for Swiss cantons; `bundesland` also takes the Austrian
+`"BE"`, `"LV"`, `"DK"`, `"NO"` or `"EE"` for a single country, `register_type`
+(for example `"IE-CRO"`, `"ES-RM"`, `"CZ-VR"`, `"NO-ENH"` or `"EE-AR"`) for a single register, and `canton=["ZH", "BE"]` for Swiss cantons; `bundesland` also takes the Austrian
 states (`"Wien"`, `"Tirol"`, …). `rechtsform` includes Swiss and Austrian
 forms such as `"AG (CH)"`, `"GmbH (CH)"` and `"GmbH (AT)"`, and
 `register_court` the Austrian Firmenbuch courts (`"Handelsgericht Wien"`, …).
 The legal forms of the other countries are accepted as well, such as
-`"PLC (IE)"`, `"Sociedad Limitada"`, `"Společnost s ručením omezeným"` or
-`"Aksjeselskap"`. `region` selects regions in any country by key — ISO 3166-2
+`"PLC (IE)"`, `"Sociedad Limitada"`, `"Společnost s ručením omezeným"`,
+`"Aksjeselskap"` or `"Osaühing"`. `region` selects regions in any country by key — ISO 3166-2
 (`"DE-BY"`, `"NO-03"`, …) or, for the UK, the ONS region code — and
 `legal_form_category` a legal form family across countries, for example
 `fd.search(region=["NO-03"], legal_form_category=["limited_company"])`.
 `sort="name"` defaults to ascending. Search and autocomplete hits include
 `registered_seat`; company profiles, search and autocomplete hits include
 `country_code` (`"DE"`, `"AT"`, `"CH"`, `"GB"`, `"IE"`, `"ES"`, `"PL"`, `"CZ"`,
-`"BE"`, `"LV"`, `"DK"` or `"NO"`).
+`"BE"`, `"LV"`, `"DK"`, `"NO"` or `"EE"`).
 
 > **Filtering on size? Use `total_assets`, not `revenue`.** Small and
 > medium-sized German companies file abridged accounts — a balance sheet, but

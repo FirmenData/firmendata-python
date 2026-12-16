@@ -2,113 +2,112 @@
 #   filename:  openapi.v1.json
 
 from __future__ import annotations
-from typing import Any, Literal, NotRequired, TypeAlias, TypedDict
+from typing import Any, Literal, NotRequired, TypeAlias
+from typing_extensions import TypedDict
 
 
 class Address(TypedDict):
-    city: NotRequired[str | None]
-    country_code: NotRequired[str]
-    federal_state: NotRequired[str | None]
-    formatted_display: NotRequired[str | None]
-    house_number: NotRequired[str | None]
-    latitude: NotRequired[float | None]
-    longitude: NotRequired[float | None]
-    object: NotRequired[Literal['address']]
-    postal_code: NotRequired[str | None]
-    street: NotRequired[str | None]
+    city: str | None
+    country_code: str
+    federal_state: str | None
+    formatted_display: str | None
+    house_number: str | None
+    latitude: float | None
+    longitude: float | None
+    object: Literal['address']
+    postal_code: str | None
+    street: str | None
 
 
 class AddressEntry(TypedDict):
     address: Address
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['address_entry']]
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['address_entry']
 
 
 class ArticlesEntry(TypedDict):
     change: Literal['created', 'amended']
-    document_date: NotRequired[str | None]
-    document_type: NotRequired[str | None]
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['articles_entry']]
+    document_date: str | None
+    document_type: str | None
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['articles_entry']
 
 
 class AutocompleteHit(TypedDict):
-    company_number: NotRequired[str | None]
+    company_number: str | None
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
     ]
     display_name: str
     eu_id: str
     legal_name: str
-    object: NotRequired[Literal['autocomplete_hit']]
-    register_canton: NotRequired[str | None]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
-    uid: NotRequired[str | None]
+    object: Literal['autocomplete_hit']
+    register_canton: str | None
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
+    registered_seat: str | None
+    uid: str | None
 
 
 class BeLegalForm(TypedDict):
-    abbreviation_fr: NotRequired[str | None]
-    abbreviation_nl: NotRequired[str | None]
+    abbreviation_fr: str | None
+    abbreviation_nl: str | None
     code: str
-    name_de: NotRequired[str | None]
-    name_en: NotRequired[str | None]
-    name_fr: NotRequired[str | None]
-    name_nl: NotRequired[str | None]
-    object: NotRequired[Literal['be_legal_form']]
+    name_de: str | None
+    name_en: str | None
+    name_fr: str | None
+    name_nl: str | None
+    object: Literal['be_legal_form']
 
 
 class BeMainActivity(TypedDict):
     code: str
-    object: NotRequired[Literal['be_main_activity']]
-    title: NotRequired[str | None]
+    object: Literal['be_main_activity']
+    title: str | None
     version: str
 
 
 class BeRegisterBlock(TypedDict):
-    data_as_of: NotRequired[str | None]
-    ended_on: NotRequired[str | None]
+    data_as_of: str | None
+    ended_on: str | None
     enterprise_number: str
-    establishments: NotRequired[int]
-    filed_legal_form: NotRequired[BeLegalForm | None]
-    juridical_situation: NotRequired[str | None]
-    juridical_situation_code: NotRequired[str | None]
-    legal_form: NotRequired[BeLegalForm | None]
-    main_activity: NotRequired[BeMainActivity | None]
-    object: NotRequired[Literal['be_register']]
-    replaced_by: NotRequired[str | None]
-    seat_country: NotRequired[str | None]
-    situation_since: NotRequired[str | None]
-    started_on: NotRequired[str | None]
-    status: NotRequired[
-        Literal['active', 'in_liquidation', 'insolvent', 'dissolved', 'deleted']
-    ]
-    status_since: NotRequired[str | None]
+    establishments: int
+    filed_legal_form: BeLegalForm | None
+    juridical_situation: str | None
+    juridical_situation_code: str | None
+    legal_form: BeLegalForm | None
+    main_activity: BeMainActivity | None
+    object: Literal['be_register']
+    replaced_by: str | None
+    seat_country: str | None
+    situation_since: str | None
+    started_on: str | None
+    status: Literal['active', 'in_liquidation', 'insolvent', 'dissolved', 'deleted']
+    status_since: str | None
 
 
 class BilanzAttachment(TypedDict):
-    content_type: NotRequired[str | None]
-    downloadable: NotRequired[bool]
-    fetched_at: NotRequired[str | None]
+    content_type: str | None
+    downloadable: bool
+    fetched_at: str | None
     file_id: str
-    file_name: NotRequired[str | None]
-    file_size_bytes: NotRequired[int | None]
-    file_type: NotRequired[str | None]
-    object: NotRequired[Literal['bilanz_attachment']]
-    public_name: NotRequired[str | None]
+    file_name: str | None
+    file_size_bytes: int | None
+    file_type: str | None
+    object: Literal['bilanz_attachment']
+    public_name: str | None
 
 
 class BoardRepresentation(TypedDict):
-    excluded: NotRequired[bool]
-    exempt_from_self_dealing_ban: NotRequired[bool]
-    joint: NotRequired[bool]
-    joint_with: NotRequired[str | None]
-    object: NotRequired[Literal['board_representation']]
-    sole: NotRequired[bool]
+    excluded: bool
+    exempt_from_self_dealing_ban: bool
+    joint: bool
+    joint_with: str | None
+    object: Literal['board_representation']
+    sole: bool
 
 
 Bundesland: TypeAlias = Literal[
@@ -142,11 +141,11 @@ Bundesland: TypeAlias = Literal[
 
 class BusinessBranch(TypedDict):
     name: str
-    object: NotRequired[Literal['business_branch']]
-    parent_name: NotRequired[str | None]
-    percentage_of_total: NotRequired[float | None]
-    revenue: NotRequired[float | None]
-    revenue_unit: NotRequired[str | None]
+    object: Literal['business_branch']
+    parent_name: str | None
+    percentage_of_total: float | None
+    revenue: float | None
+    revenue_unit: str | None
 
 
 Canton: TypeAlias = Literal[
@@ -181,26 +180,26 @@ Canton: TypeAlias = Literal[
 
 class CharityAreaOfOperation(TypedDict):
     name: str
-    parent: NotRequired[str | None]
-    type: NotRequired[str | None]
+    parent: str | None
+    type: str | None
 
 
 class CharityClassification(TypedDict):
-    code: NotRequired[int | None]
-    description: NotRequired[str | None]
+    code: int | None
+    description: str | None
     type: Literal['What', 'Who', 'How']
 
 
 class ClassificationCode(TypedDict):
     code: str
-    object: NotRequired[Literal['classification_code']]
-    title_de: NotRequired[str | None]
-    title_en: NotRequired[str | None]
+    object: Literal['classification_code']
+    title_de: str | None
+    title_en: str | None
 
 
 class ClassificationRepresentation(TypedDict):
-    codes: NotRequired[list[ClassificationCode]]
-    object: NotRequired[Literal['classification_representation']]
+    codes: list[ClassificationCode]
+    object: Literal['classification_representation']
     partial: bool
     scheme: Literal['nace_rev_2_1', 'wz_2008', 'nace_rev_2', 'isic_rev_4']
 
@@ -209,9 +208,9 @@ class CompanyDocument(TypedDict):
     file_id: str
     file_name_de: str
     file_name_en: str
-    is_outdated: NotRequired[bool]
-    object: NotRequired[Literal['company_document']]
-    published_at: NotRequired[str | None]
+    is_outdated: bool
+    object: Literal['company_document']
+    published_at: str | None
     type: Literal[
         'register_extract_current',
         'register_extract_chronological',
@@ -226,15 +225,15 @@ class CompanyDocument(TypedDict):
 
 
 class CompanyDocumentListItem(TypedDict):
-    document_date: NotRequired[str | None]
-    document_id: NotRequired[str | None]
-    fetched_at: NotRequired[str | None]
-    file_id: NotRequired[str | None]
+    document_date: str | None
+    document_id: str | None
+    fetched_at: str | None
+    file_id: str | None
     is_latest: bool
-    is_outdated: NotRequired[bool]
-    label: NotRequired[str | None]
-    object: NotRequired[Literal['company_document_listing']]
-    published_at: NotRequired[str | None]
+    is_outdated: bool
+    label: str | None
+    object: Literal['company_document_listing']
+    published_at: str | None
     stored: bool
     type: Literal[
         'register_extract_current',
@@ -249,13 +248,13 @@ class CompanyDocumentListItem(TypedDict):
 
 
 class CompanyListSummary(TypedDict):
-    alerts_enabled: NotRequired[bool]
-    company_count: NotRequired[int]
+    alerts_enabled: bool
+    company_count: int
     created_at: str
-    is_shared: NotRequired[bool]
+    is_shared: bool
     list_id: int
     name: str
-    object: NotRequired[Literal['company_list']]
+    object: Literal['company_list']
     updated_at: str
 
 
@@ -266,7 +265,7 @@ CompanySize: TypeAlias = Literal['kleinst', 'klein', 'mittelgross']
 
 
 Country: TypeAlias = Literal[
-    'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+    'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
 ]
 
 
@@ -274,96 +273,96 @@ class CreditBalance(TypedDict):
     balance: int
     free_monthly: int
     free_monthly_allowance: int
-    next_free_reset: NotRequired[str | None]
-    object: NotRequired[Literal['credit_balance']]
+    next_free_reset: str | None
+    object: Literal['credit_balance']
     purchased: int
     spent_last_7_days: int
 
 
 class CzEmployees(TypedDict):
-    category: NotRequired[str | None]
-    max: NotRequired[int | None]
+    category: str | None
+    max: int | None
     min: int
-    object: NotRequired[Literal['cz_employees']]
+    object: Literal['cz_employees']
 
 
 class CzNaceCode(TypedDict):
     code: str
     edition: Literal['nace_rev2', 'nace_2025']
-    object: NotRequired[Literal['cz_nace_code']]
+    object: Literal['cz_nace_code']
 
 
 class CzRegisterBlock(TypedDict):
-    court: NotRequired[str | None]
-    data_as_of: NotRequired[str | None]
-    deleted_on: NotRequired[str | None]
-    employees: NotRequired[CzEmployees | None]
-    file_mark: NotRequired[str | None]
-    founded_on: NotRequired[str | None]
-    ico: NotRequired[str | None]
-    nace_codes: NotRequired[list[CzNaceCode]]
-    object: NotRequired[Literal['cz_register']]
-    purposes: NotRequired[list[str]]
-    register: NotRequired[
+    court: str | None
+    data_as_of: str | None
+    deleted_on: str | None
+    employees: CzEmployees | None
+    file_mark: str | None
+    founded_on: str | None
+    ico: str | None
+    nace_codes: list[CzNaceCode]
+    object: Literal['cz_register']
+    purposes: list[str]
+    register: (
         Literal[
             'obchodni', 'spolkovy', 'nadacni', 'ustavu', 'svj', 'ops', 'sverenske_fondy'
         ]
         | None
-    ]
-    register_name: NotRequired[str | None]
-    registered_on: NotRequired[str | None]
+    )
+    register_name: str | None
+    registered_on: str | None
 
 
 class DataCoverageNote(TypedDict):
     area: Literal[
         'management', 'shareholders', 'ubo', 'financials', 'documents', 'history'
     ]
-    object: NotRequired[Literal['data_coverage_note']]
+    object: Literal['data_coverage_note']
     reason: str
-    status: NotRequired[Literal['not_available']]
+    status: Literal['not_available']
 
 
 class DkIndustry(TypedDict):
     code: str
-    object: NotRequired[Literal['dk_industry']]
+    object: Literal['dk_industry']
     scheme: str
-    text: NotRequired[str | None]
+    text: str | None
 
 
 class DkLegalForm(TypedDict):
-    abbreviation: NotRequired[str | None]
+    abbreviation: str | None
     code: int
     label: str
     label_en: str
-    object: NotRequired[Literal['dk_legal_form']]
+    object: Literal['dk_legal_form']
 
 
 class DocumentsCoverage(TypedDict):
-    external_url: NotRequired[str | None]
-    object: NotRequired[Literal['documents_coverage']]
-    reason: NotRequired[str | None]
+    external_url: str | None
+    object: Literal['documents_coverage']
+    reason: str | None
     status: Literal['available', 'not_applicable']
 
 
 class EmployeeYear(TypedDict):
-    full_time: NotRequired[int | None]
-    object: NotRequired[Literal['employee_year']]
-    part_time: NotRequired[int | None]
-    total: NotRequired[int | None]
+    full_time: int | None
+    object: Literal['employee_year']
+    part_time: int | None
+    total: int | None
     year: int
 
 
 class EsRegisterBlock(TypedDict):
     borme_url: str
-    constituted_on: NotRequired[str | None]
-    data_as_of: NotRequired[str | None]
-    moved_from_eu_id: NotRequired[str | None]
-    moved_to_eu_id: NotRequired[str | None]
-    object: NotRequired[Literal['es_register']]
-    operations_started_on: NotRequired[str | None]
-    register_status: NotRequired[str | None]
-    register_status_date: NotRequired[str | None]
-    status_kind: NotRequired[
+    constituted_on: str | None
+    data_as_of: str | None
+    moved_from_eu_id: str | None
+    moved_to_eu_id: str | None
+    object: Literal['es_register']
+    operations_started_on: str | None
+    register_status: str | None
+    register_status_date: str | None
+    status_kind: (
         Literal[
             'active',
             'in_liquidation',
@@ -377,57 +376,57 @@ class EsRegisterBlock(TypedDict):
             'insolvent',
         ]
         | None
-    ]
-    unipersonal: NotRequired[bool | None]
-    website: NotRequired[str | None]
+    )
+    unipersonal: bool | None
+    website: str | None
 
 
 class EuSmeDeclaration(TypedDict):
     declared_on: str
     is_sme: bool
-    object: NotRequired[Literal['eu_sme_declaration']]
+    object: Literal['eu_sme_declaration']
 
 
 class FeedCompany(TypedDict):
-    city: NotRequired[str | None]
-    company_number: NotRequired[str | None]
+    city: str | None
+    company_number: str | None
     country: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
     ]
-    eu_id: NotRequired[str | None]
-    legal_form: NotRequired[str | None]
-    nace_code: NotRequired[str | None]
-    name: NotRequired[str | None]
-    rechtsform_code: NotRequired[int | None]
-    register_court: NotRequired[str | None]
-    register_id: NotRequired[str | None]
-    register_type: NotRequired[str | None]
-    state: NotRequired[str | None]
+    eu_id: str | None
+    legal_form: str | None
+    nace_code: str | None
+    name: str | None
+    rechtsform_code: int | None
+    register_court: str | None
+    register_id: str | None
+    register_type: str | None
+    state: str | None
 
 
 class FeedInsolvency(TypedDict):
-    category: NotRequired[str | None]
-    court: NotRequired[str | None]
-    publication_ref: NotRequired[str | None]
-    publish_date: NotRequired[str | None]
+    category: str | None
+    court: str | None
+    publication_ref: str | None
+    publish_date: str | None
 
 
 class FeedLinks(TypedDict):
-    company: NotRequired[str | None]
+    company: str | None
 
 
 class FinancialDocumentDownload(TypedDict):
-    attribution: NotRequired[str | None]
+    attribution: str | None
     content_type: str
     download_url: str
     download_url_expires_at: str
     eu_id: str
     file_id: str
     file_name: str
-    file_size_bytes: NotRequired[int | None]
-    fiscal_year: NotRequired[int | None]
-    object: NotRequired[Literal['financial_document_download']]
-    published_at: NotRequired[str | None]
+    file_size_bytes: int | None
+    fiscal_year: int | None
+    object: Literal['financial_document_download']
+    published_at: str | None
     title: str
     type: Literal[
         'financial_statement_annual',
@@ -437,10 +436,10 @@ class FinancialDocumentDownload(TypedDict):
 
 
 class FinancialPublication(TypedDict):
-    attachment: NotRequired[BilanzAttachment | None]
-    fiscal_year: NotRequired[int | None]
+    attachment: BilanzAttachment | None
+    fiscal_year: int | None
     id: str
-    object: NotRequired[Literal['financial_publication']]
+    object: Literal['financial_publication']
     published_at: str
     title: str
     type: Literal[
@@ -451,45 +450,43 @@ class FinancialPublication(TypedDict):
 
 
 class FinancialRow(TypedDict):
-    current_value: NotRequired[float | None]
-    object: NotRequired[Literal['financial_row']]
-    previous_value: NotRequired[float | None]
+    current_value: float | None
+    object: Literal['financial_row']
+    previous_value: float | None
     report_type: str
-    section: NotRequired[str | None]
-    statement_scope: NotRequired[Literal['entity', 'group'] | None]
-    subsection: NotRequired[str | None]
-    subsubsection: NotRequired[str | None]
-    subsubsubsection: NotRequired[str | None]
+    section: str | None
+    statement_scope: Literal['entity', 'group'] | None
+    subsection: str | None
+    subsubsection: str | None
+    subsubsubsection: str | None
     title: str
     year: int
 
 
 class FirstRegisterEntry(TypedDict):
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    first_registered_date: NotRequired[str | None]
-    founding_document_date: NotRequired[str | None]
-    founding_document_type: NotRequired[str | None]
-    object: NotRequired[Literal['first_register_entry']]
-    origin: NotRequired[
-        Literal['founding', 'transfer', 'conversion', 'charter_predates']
-    ]
+    entry_date: str | None
+    entry_number: int | None
+    first_registered_date: str | None
+    founding_document_date: str | None
+    founding_document_type: str | None
+    object: Literal['first_register_entry']
+    origin: Literal['founding', 'transfer', 'conversion', 'charter_predates']
 
 
 class FounderRecordItem(TypedDict):
-    birth_year: NotRequired[int | None]
-    entry_date: NotRequired[str | None]
-    first_name: NotRequired[str | None]
-    last_name: NotRequired[str | None]
-    object: NotRequired[Literal['founder']]
-    role: NotRequired[str | None]
-    share_percent: NotRequired[float | None]
-    still_serving: NotRequired[bool]
+    birth_year: int | None
+    entry_date: str | None
+    first_name: str | None
+    last_name: str | None
+    object: Literal['founder']
+    role: str | None
+    share_percent: float | None
+    still_serving: bool
 
 
 class Freshness(TypedDict):
-    last_checked_at: NotRequired[str | None]
-    object: NotRequired[Literal['freshness']]
+    last_checked_at: str | None
+    object: Literal['freshness']
     realtime_fetching_status: Literal[
         'success',
         'platform_unavailable',
@@ -501,32 +498,32 @@ class Freshness(TypedDict):
 
 
 class HistoryBranch(TypedDict):
-    address: NotRequired[str | None]
-    city: NotRequired[str | None]
-    name: NotRequired[str | None]
-    object: NotRequired[Literal['branch']]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[str | None]
-    register_type: NotRequired[str | None]
+    address: str | None
+    city: str | None
+    name: str | None
+    object: Literal['branch']
+    register_court: str | None
+    register_number: str | None
+    register_type: str | None
 
 
 class HistoryCoverage(TypedDict):
-    object: NotRequired[Literal['history_coverage']]
-    reason: NotRequired[str | None]
+    object: Literal['history_coverage']
+    reason: str | None
     status: Literal['available', 'not_available']
 
 
 class IeFilingStatusBlock(TypedDict):
-    annual_return_overdue: NotRequired[bool | None]
-    company_number: NotRequired[str | None]
+    annual_return_overdue: bool | None
+    company_number: str | None
     cro_search_url: str
-    data_as_of: NotRequired[str | None]
-    last_accounts_made_up_to: NotRequired[str | None]
-    last_annual_return_on: NotRequired[str | None]
-    next_annual_return_due: NotRequired[str | None]
-    object: NotRequired[Literal['ie_filing_status']]
-    register_status: NotRequired[str | None]
-    register_status_date: NotRequired[str | None]
+    data_as_of: str | None
+    last_accounts_made_up_to: str | None
+    last_annual_return_on: str | None
+    next_annual_return_due: str | None
+    object: Literal['ie_filing_status']
+    register_status: str | None
+    register_status_date: str | None
 
 
 IndustrySlug: TypeAlias = Literal[
@@ -556,25 +553,23 @@ IndustrySlug: TypeAlias = Literal[
 
 
 class InsolvencyBlock(TypedDict):
-    case_number: NotRequired[str | None]
-    court_name: NotRequired[str | None]
-    current_status: NotRequired[
-        Literal[
-            'active',
-            'preliminary',
-            'in_insolvency',
-            'rejected',
-            'terminated',
-            'in_liquidation',
-            'dissolved',
-        ]
+    case_number: str | None
+    court_name: str | None
+    current_status: Literal[
+        'active',
+        'preliminary',
+        'in_insolvency',
+        'rejected',
+        'terminated',
+        'in_liquidation',
+        'dissolved',
     ]
-    has_insolvency: NotRequired[bool]
-    has_liquidator: NotRequired[bool]
-    is_dissolved: NotRequired[bool]
-    most_recent_event_at: NotRequired[str | None]
-    object: NotRequired[Literal['insolvency_status']]
-    self_administration: NotRequired[bool]
+    has_insolvency: bool
+    has_liquidator: bool
+    is_dissolved: bool
+    most_recent_event_at: str | None
+    object: Literal['insolvency_status']
+    self_administration: bool
 
 
 InsolvencyCategory: TypeAlias = Literal[
@@ -597,6 +592,7 @@ InsolvencyCategory: TypeAlias = Literal[
     'Konkurs åpnet',
     'Konkurseröffnung',
     'Konkursverfahren eröffnet',
+    'Lõpparuande kinnitamisega pankrotimenetluse lõpetamise teade',
     'Maksātnespējas process',
     'Maksātnespējas process izbeigts mantas neesamības dēļ',
     'Moratorium',
@@ -609,6 +605,13 @@ InsolvencyCategory: TypeAlias = Literal[
     'Overseas winding up',
     'Pabeigta bankrota procedūra',
     'Pabeigta sanācija',
+    'Pankroti väljakuulutamise teade',
+    'Pankroti väljakuulutamiskanne',
+    'Pankrotiavalduse menetluse raugemine',
+    'Pankrotihalduri vahetumise teade',
+    'Pankrotimenetluse lõpetamise teade',
+    'Pankrotimenetluse lõppemine',
+    'Pankrotimenetluse raugemine',
     'Parādnieks nokārtojis saistības',
     'Pasludināts maksātnespējas process',
     'Povolení reorganizace',
@@ -631,6 +634,7 @@ InsolvencyCategory: TypeAlias = Literal[
     'Tiesvedības izbeigšana',
     'Utenlandsk insolvensbehandling',
     'Utenlandsk insolvensbehandling avsluttet',
+    'Võlausaldajate esimese üldkoosoleku toimumise teade',
     'Widerruf des Konkurses',
     'Winding-up order',
     'Zahájení insolvenčního řízení',
@@ -920,11 +924,11 @@ LegalFormCategory: TypeAlias = Literal[
 
 
 class LegalFormEntry(TypedDict):
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
+    entry_date: str | None
+    entry_number: int | None
     legal_form: str
-    object: NotRequired[Literal['legal_form_entry']]
-    previous_legal_form: NotRequired[str | None]
+    object: Literal['legal_form_entry']
+    previous_legal_form: str | None
 
 
 LegalStatus: TypeAlias = Literal[
@@ -933,63 +937,61 @@ LegalStatus: TypeAlias = Literal[
 
 
 class LegalStatusEvent(TypedDict):
-    case_number: NotRequired[str | None]
+    case_number: str | None
     category: str
-    court_name: NotRequired[str | None]
-    decision_date: NotRequired[str | None]
-    dissolved: NotRequired[bool]
-    effective_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    event_date: NotRequired[str | None]
-    ex_officio: NotRequired[bool]
-    legal_basis: NotRequired[list[str]]
-    object: NotRequired[Literal['legal_status_event']]
-    self_administration: NotRequired[bool]
-    sources: NotRequired[
-        list[
-            Literal[
-                'si',
-                'cd',
-                'portal',
-                'shab',
-                'firmenbuch',
-                'companies_house',
-                'cro',
-                'iris',
-                'borme',
-                'krs',
-                'czvr',
-                'cz_isir',
-                'kbo',
-                'urlv',
-                'dkcvr',
-                'brreg',
-            ]
+    court_name: str | None
+    decision_date: str | None
+    dissolved: bool
+    effective_date: str | None
+    entry_number: int | None
+    event_date: str | None
+    ex_officio: bool
+    legal_basis: list[str]
+    object: Literal['legal_status_event']
+    self_administration: bool
+    sources: list[
+        Literal[
+            'si',
+            'cd',
+            'portal',
+            'shab',
+            'firmenbuch',
+            'companies_house',
+            'cro',
+            'iris',
+            'borme',
+            'krs',
+            'czvr',
+            'cz_isir',
+            'kbo',
+            'urlv',
+            'dkcvr',
+            'brreg',
+            'arireg',
+            'msig',
         ]
     ]
 
 
 class LeiRelative(TypedDict):
-    city: NotRequired[str | None]
-    country_code: NotRequired[str | None]
-    display_name: NotRequired[str | None]
-    eu_id: NotRequired[str | None]
-    legal_name: NotRequired[str | None]
+    city: str | None
+    country_code: str | None
+    display_name: str | None
+    eu_id: str | None
+    legal_name: str | None
     lei_code: str
-    object: NotRequired[Literal['lei_relative']]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
+    object: Literal['lei_relative']
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
     relationship: str
 
 
 class LocalizedText(TypedDict):
-    de: NotRequired[str | None]
-    en: NotRequired[str | None]
-    object: NotRequired[Literal['localized_text']]
-    translation_source: NotRequired[
-        Literal['original', 'human', 'machine', 'passthrough'] | None
-    ]
+    de: str | None
+    en: str | None
+    object: Literal['localized_text']
+    translation_source: Literal['original', 'human', 'machine', 'passthrough'] | None
 
 
 Membership: TypeAlias = Literal[
@@ -998,16 +1000,16 @@ Membership: TypeAlias = Literal[
 
 
 class Money(TypedDict):
-    amount: NotRequired[float | None]
-    currency: NotRequired[str]
-    object: NotRequired[Literal['money']]
+    amount: float | None
+    currency: str
+    object: Literal['money']
 
 
 class NameEntry(TypedDict):
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
+    entry_date: str | None
+    entry_number: int | None
     name: str
-    object: NotRequired[Literal['name_entry']]
+    object: Literal['name_entry']
 
 
 class NoRegisterMembership(TypedDict):
@@ -1018,8 +1020,8 @@ class NoRegisterMembership(TypedDict):
         'stiftelsesregisteret',
         'partiregisteret',
     ]
-    object: NotRequired[Literal['no_register_membership']]
-    since: NotRequired[str | None]
+    object: Literal['no_register_membership']
+    since: str | None
 
 
 NotificationCadence: TypeAlias = Literal['immediately', 'daily', 'weekly', 'monthly']
@@ -1032,102 +1034,102 @@ NotificationType: TypeAlias = Literal['webhook', 'email']
 
 
 class OfficerDisqualification(TypedDict):
-    company_names: NotRequired[list[str]]
-    end_date: NotRequired[str | None]
-    object: NotRequired[Literal['officer_disqualification']]
-    section: NotRequired[str | None]
-    start_date: NotRequired[str | None]
-    type: NotRequired[Literal['order', 'undertaking', 'sanction'] | None]
+    company_names: list[str]
+    end_date: str | None
+    object: Literal['officer_disqualification']
+    section: str | None
+    start_date: str | None
+    type: Literal['order', 'undertaking', 'sanction'] | None
 
 
 class OrganizationRef(TypedDict):
-    country_code: NotRequired[str | None]
+    country_code: str | None
     display_name: str
-    eu_id: NotRequired[str | None]
+    eu_id: str | None
     legal_name: str
-    lei_code: NotRequired[str | None]
-    object: NotRequired[Literal['organization_ref']]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
+    lei_code: str | None
+    object: Literal['organization_ref']
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
+    registered_seat: str | None
 
 
 class PaginationInfo(TypedDict):
-    has_more: NotRequired[bool]
-    next_cursor: NotRequired[str | None]
-    object: NotRequired[Literal['pagination']]
-    previous_cursor: NotRequired[str | None]
-    total_approx: NotRequired[int | None]
-    total_is_capped: NotRequired[bool]
+    has_more: bool
+    next_cursor: str | None
+    object: Literal['pagination']
+    previous_cursor: str | None
+    total_approx: int | None
+    total_is_capped: bool
 
 
 class PaymentPracticeReport(TypedDict):
-    average_days_to_pay: NotRequired[int | None]
-    e_invoicing_offered: NotRequired[bool | None]
+    average_days_to_pay: int | None
+    e_invoicing_offered: bool | None
     filing_date: str
-    longest_standard_payment_period_days: NotRequired[int | None]
-    maximum_contractual_payment_period_days: NotRequired[int | None]
-    object: NotRequired[Literal['payment_practice_report']]
-    participates_in_payment_codes: NotRequired[str | None]
+    longest_standard_payment_period_days: int | None
+    maximum_contractual_payment_period_days: int | None
+    object: Literal['payment_practice_report']
+    participates_in_payment_codes: str | None
     payments_made: bool
-    pct_not_paid_due_to_dispute: NotRequired[int | None]
-    pct_not_paid_within_terms: NotRequired[int | None]
-    pct_paid_31_to_60_days: NotRequired[int | None]
-    pct_paid_over_60_days: NotRequired[int | None]
-    pct_paid_within_30_days: NotRequired[int | None]
+    pct_not_paid_due_to_dispute: int | None
+    pct_not_paid_within_terms: int | None
+    pct_paid_31_to_60_days: int | None
+    pct_paid_over_60_days: int | None
+    pct_paid_within_30_days: int | None
     period_end: str
     period_start: str
     qualifying_contracts: bool
     report_id: int
     report_url: str
-    shortest_standard_payment_period_days: NotRequired[int | None]
-    standard_payment_terms: NotRequired[str | None]
-    supply_chain_finance_offered: NotRequired[bool | None]
+    shortest_standard_payment_period_days: int | None
+    standard_payment_terms: str | None
+    supply_chain_finance_offered: bool | None
 
 
 class PaymentPracticesBlock(TypedDict):
     attribution: str
-    data_as_of: NotRequired[str | None]
+    data_as_of: str | None
     latest: PaymentPracticeReport
-    object: NotRequired[Literal['payment_practices']]
+    object: Literal['payment_practices']
     report_count: int
-    reports: NotRequired[list[PaymentPracticeReport]]
+    reports: list[PaymentPracticeReport]
     source_url: str
 
 
 class Person(TypedDict):
-    age: NotRequired[int | None]
-    birth_month: NotRequired[int | None]
-    birth_year: NotRequired[int | None]
-    city: NotRequired[str | None]
-    date_of_birth: NotRequired[str | None]
-    display_name: NotRequired[str | None]
-    first_name: NotRequired[str | None]
+    age: int | None
+    birth_month: int | None
+    birth_year: int | None
+    city: str | None
+    date_of_birth: str | None
+    display_name: str | None
+    first_name: str | None
     full_name: str
-    last_name: NotRequired[str | None]
-    middle_name: NotRequired[str | None]
-    object: NotRequired[Literal['person']]
-    title: NotRequired[str | None]
-    title_after: NotRequired[str | None]
+    last_name: str | None
+    middle_name: str | None
+    object: Literal['person']
+    title: str | None
+    title_after: str | None
 
 
 class Phone(TypedDict):
-    display: NotRequired[str | None]
+    display: str | None
     kind: Literal['phone', 'fax']
     number: str
-    object: NotRequired[Literal['phone']]
+    object: Literal['phone']
 
 
 class PlBranch(TypedDict):
-    locality: NotRequired[str | None]
-    name: NotRequired[str | None]
-    object: NotRequired[Literal['pl_branch']]
-    voivodeship: NotRequired[str | None]
+    locality: str | None
+    name: str | None
+    object: Literal['pl_branch']
+    voivodeship: str | None
 
 
 class PlFiling(TypedDict):
-    filed_on: NotRequired[str | None]
+    filed_on: str | None
     kind: Literal[
         'annual_statement',
         'approval_resolution',
@@ -1141,41 +1143,41 @@ class PlFiling(TypedDict):
         'group_activity_report',
         'other',
     ]
-    object: NotRequired[Literal['pl_filing']]
-    period_from: NotRequired[str | None]
-    period_to: NotRequired[str | None]
+    object: Literal['pl_filing']
+    period_from: str | None
+    period_to: str | None
 
 
 class PlPkdCode(TypedDict):
     code: str
-    description: NotRequired[str | None]
+    description: str | None
     is_main: bool
-    object: NotRequired[Literal['pl_pkd_code']]
-    version: NotRequired[Literal['pkd2004', 'pkd2007', 'pkd2025'] | None]
+    object: Literal['pl_pkd_code']
+    version: Literal['pkd2004', 'pkd2007', 'pkd2025'] | None
 
 
 class PlRegisterBlock(TypedDict):
-    branches: NotRequired[list[PlBranch]]
-    data_as_of: NotRequired[str | None]
-    filings: NotRequired[list[PlFiling]]
-    krs_number: NotRequired[str | None]
-    nip: NotRequired[str | None]
-    object: NotRequired[Literal['pl_register']]
-    pkd_codes: NotRequired[list[PlPkdCode]]
-    previous_register: NotRequired[str | None]
-    previous_register_no: NotRequired[str | None]
-    register: NotRequired[Literal['P', 'S'] | None]
-    registered_on: NotRequired[str | None]
-    regon: NotRequired[str | None]
-    representation: NotRequired[str | None]
-    representation_organ: NotRequired[str | None]
-    website: NotRequired[str | None]
+    branches: list[PlBranch]
+    data_as_of: str | None
+    filings: list[PlFiling]
+    krs_number: str | None
+    nip: str | None
+    object: Literal['pl_register']
+    pkd_codes: list[PlPkdCode]
+    previous_register: str | None
+    previous_register_no: str | None
+    register: Literal['P', 'S'] | None
+    registered_on: str | None
+    regon: str | None
+    representation: str | None
+    representation_organ: str | None
+    website: str | None
 
 
 class PotentialBeneficialOwner(TypedDict):
     chain_positions: int
     effective_share_percent: float
-    object: NotRequired[Literal['potential_beneficial_owner']]
+    object: Literal['potential_beneficial_owner']
     organization: OrganizationRef
     unresolved_reason: Literal[
         'foreign_org', 'unlisted_org', 'cap_table_not_filed', 'max_depth_reached'
@@ -1183,16 +1185,16 @@ class PotentialBeneficialOwner(TypedDict):
 
 
 class PreviousRegistration(TypedDict):
-    eu_id: NotRequired[str | None]
+    eu_id: str | None
     kind: Literal['seat_move', 'court_change', 'formwechsel', 'merger_continuity']
-    name: NotRequired[str | None]
-    original_first_register_entry_at: NotRequired[str | None]
-    original_founded_at: NotRequired[str | None]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
-    resolution_date: NotRequired[str | None]
+    name: str | None
+    original_first_register_entry_at: str | None
+    original_founded_at: str | None
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
+    registered_seat: str | None
+    resolution_date: str | None
 
 
 class Candidate(TypedDict):
@@ -1207,9 +1209,13 @@ class Error(TypedDict):
 
 
 class Problem(TypedDict):
+    allowed: NotRequired[list[str]]
+    balance: NotRequired[int]
     candidates: NotRequired[list[Candidate]]
+    cost: NotRequired[int]
     detail: NotRequired[str]
     errors: NotRequired[list[Error]]
+    existing_subscription_id: NotRequired[str]
     instance: NotRequired[str]
     message: str
     request_id: str
@@ -1221,7 +1227,7 @@ class Problem(TypedDict):
 class ProcurementNotice(TypedDict):
     contract_type: str | None
     date: str | None
-    object: NotRequired[Literal['procurement_notice']]
+    object: Literal['procurement_notice']
     publication_number: str
     role: Literal['buyer', 'winner']
     title: str | None
@@ -1229,9 +1235,9 @@ class ProcurementNotice(TypedDict):
 
 
 class PurposeEntry(TypedDict):
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['purpose_entry']]
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['purpose_entry']
     purpose: str
 
 
@@ -1669,6 +1675,24 @@ Rechtsform: TypeAlias = Literal[
     'Fylkeskommunalt foretak',
     'Interkommunalt selskap',
     'Administrativ enhet - offentlig sektor',
+    'Osaühing',
+    'Aktsiaselts',
+    'Euroopa äriühing',
+    'Täisühing',
+    'Usaldusühing',
+    'Tulundusühistu',
+    'Euroopa ühistu',
+    'Maaparandusühistu',
+    'Euroopa majandushuviühing',
+    'Välismaa äriühingu filiaal',
+    'Mittetulundusühing',
+    'Korteriühistu',
+    'Ametiühing',
+    'Erakond',
+    'Sihtasutus',
+    'Kohaliku omavalitsuse asutus',
+    'Riigiasutus',
+    'Avalik-õiguslik juriidiline isik',
 ]
 
 
@@ -1919,6 +1943,21 @@ RegionCode: TypeAlias = Literal[
     'NO-50',
     'NO-55',
     'NO-56',
+    'EE-37',
+    'EE-39',
+    'EE-45',
+    'EE-50',
+    'EE-52',
+    'EE-56',
+    'EE-60',
+    'EE-64',
+    'EE-68',
+    'EE-71',
+    'EE-74',
+    'EE-79',
+    'EE-81',
+    'EE-84',
+    'EE-87',
 ]
 
 
@@ -2078,7 +2117,7 @@ RegisterCourt: TypeAlias = Literal[
 
 
 class RegisterIndustry(TypedDict):
-    classification: NotRequired[str]
+    classification: str
     code: str
     source: Literal['declared', 'derived']
     title: str
@@ -2102,110 +2141,109 @@ RegisterType: TypeAlias = Literal[
     'LV-UR',
     'DK-CVR',
     'NO-ENH',
+    'EE-AR',
 ]
 
 
 class RelatedCompany(TypedDict):
-    bilanz_type: NotRequired[str | None]
+    bilanz_type: str | None
     display_name: str
-    eu_id: NotRequired[str | None]
+    eu_id: str | None
     legal_name: str
-    object: NotRequired[Literal['related_company']]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
-    reporting_year: NotRequired[int | None]
+    object: Literal['related_company']
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
+    registered_seat: str | None
+    reporting_year: int | None
 
 
 class RelationshipsBlock(TypedDict):
-    object: NotRequired[Literal['company_relationships']]
-    parent_company: NotRequired[RelatedCompany | None]
-    subsidiaries: NotRequired[list[RelatedCompany]]
-    subsidiaries_total: NotRequired[int]
+    object: Literal['company_relationships']
+    parent_company: RelatedCompany | None
+    subsidiaries: list[RelatedCompany]
+    subsidiaries_total: int
 
 
 class SearchHit(TypedDict):
-    address: NotRequired[Address | None]
-    company_number: NotRequired[str | None]
+    address: Address | None
+    company_number: str | None
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
     ]
-    cpv_award_codes: NotRequired[list[str]]
+    cpv_award_codes: list[str]
     display_name: str
-    employee_count: NotRequired[int | None]
-    employee_count_year: NotRequired[int | None]
+    employee_count: int | None
+    employee_count_year: int | None
     eu_id: str
-    financial_year: NotRequired[int | None]
-    founded_at: NotRequired[str | None]
-    is_branch: NotRequired[bool]
+    financial_year: int | None
+    founded_at: str | None
+    is_branch: bool
     legal_name: str
-    legal_status: NotRequired[
+    legal_status: (
         Literal[
             'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
         ]
         | None
-    ]
-    object: NotRequired[Literal['search_hit']]
-    profit: NotRequired[float | None]
-    profit_year: NotRequired[int | None]
-    register_canton: NotRequired[str | None]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
-    revenue: NotRequired[float | None]
-    revenue_year: NotRequired[int | None]
-    total_assets: NotRequired[float | None]
-    total_assets_year: NotRequired[int | None]
-    uid: NotRequired[str | None]
-    website: NotRequired[str | None]
+    )
+    object: Literal['search_hit']
+    profit: float | None
+    profit_year: int | None
+    register_canton: str | None
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
+    registered_seat: str | None
+    revenue: float | None
+    revenue_year: int | None
+    total_assets: float | None
+    total_assets_year: int | None
+    uid: str | None
+    website: str | None
 
 
 class SearchResponse(TypedDict):
-    data: NotRequired[list[SearchHit]]
-    execution_time_ms: NotRequired[int | None]
-    filters_echo: NotRequired[dict[str, Any]]
-    freshness: NotRequired[Freshness]
-    object: NotRequired[Literal['list']]
-    pagination: NotRequired[PaginationInfo]
+    data: list[SearchHit]
+    execution_time_ms: int | None
+    filters_echo: dict[str, Any]
+    freshness: Freshness
+    object: Literal['list']
+    pagination: PaginationInfo
 
 
 class SeatEntry(TypedDict):
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['seat_entry']]
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['seat_entry']
     seat: str
 
 
 class Shareholder(TypedDict):
     display_name: str
-    object: NotRequired[Literal['shareholder']]
-    organization: NotRequired[OrganizationRef | None]
+    object: Literal['shareholder']
+    organization: OrganizationRef | None
     party_type: Literal['natural_person', 'organization']
-    person: NotRequired[Person | None]
-    role: NotRequired[str | None]
-    share_percent: NotRequired[float | None]
-    shares_nominal: NotRequired[Money | None]
-    source: NotRequired[Literal['gesellschafterliste', 'register']]
-    total_shares: NotRequired[float | None]
+    person: Person | None
+    role: str | None
+    share_percent: float | None
+    shares_nominal: Money | None
+    source: Literal['gesellschafterliste', 'register']
+    total_shares: float | None
 
 
 class ShareholdersCoverage(TypedDict):
-    object: NotRequired[Literal['shareholders_coverage']]
-    reason: NotRequired[str | None]
-    status: NotRequired[
-        Literal['available', 'not_applicable', 'not_filed', 'token_limit_reached']
-    ]
+    object: Literal['shareholders_coverage']
+    reason: str | None
+    status: Literal['available', 'not_applicable', 'not_filed', 'token_limit_reached']
 
 
 class ShareholdersSnapshot(TypedDict):
-    object: NotRequired[Literal['shareholders_snapshot']]
-    shareholders: NotRequired[list[Shareholder]]
+    object: Literal['shareholders_snapshot']
+    shareholders: list[Shareholder]
 
 
 class SocialProfile(TypedDict):
-    object: NotRequired[Literal['social_profile']]
+    object: Literal['social_profile']
     platform: str
     url: str
 
@@ -2220,37 +2258,37 @@ class SubscriptionEvent(TypedDict):
     change_detected: bool
     delivery_attempted: bool
     delivery_attempts: int
-    delivery_duration_ms: NotRequired[int | None]
-    delivery_error: NotRequired[str | None]
-    delivery_http_status: NotRequired[int | None]
-    delivery_response_excerpt: NotRequired[str | None]
+    delivery_duration_ms: int | None
+    delivery_error: str | None
+    delivery_http_status: int | None
+    delivery_response_excerpt: str | None
     event_id: str
-    finished_at: NotRequired[str | None]
+    finished_at: str | None
     notification_type: NotificationType | None
-    object: NotRequired[Literal['subscription_event']]
+    object: Literal['subscription_event']
     outcome: str
-    publish_date_previous: NotRequired[str | None]
-    publish_date_seen: NotRequired[str | None]
-    request_body: NotRequired[dict[str, Any] | None]
-    request_signature: NotRequired[str | None]
-    request_timestamp: NotRequired[str | None]
-    request_url: NotRequired[str | None]
-    scrape_error_message: NotRequired[str | None]
+    publish_date_previous: str | None
+    publish_date_seen: str | None
+    request_body: dict[str, Any] | None
+    request_signature: str | None
+    request_timestamp: str | None
+    request_url: str | None
+    scrape_error_message: str | None
     started_at: str
 
 
 class SubscriptionEventList(TypedDict):
-    data: NotRequired[list[SubscriptionEvent]]
-    object: NotRequired[Literal['list']]
-    pagination: NotRequired[PaginationInfo]
+    data: list[SubscriptionEvent]
+    object: Literal['list']
+    pagination: PaginationInfo
 
 
 class SubscriptionEventResendResponse(TypedDict):
     duration_ms: int
-    error: NotRequired[str | None]
+    error: str | None
     event: SubscriptionEvent
-    http_status: NotRequired[int | None]
-    object: NotRequired[Literal['subscription_event_resend']]
+    http_status: int | None
+    object: Literal['subscription_event_resend']
     succeeded: bool
 
 
@@ -2258,16 +2296,16 @@ class SubscriptionEventStatus(TypedDict):
     change_detected: bool
     delivery_attempted: bool
     delivery_attempts: int
-    delivery_duration_ms: NotRequired[int | None]
-    delivery_error: NotRequired[str | None]
-    delivery_http_status: NotRequired[int | None]
+    delivery_duration_ms: int | None
+    delivery_error: str | None
+    delivery_http_status: int | None
     event_id: str
-    finished_at: NotRequired[str | None]
-    object: NotRequired[Literal['subscription_event_status']]
+    finished_at: str | None
+    object: Literal['subscription_event_status']
     outcome: str
-    publish_date_previous: NotRequired[str | None]
-    publish_date_seen: NotRequired[str | None]
-    scrape_error_message: NotRequired[str | None]
+    publish_date_previous: str | None
+    publish_date_seen: str | None
+    scrape_error_message: str | None
     started_at: str
 
 
@@ -2290,55 +2328,83 @@ TenderRole: TypeAlias = Literal['winner', 'buyer']
 
 
 class UboCoverage(TypedDict):
-    object: NotRequired[Literal['ubo_coverage']]
-    reason: NotRequired[str | None]
-    status: NotRequired[Literal['available', 'partial', 'not_applicable', 'not_filed']]
+    object: Literal['ubo_coverage']
+    reason: str | None
+    status: Literal['available', 'partial', 'not_applicable', 'not_filed']
 
 
 class UboEdge(TypedDict):
-    object: NotRequired[Literal['ubo_edge']]
-    share_band: NotRequired[Literal['25-50', '50-75', '75-100', 'over-25'] | None]
-    share_percent: NotRequired[float | None]
+    object: Literal['ubo_edge']
+    share_band: Literal['25-50', '50-75', '75-100', 'over-25'] | None
+    share_percent: float | None
     source_id: str
     target_id: str
 
 
 class UboNode(TypedDict):
-    eu_id: NotRequired[str | None]
+    eu_id: str | None
     id: str
-    is_root: NotRequired[bool]
-    is_unresolved: NotRequired[bool]
+    is_root: bool
+    is_unresolved: bool
     node_type: Literal['company', 'person', 'organization_unresolved']
-    object: NotRequired[Literal['ubo_node']]
-    organization: NotRequired[OrganizationRef | None]
-    person: NotRequired[Person | None]
-    unresolved_reason: NotRequired[
+    object: Literal['ubo_node']
+    organization: OrganizationRef | None
+    person: Person | None
+    unresolved_reason: (
         Literal[
             'foreign_org', 'unlisted_org', 'cap_table_not_filed', 'max_depth_reached'
         ]
         | None
-    ]
+    )
 
 
 class UkJurisdiction(TypedDict):
-    code: NotRequired[str | None]
+    code: str | None
     name: str
 
 
 class VatCheck(TypedDict):
     checked_at: str | None
     name_and_address_confirmed: bool
-    object: NotRequired[Literal['vat_check']]
+    object: Literal['vat_check']
     valid: bool | None
+
+
+class WebhookDocumentDownload(TypedDict, closed=True):
+    expires_at: str | None
+    fetched_at: str | None
+    file_id: str | None
+    file_type: (
+        Literal[
+            'articles_of_association',
+            'company_registration',
+            'model_protocol',
+            'shareholder_list',
+        ]
+        | None
+    )
+    url: str | None
+
+
+WebhookLinks: TypeAlias = dict[str, str]
+
+
+class WebhookSparseData(TypedDict, closed=True):
+    eu_id: NotRequired[str]
+
+
+class WebhookSummary(TypedDict):
+    de: str
+    en: str
 
 
 class WebhookTestAttempt(TypedDict):
     attempt: int
     duration_ms: int
-    error: NotRequired[str | None]
-    http_status: NotRequired[int | None]
-    object: NotRequired[Literal['webhook_test_attempt']]
-    response_excerpt: NotRequired[str | None]
+    error: str | None
+    http_status: int | None
+    object: Literal['webhook_test_attempt']
+    response_excerpt: str | None
     sent_signature_header: str
     sent_timestamp_header: str
     succeeded: bool
@@ -2349,23 +2415,45 @@ WebhookTestDeliveryScenario: TypeAlias = Literal[
 ]
 
 
+class WebhookTestMeta(TypedDict):
+    test: Literal[True]
+
+
+class WebhookUboChainNode(TypedDict):
+    depth: int
+    error_detail: str | None
+    eu_id: str
+    publish_date: str | None
+    status: Literal[
+        'success',
+        'skipped_disabled',
+        'skipped_not_applicable',
+        'documents_temporarily_unavailable',
+        'file_unavailable',
+        'company_unavailable',
+        'platform_unavailable',
+        'parser_error',
+        'unknown_error',
+    ]
+
+
 class WebsiteEntry(TypedDict):
     domain: str
-    impressum_url: NotRequired[str | None]
-    is_primary: NotRequired[bool]
-    object: NotRequired[Literal['company_website']]
-    verification: NotRequired[str]
+    impressum_url: str | None
+    is_primary: bool
+    object: Literal['company_website']
+    verification: str
 
 
 class Wz2025Score(TypedDict):
     code: str
-    description: NotRequired[str | None]
-    object: NotRequired[Literal['wz_2025_score']]
-    other_classifications: NotRequired[list[ClassificationRepresentation]]
-    register_industry: NotRequired[RegisterIndustry | None]
-    score: NotRequired[float | None]
-    section: NotRequired[str | None]
-    source_classification: NotRequired[
+    description: str | None
+    object: Literal['wz_2025_score']
+    other_classifications: list[ClassificationRepresentation]
+    register_industry: RegisterIndustry | None
+    score: float | None
+    section: str | None
+    source_classification: (
         Literal[
             'wz_2008',
             'nace_rev_2',
@@ -2376,116 +2464,116 @@ class Wz2025Score(TypedDict):
             'cnae_2025',
         ]
         | None
-    ]
-    source_code: NotRequired[str | None]
-    source_title: NotRequired[str | None]
+    )
+    source_code: str | None
+    source_title: str | None
 
 
 class AiInsightsBlock(TypedDict):
-    based_on_fiscal_year: NotRequired[int | None]
-    generated_at: NotRequired[str | None]
-    object: NotRequired[Literal['ai_insights']]
-    outlook: NotRequired[LocalizedText | None]
-    summary: NotRequired[LocalizedText | None]
+    based_on_fiscal_year: int | None
+    generated_at: str | None
+    object: Literal['ai_insights']
+    outlook: LocalizedText | None
+    summary: LocalizedText | None
 
 
 class AutocompleteResponse(TypedDict):
-    data: NotRequired[list[AutocompleteHit]]
-    filters_echo: NotRequired[dict[str, Any]]
-    freshness: NotRequired[Freshness]
-    object: NotRequired[Literal['list']]
-    pagination: NotRequired[PaginationInfo]
+    data: list[AutocompleteHit]
+    filters_echo: dict[str, Any]
+    freshness: Freshness
+    object: Literal['list']
+    pagination: PaginationInfo
 
 
 class BalanceSheetPositions(TypedDict):
-    capital_reserves: NotRequired[Money | None]
-    cash: NotRequired[Money | None]
-    current_assets: NotRequired[Money | None]
-    deferred_income: NotRequired[Money | None]
-    deferred_tax_assets: NotRequired[Money | None]
-    deferred_tax_liabilities: NotRequired[Money | None]
-    deficit_not_covered_by_equity: NotRequired[Money | None]
-    equity: NotRequired[Money | None]
-    financial_assets: NotRequired[Money | None]
-    fixed_assets: NotRequired[Money | None]
-    intangible_assets: NotRequired[Money | None]
-    inventories: NotRequired[Money | None]
-    liabilities: NotRequired[Money | None]
-    liabilities_to_affiliates: NotRequired[Money | None]
-    liabilities_to_banks: NotRequired[Money | None]
-    liabilities_to_shareholders: NotRequired[Money | None]
-    object: NotRequired[Literal['balance_sheet_positions']]
-    other_liabilities: NotRequired[Money | None]
-    other_provisions: NotRequired[Money | None]
-    pension_provisions: NotRequired[Money | None]
-    prepaid_expenses: NotRequired[Money | None]
-    provisions: NotRequired[Money | None]
-    receivables: NotRequired[Money | None]
-    revenue_reserves: NotRequired[Money | None]
-    securities: NotRequired[Money | None]
-    subscribed_capital: NotRequired[Money | None]
-    tangible_assets: NotRequired[Money | None]
-    tax_provisions: NotRequired[Money | None]
-    total_assets: NotRequired[Money | None]
-    total_liabilities_and_equity: NotRequired[Money | None]
-    trade_payables: NotRequired[Money | None]
+    capital_reserves: Money | None
+    cash: Money | None
+    current_assets: Money | None
+    deferred_income: Money | None
+    deferred_tax_assets: Money | None
+    deferred_tax_liabilities: Money | None
+    deficit_not_covered_by_equity: Money | None
+    equity: Money | None
+    financial_assets: Money | None
+    fixed_assets: Money | None
+    intangible_assets: Money | None
+    inventories: Money | None
+    liabilities: Money | None
+    liabilities_to_affiliates: Money | None
+    liabilities_to_banks: Money | None
+    liabilities_to_shareholders: Money | None
+    object: Literal['balance_sheet_positions']
+    other_liabilities: Money | None
+    other_provisions: Money | None
+    pension_provisions: Money | None
+    prepaid_expenses: Money | None
+    provisions: Money | None
+    receivables: Money | None
+    revenue_reserves: Money | None
+    securities: Money | None
+    subscribed_capital: Money | None
+    tangible_assets: Money | None
+    tax_provisions: Money | None
+    total_assets: Money | None
+    total_liabilities_and_equity: Money | None
+    trade_payables: Money | None
 
 
 class BeneficialOwner(TypedDict):
-    control_types: NotRequired[
+    control_types: (
         list[
             Literal[
                 'shares', 'voting_rights', 'appoints_directors', 'significant_influence'
             ]
         ]
         | None
-    ]
+    )
     effective_share_percent: float
     node_id: str
-    object: NotRequired[Literal['beneficial_owner']]
+    object: Literal['beneficial_owner']
     person: Person
-    share_band: NotRequired[Literal['25-50', '50-75', '75-100', 'over-25'] | None]
+    share_band: Literal['25-50', '50-75', '75-100', 'over-25'] | None
 
 
 class BoardChange(TypedDict):
     change: Literal['appointed', 'departed', 'updated']
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['board_change']]
-    organization: NotRequired[OrganizationRef | None]
-    person: NotRequired[Person | None]
-    reason: NotRequired[Literal['dissolution'] | None]
-    representation: NotRequired[BoardRepresentation | None]
-    role: NotRequired[str | None]
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['board_change']
+    organization: OrganizationRef | None
+    person: Person | None
+    reason: Literal['dissolution'] | None
+    representation: BoardRepresentation | None
+    role: str | None
 
 
 class BoardMember(TypedDict):
-    appointed_date: NotRequired[str | None]
-    object: NotRequired[Literal['board_member']]
-    organization: NotRequired[OrganizationRef | None]
-    person: NotRequired[Person | None]
-    representation: NotRequired[BoardRepresentation | None]
-    role: NotRequired[str | None]
+    appointed_date: str | None
+    object: Literal['board_member']
+    organization: OrganizationRef | None
+    person: Person | None
+    representation: BoardRepresentation | None
+    role: str | None
 
 
 class BranchEntry(TypedDict):
-    branches: NotRequired[list[HistoryBranch]]
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['branch_entry']]
+    branches: list[HistoryBranch]
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['branch_entry']
 
 
 class BusinessBlock(TypedDict):
-    business_branches: NotRequired[list[BusinessBranch]]
-    object: NotRequired[Literal['company_business']]
-    opportunity_keywords: NotRequired[list[str]]
-    products: NotRequired[list[str]]
-    risk_keywords: NotRequired[list[str]]
+    business_branches: list[BusinessBranch]
+    object: Literal['company_business']
+    opportunity_keywords: list[str]
+    products: list[str]
+    risk_keywords: list[str]
 
 
 class CapitalEntry(TypedDict):
     amount: Money
-    change: NotRequired[Money | None]
+    change: Money | None
     change_type: Literal[
         'initial',
         'cash_increase',
@@ -2495,32 +2583,32 @@ class CapitalEntry(TypedDict):
         'decrease',
         'unchanged',
     ]
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['capital_entry']]
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['capital_entry']
 
 
 class CharityFinancialYear(TypedDict):
-    gross_expenditure: NotRequired[Money | None]
-    gross_income: NotRequired[Money | None]
-    object: NotRequired[Literal['charity_financial_year']]
+    gross_expenditure: Money | None
+    gross_income: Money | None
+    object: Literal['charity_financial_year']
     period_end: str
-    period_start: NotRequired[str | None]
-    suppressed: NotRequired[bool]
+    period_start: str | None
+    suppressed: bool
 
 
 class CompanyDocumentDownload(TypedDict):
-    document_id: NotRequired[str | None]
+    document_id: str | None
     download_url: str
     download_url_expires_at: str
     file_id: str
     file_name_de: str
     file_name_en: str
     freshness: Freshness
-    is_outdated: NotRequired[bool]
-    label: NotRequired[str | None]
-    object: NotRequired[Literal['company_document_download']]
-    published_at: NotRequired[str | None]
+    is_outdated: bool
+    label: str | None
+    object: Literal['company_document_download']
+    published_at: str | None
     type: Literal[
         'register_extract_current',
         'register_extract_chronological',
@@ -2536,237 +2624,253 @@ class CompanyDocumentDownload(TypedDict):
 
 class CompanyDocumentList(TypedDict):
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
     ]
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
     eu_id: str
     freshness: Freshness
-    object: NotRequired[Literal['company_document_list']]
+    object: Literal['company_document_list']
 
 
 class CompanyListDetailResponse(TypedDict):
-    data: NotRequired[list[SearchHit]]
-    filters_echo: NotRequired[dict[str, Any]]
+    data: list[SearchHit]
+    filters_echo: dict[str, Any]
     list_id: int
     name: str
-    object: NotRequired[Literal['list']]
-    pagination: NotRequired[PaginationInfo]
+    object: Literal['list']
+    pagination: PaginationInfo
 
 
 class CompanyListsResponse(TypedDict):
-    data: NotRequired[list[CompanyListSummary]]
-    filters_echo: NotRequired[dict[str, Any]]
-    object: NotRequired[Literal['list']]
-    pagination: NotRequired[PaginationInfo]
+    data: list[CompanyListSummary]
+    filters_echo: dict[str, Any]
+    object: Literal['list']
+    pagination: PaginationInfo
 
 
 class ContactBlock(TypedDict):
-    direct_marketing_notice: NotRequired[str | None]
-    impressum_url: NotRequired[str | None]
-    object: NotRequired[Literal['company_contact']]
-    phones: NotRequired[list[Phone]]
-    primary_email: NotRequired[str | None]
-    social_profiles: NotRequired[list[SocialProfile]]
-    website: NotRequired[str | None]
-    websites: NotRequired[list[WebsiteEntry]]
+    direct_marketing_notice: str | None
+    impressum_url: str | None
+    object: Literal['company_contact']
+    phones: list[Phone]
+    primary_email: str | None
+    social_profiles: list[SocialProfile]
+    website: str | None
+    websites: list[WebsiteEntry]
 
 
 class DisqualifiedOfficer(TypedDict):
-    disqualifications: NotRequired[list[OfficerDisqualification]]
-    disqualified_until: NotRequired[str | None]
+    disqualifications: list[OfficerDisqualification]
+    disqualified_until: str | None
     name: str
-    object: NotRequired[Literal['disqualified_officer']]
-    open_ended: NotRequired[bool]
-    role: NotRequired[str | None]
-    role_code: NotRequired[str | None]
+    object: Literal['disqualified_officer']
+    open_ended: bool
+    role: str | None
+    role_code: str | None
 
 
 class DisqualifiedOfficersBlock(TypedDict):
     attribution: str
     count: int
-    data_as_of: NotRequired[str | None]
-    object: NotRequired[Literal['disqualified_officers']]
-    officers: NotRequired[list[DisqualifiedOfficer]]
+    data_as_of: str | None
+    object: Literal['disqualified_officers']
+    officers: list[DisqualifiedOfficer]
 
 
 class DkTaxYear(TypedDict):
-    admin_cvr: NotRequired[str | None]
-    company_type: NotRequired[str | None]
-    corporate_tax: NotRequired[Money | None]
-    deficit: NotRequired[Money | None]
+    admin_cvr: str | None
+    company_type: str | None
+    corporate_tax: Money | None
+    deficit: Money | None
     income_year: int
-    object: NotRequired[Literal['dk_tax_year']]
-    taxable_income: NotRequired[Money | None]
+    object: Literal['dk_tax_year']
+    taxable_income: Money | None
+
+
+class EeRegisterBlock(TypedDict):
+    capital: Money | None
+    data_as_of: str | None
+    deleted_on: str | None
+    fiscal_year_end: str | None
+    latest_report_year: int | None
+    legal_form: str | None
+    legal_form_code: str
+    legal_form_en: str | None
+    object: Literal['ee_register']
+    registered_on: str | None
+    registry_code: str
+    status: Literal['active', 'in_liquidation', 'insolvent', 'deleted']
+    status_since: str | None
+    vat_registered: bool
 
 
 class EmployeeHistoryBlock(TypedDict):
-    object: NotRequired[Literal['employee_history']]
-    series: NotRequired[list[EmployeeYear]]
+    object: Literal['employee_history']
+    series: list[EmployeeYear]
 
 
 class FeedEvent(TypedDict):
     company: FeedCompany
     discovered_at: str
     id: str
-    insolvency: NotRequired[FeedInsolvency | None]
+    insolvency: FeedInsolvency | None
     links: FeedLinks
-    object: NotRequired[Literal['feed_event']]
-    occurred_on: NotRequired[str | None]
+    object: Literal['feed_event']
+    occurred_on: str | None
     type: Literal['company.founded', 'company.insolvency_notice']
 
 
 class FeedResponse(TypedDict):
-    data: NotRequired[list[FeedEvent]]
+    data: list[FeedEvent]
     has_more: bool
     next_cursor: str
+    pagination: PaginationInfo
 
 
 class FinancialSummaryBlock(TypedDict):
-    latest_employee_count: NotRequired[int | None]
-    latest_employee_count_year: NotRequired[int | None]
-    latest_equity: NotRequired[Money | None]
-    latest_fiscal_year: NotRequired[int | None]
-    latest_profit: NotRequired[Money | None]
-    latest_profit_year: NotRequired[int | None]
-    latest_revenue: NotRequired[Money | None]
-    latest_revenue_year: NotRequired[int | None]
-    latest_total_assets: NotRequired[Money | None]
-    latest_total_liabilities_and_equity: NotRequired[Money | None]
-    object: NotRequired[Literal['financial_summary']]
-    statement_scope: NotRequired[Literal['entity', 'group'] | None]
+    latest_employee_count: int | None
+    latest_employee_count_year: int | None
+    latest_equity: Money | None
+    latest_fiscal_year: int | None
+    latest_profit: Money | None
+    latest_profit_year: int | None
+    latest_revenue: Money | None
+    latest_revenue_year: int | None
+    latest_total_assets: Money | None
+    latest_total_liabilities_and_equity: Money | None
+    object: Literal['financial_summary']
+    statement_scope: Literal['entity', 'group'] | None
 
 
 class FounderProfileBlock(TypedDict):
-    as_of: NotRequired[str | None]
-    evidence_source: NotRequired[str | None]
-    family_confidence: NotRequired[Literal['confirmed', 'likely'] | None]
-    family_managed: NotRequired[bool | None]
-    family_signals: NotRequired[list[str]]
-    family_surname: NotRequired[str | None]
-    founder_count: NotRequired[int]
-    founder_led: NotRequired[bool | None]
-    founder_led_confidence: NotRequired[Literal['confirmed', 'likely'] | None]
-    founder_led_since: NotRequired[str | None]
-    founders: NotRequired[list[FounderRecordItem]]
-    object: NotRequired[Literal['founder_profile']]
-    oldest_founder_birth_year: NotRequired[int | None]
-    succession_risk: NotRequired[bool | None]
+    as_of: str | None
+    evidence_source: str | None
+    family_confidence: Literal['confirmed', 'likely'] | None
+    family_managed: bool | None
+    family_signals: list[str]
+    family_surname: str | None
+    founder_count: int
+    founder_led: bool | None
+    founder_led_confidence: Literal['confirmed', 'likely'] | None
+    founder_led_since: str | None
+    founders: list[FounderRecordItem]
+    object: Literal['founder_profile']
+    oldest_founder_birth_year: int | None
+    succession_risk: bool | None
 
 
 class GroupAccountsReference(TypedDict):
     financials_url: str
     group_accounts_latest_year: int
-    object: NotRequired[Literal['group_accounts_reference']]
-    own_accounts_latest_year: NotRequired[int | None]
+    object: Literal['group_accounts_reference']
+    own_accounts_latest_year: int | None
     parent: RelatedCompany
     web_url: str
 
 
 class IncomeStatementPositions(TypedDict):
-    cost_of_materials: NotRequired[Money | None]
-    depreciation_and_amortization: NotRequired[Money | None]
-    income_from_investments: NotRequired[Money | None]
-    income_taxes: NotRequired[Money | None]
-    interest_expenses: NotRequired[Money | None]
-    interest_income: NotRequired[Money | None]
-    net_income: NotRequired[Money | None]
-    object: NotRequired[Literal['income_statement_positions']]
-    operating_result: NotRequired[Money | None]
-    other_operating_expenses: NotRequired[Money | None]
-    other_operating_income: NotRequired[Money | None]
-    other_taxes: NotRequired[Money | None]
-    personnel_expenses: NotRequired[Money | None]
-    result_after_taxes: NotRequired[Money | None]
-    revenue: NotRequired[Money | None]
+    cost_of_materials: Money | None
+    depreciation_and_amortization: Money | None
+    income_from_investments: Money | None
+    income_taxes: Money | None
+    interest_expenses: Money | None
+    interest_income: Money | None
+    net_income: Money | None
+    object: Literal['income_statement_positions']
+    operating_result: Money | None
+    other_operating_expenses: Money | None
+    other_operating_income: Money | None
+    other_taxes: Money | None
+    personnel_expenses: Money | None
+    result_after_taxes: Money | None
+    revenue: Money | None
 
 
 class IndustryBlock(TypedDict):
-    object: NotRequired[Literal['company_industry']]
-    primary_wz_2025_code: NotRequired[str | None]
-    wz_2025_codes: NotRequired[list[Wz2025Score]]
+    object: Literal['company_industry']
+    primary_wz_2025_code: str | None
+    wz_2025_codes: list[Wz2025Score]
 
 
 class LeiGraphBlock(TypedDict):
-    direct_children: NotRequired[list[LeiRelative]]
-    direct_children_total: NotRequired[int]
-    direct_parent: NotRequired[LeiRelative | None]
-    lei_code: NotRequired[str | None]
-    object: NotRequired[Literal['lei_graph']]
-    ultimate_parent: NotRequired[LeiRelative | None]
+    direct_children: list[LeiRelative]
+    direct_children_total: int
+    direct_parent: LeiRelative | None
+    lei_code: str | None
+    object: Literal['lei_graph']
+    ultimate_parent: LeiRelative | None
 
 
 class LimitedPartner(TypedDict):
-    contribution: NotRequired[Money | None]
-    entry_date: NotRequired[str | None]
-    entry_number: NotRequired[int | None]
-    object: NotRequired[Literal['limited_partner']]
-    organization: NotRequired[OrganizationRef | None]
-    person: NotRequired[Person | None]
-    share_percent: NotRequired[float | None]
+    contribution: Money | None
+    entry_date: str | None
+    entry_number: int | None
+    object: Literal['limited_partner']
+    organization: OrganizationRef | None
+    person: Person | None
+    share_percent: float | None
 
 
 class LvRegisterBlock(TypedDict):
-    capital: NotRequired[Money | None]
-    closure: NotRequired[Literal['liquidated', 'reorganised'] | None]
-    data_as_of: NotRequired[str | None]
-    former_names: NotRequired[list[str]]
-    latest_quarter_employees: NotRequired[int | None]
-    latest_quarter_employees_as_of: NotRequired[str | None]
-    legal_form: NotRequired[str | None]
-    legal_form_code: NotRequired[str | None]
-    object: NotRequired[Literal['lv_register']]
-    registered_on: NotRequired[str | None]
+    capital: Money | None
+    closure: Literal['liquidated', 'reorganised'] | None
+    data_as_of: str | None
+    former_names: list[str]
+    latest_quarter_employees: int | None
+    latest_quarter_employees_as_of: str | None
+    legal_form: str | None
+    legal_form_code: str | None
+    object: Literal['lv_register']
+    registered_on: str | None
     registration_number: str
-    sepa_id: NotRequired[str | None]
-    status: NotRequired[
-        Literal[
-            'active', 'inactive', 'in_liquidation', 'insolvent', 'dissolved', 'deleted'
-        ]
+    sepa_id: str | None
+    status: Literal[
+        'active', 'inactive', 'in_liquidation', 'insolvent', 'dissolved', 'deleted'
     ]
-    status_since: NotRequired[str | None]
-    tax_rating: NotRequired[Literal['A', 'B', 'C', 'N', 'J'] | None]
-    tax_rating_as_of: NotRequired[str | None]
-    terminated_on: NotRequired[str | None]
+    status_since: str | None
+    tax_rating: Literal['A', 'B', 'C', 'N', 'J'] | None
+    tax_rating_as_of: str | None
+    terminated_on: str | None
 
 
 class Member(TypedDict):
-    object: NotRequired[Literal['member']]
-    organization: NotRequired[OrganizationRef | None]
-    person: NotRequired[Person | None]
-    role: NotRequired[str | None]
-    role_code: NotRequired[str | None]
+    object: Literal['member']
+    organization: OrganizationRef | None
+    person: Person | None
+    role: str | None
+    role_code: str | None
 
 
 class NoRegisterBlock(TypedDict):
-    bankrupt: NotRequired[bool]
-    bankrupt_since: NotRequired[str | None]
-    capital: NotRequired[Money | None]
-    data_as_of: NotRequired[str | None]
-    deleted_on: NotRequired[str | None]
-    employees: NotRequired[int | None]
-    employees_registered: NotRequired[bool | None]
-    founded_on: NotRequired[str | None]
-    in_compulsory_dissolution: NotRequired[bool]
-    in_compulsory_dissolution_since: NotRequired[str | None]
-    in_liquidation: NotRequired[bool]
-    in_liquidation_since: NotRequired[str | None]
-    last_accounts_year: NotRequired[int | None]
-    legal_form: NotRequired[str | None]
+    bankrupt: bool
+    bankrupt_since: str | None
+    capital: Money | None
+    data_as_of: str | None
+    deleted_on: str | None
+    employees: int | None
+    employees_registered: bool | None
+    founded_on: str | None
+    in_compulsory_dissolution: bool
+    in_compulsory_dissolution_since: str | None
+    in_liquidation: bool
+    in_liquidation_since: str | None
+    last_accounts_year: int | None
+    legal_form: str | None
     legal_form_code: str
-    legal_form_en: NotRequired[str | None]
-    memberships: NotRequired[list[NoRegisterMembership]]
-    object: NotRequired[Literal['no_register']]
+    legal_form_en: str | None
+    memberships: list[NoRegisterMembership]
+    object: Literal['no_register']
     orgnr: str
-    registered_on: NotRequired[str | None]
+    registered_on: str | None
 
 
 class ShareholdersReport(TypedDict):
-    as_of_snapshot: NotRequired[ShareholdersSnapshot | None]
+    as_of_snapshot: ShareholdersSnapshot | None
     coverage: ShareholdersCoverage
     eu_id: str
     freshness: Freshness
-    object: NotRequired[Literal['shareholders_report']]
+    object: Literal['shareholders_report']
 
 
 class Subscription(TypedDict):
@@ -2775,18 +2879,18 @@ class Subscription(TypedDict):
     created_at: str
     eu_id: str
     id: str
-    language: NotRequired[NotificationLanguage]
-    last_attempted_at: NotRequired[str | None]
-    last_event: NotRequired[SubscriptionEventStatus | None]
-    latest_succeeded_publish_date: NotRequired[str | None]
+    language: NotificationLanguage
+    last_attempted_at: str | None
+    last_event: SubscriptionEventStatus | None
+    latest_succeeded_publish_date: str | None
     mode: SubscriptionMode
     notification_type: NotificationType | None
-    object: NotRequired[Literal['subscription']]
-    recipient_email: NotRequired[str | None]
-    subscription_end_date: NotRequired[str | None]
+    object: Literal['subscription']
+    recipient_email: str | None
+    subscription_end_date: str | None
     subscription_type: SubscriptionType
     updated_at: str
-    webhook_url: NotRequired[str | None]
+    webhook_url: str | None
 
 
 class SubscriptionCreateRequest(TypedDict):
@@ -2807,25 +2911,25 @@ class SubscriptionCreated(TypedDict):
     created_at: str
     eu_id: str
     id: str
-    language: NotRequired[NotificationLanguage]
-    last_attempted_at: NotRequired[str | None]
-    last_event: NotRequired[SubscriptionEventStatus | None]
-    latest_succeeded_publish_date: NotRequired[str | None]
+    language: NotificationLanguage
+    last_attempted_at: str | None
+    last_event: SubscriptionEventStatus | None
+    latest_succeeded_publish_date: str | None
     mode: SubscriptionMode
     notification_type: NotificationType | None
-    object: NotRequired[Literal['subscription_created']]
-    recipient_email: NotRequired[str | None]
-    subscription_end_date: NotRequired[str | None]
+    object: Literal['subscription_created']
+    recipient_email: str | None
+    subscription_end_date: str | None
     subscription_type: SubscriptionType
     updated_at: str
-    webhook_secret: NotRequired[str | None]
-    webhook_url: NotRequired[str | None]
+    webhook_secret: str | None
+    webhook_url: str | None
 
 
 class SubscriptionList(TypedDict):
-    data: NotRequired[list[Subscription]]
-    object: NotRequired[Literal['list']]
-    pagination: NotRequired[PaginationInfo]
+    data: list[Subscription]
+    object: Literal['list']
+    pagination: PaginationInfo
 
 
 class SubscriptionTestRequest(TypedDict):
@@ -2840,262 +2944,296 @@ class SubscriptionTestRequest(TypedDict):
 
 
 class SubscriptionTestResponse(TypedDict):
-    attempts: NotRequired[list[WebhookTestAttempt] | None]
-    delivery_scenario: NotRequired[WebhookTestDeliveryScenario | None]
+    attempts: list[WebhookTestAttempt] | None
+    delivery_scenario: WebhookTestDeliveryScenario | None
     duration_ms: int
     notification_type: NotificationType
-    object: NotRequired[Literal['subscription_test_result']]
-    receiver_error: NotRequired[str | None]
-    receiver_http_status: NotRequired[int | None]
-    receiver_response_excerpt: NotRequired[str | None]
+    object: Literal['subscription_test_result']
+    receiver_error: str | None
+    receiver_http_status: int | None
+    receiver_response_excerpt: str | None
     receiver_succeeded: bool
-    recipient_email: NotRequired[str | None]
-    sent_body: NotRequired[dict[str, Any] | None]
-    sent_body_html: NotRequired[str | None]
-    sent_event_id: NotRequired[str | None]
-    sent_event_type: NotRequired[str | None]
-    sent_signature_header: NotRequired[str | None]
-    sent_subject: NotRequired[str | None]
-    sent_timestamp_header: NotRequired[str | None]
-    webhook_secret: NotRequired[str | None]
-    webhook_url: NotRequired[str | None]
+    recipient_email: str | None
+    sent_body: dict[str, Any] | None
+    sent_body_html: str | None
+    sent_event_id: str | None
+    sent_event_type: str | None
+    sent_signature_header: str | None
+    sent_subject: str | None
+    sent_timestamp_header: str | None
+    webhook_secret: str | None
+    webhook_url: str | None
 
 
 class UboGraph(TypedDict):
-    edges: NotRequired[list[UboEdge]]
-    nodes: NotRequired[list[UboNode]]
-    object: NotRequired[Literal['ubo_graph']]
+    edges: list[UboEdge]
+    nodes: list[UboNode]
+    object: Literal['ubo_graph']
     root_id: str
 
 
 class UboReport(TypedDict):
-    beneficial_owners: NotRequired[list[BeneficialOwner]]
+    beneficial_owners: list[BeneficialOwner]
     coverage: UboCoverage
     eu_id: str
     freshness: Freshness
     graph: UboGraph
-    has_unresolved_branches: NotRequired[bool]
-    object: NotRequired[Literal['ubo_report']]
-    potential_beneficial_owners: NotRequired[list[PotentialBeneficialOwner]]
+    has_unresolved_branches: bool
+    object: Literal['ubo_report']
+    potential_beneficial_owners: list[PotentialBeneficialOwner]
 
 
 class UkFilingStatusBlock(TypedDict):
-    accounting_reference_day: NotRequired[int | None]
-    accounting_reference_month: NotRequired[int | None]
-    accounts_category: NotRequired[str | None]
-    accounts_last_made_up_to: NotRequired[str | None]
-    accounts_next_due: NotRequired[str | None]
-    accounts_overdue: NotRequired[bool | None]
-    charges_outstanding: NotRequired[int | None]
-    charges_part_satisfied: NotRequired[int | None]
-    charges_satisfied: NotRequired[int | None]
-    charges_total: NotRequired[int | None]
-    confirmation_statement_last_made_up_to: NotRequired[str | None]
-    confirmation_statement_next_due: NotRequired[str | None]
-    confirmation_statement_overdue: NotRequired[bool | None]
-    country_of_origin: NotRequired[str | None]
-    data_as_of: NotRequired[str | None]
-    dormant: NotRequired[bool | None]
-    general_partners: NotRequired[int | None]
-    jurisdiction: NotRequired[UkJurisdiction | None]
-    limited_partners: NotRequired[int | None]
-    object: NotRequired[Literal['uk_filing_status']]
-    registered_office_country: NotRequired[str | None]
+    accounting_reference_day: int | None
+    accounting_reference_month: int | None
+    accounts_category: str | None
+    accounts_last_made_up_to: str | None
+    accounts_next_due: str | None
+    accounts_overdue: bool | None
+    charges_outstanding: int | None
+    charges_part_satisfied: int | None
+    charges_satisfied: int | None
+    charges_total: int | None
+    confirmation_statement_last_made_up_to: str | None
+    confirmation_statement_next_due: str | None
+    confirmation_statement_overdue: bool | None
+    country_of_origin: str | None
+    data_as_of: str | None
+    dormant: bool | None
+    general_partners: int | None
+    jurisdiction: UkJurisdiction | None
+    limited_partners: int | None
+    object: Literal['uk_filing_status']
+    registered_office_country: str | None
+
+
+class WebhookUboData(UboReport):
+    chain: NotRequired[list[WebhookUboChainNode]]
+    max_publish_date: str | None
 
 
 class CharityBlock(TypedDict):
-    activities: NotRequired[str | None]
-    areas_of_operation: NotRequired[list[CharityAreaOfOperation]]
+    activities: str | None
+    areas_of_operation: list[CharityAreaOfOperation]
     attribution: str
-    charity_register: NotRequired[Literal['charity_commission_england_wales']]
-    charity_type: NotRequired[str | None]
-    classifications: NotRequired[list[CharityClassification]]
+    charity_register: Literal['charity_commission_england_wales']
+    charity_type: str | None
+    classifications: list[CharityClassification]
     data_as_of: str
-    financial_history: NotRequired[list[CharityFinancialYear]]
-    in_administration: NotRequired[bool | None]
-    insolvent: NotRequired[bool | None]
-    latest_gross_expenditure: NotRequired[Money | None]
-    latest_gross_income: NotRequired[Money | None]
-    latest_period_end: NotRequired[str | None]
+    financial_history: list[CharityFinancialYear]
+    in_administration: bool | None
+    insolvent: bool | None
+    latest_gross_expenditure: Money | None
+    latest_gross_income: Money | None
+    latest_period_end: str | None
     name: str
-    object: NotRequired[Literal['charity']]
-    registered_at: NotRequired[str | None]
+    object: Literal['charity']
+    registered_at: str | None
     registered_charity_number: int
-    removed_at: NotRequired[str | None]
-    reporting_status: NotRequired[str | None]
+    removed_at: str | None
+    reporting_status: str | None
     source_url: str
     status: Literal['registered', 'removed']
 
 
 class CompanyHistory(TypedDict):
-    articles_of_association: NotRequired[list[ArticlesEntry]]
-    board_changes: NotRequired[list[BoardChange]]
-    branches: NotRequired[list[BranchEntry]]
-    business_addresses: NotRequired[list[AddressEntry]]
-    business_purposes: NotRequired[list[PurposeEntry]]
+    articles_of_association: list[ArticlesEntry]
+    board_changes: list[BoardChange]
+    branches: list[BranchEntry]
+    business_addresses: list[AddressEntry]
+    business_purposes: list[PurposeEntry]
     coverage: HistoryCoverage
-    current_board: NotRequired[list[BoardMember]]
+    current_board: list[BoardMember]
     eu_id: str
-    first_entry: NotRequired[FirstRegisterEntry | None]
+    first_entry: FirstRegisterEntry | None
     freshness: Freshness
-    legal_forms: NotRequired[list[LegalFormEntry]]
-    legal_status: NotRequired[str | None]
-    legal_status_events: NotRequired[list[LegalStatusEvent]]
-    limited_partners: NotRequired[list[LimitedPartner]]
-    names: NotRequired[list[NameEntry]]
-    object: NotRequired[Literal['company_history']]
-    seats: NotRequired[list[SeatEntry]]
-    share_capital: NotRequired[list[CapitalEntry]]
+    legal_forms: list[LegalFormEntry]
+    legal_status: str | None
+    legal_status_events: list[LegalStatusEvent]
+    limited_partners: list[LimitedPartner]
+    names: list[NameEntry]
+    object: Literal['company_history']
+    seats: list[SeatEntry]
+    share_capital: list[CapitalEntry]
 
 
 class DkRegisterBlock(TypedDict):
     cvr: str
-    data_as_of: NotRequired[str | None]
-    ended_on: NotRequired[str | None]
-    legal_form: NotRequired[DkLegalForm | None]
-    main_industry: NotRequired[DkIndustry | None]
-    object: NotRequired[Literal['dk_register']]
-    production_units: NotRequired[int | None]
-    reklamebeskyttet: NotRequired[bool]
-    reklamebeskyttet_notice: NotRequired[str | None]
-    secondary_names: NotRequired[list[str]]
-    started_on: NotRequired[str | None]
-    status: NotRequired[
-        Literal[
-            'active',
-            'in_liquidation',
-            'insolvent',
-            'dissolution_proceedings',
-            'dissolved',
-            'merged',
-            'closed',
-            'deleted',
-        ]
+    data_as_of: str | None
+    ended_on: str | None
+    legal_form: DkLegalForm | None
+    main_industry: DkIndustry | None
+    object: Literal['dk_register']
+    production_units: int | None
+    reklamebeskyttet: bool
+    reklamebeskyttet_notice: str | None
+    secondary_names: list[str]
+    started_on: str | None
+    status: Literal[
+        'active',
+        'in_liquidation',
+        'insolvent',
+        'dissolution_proceedings',
+        'dissolved',
+        'merged',
+        'closed',
+        'deleted',
     ]
-    tax_years: NotRequired[list[DkTaxYear]]
+    tax_years: list[DkTaxYear]
 
 
 class FinancialMetric(TypedDict):
-    balance_sheet: NotRequired[BalanceSheetPositions | None]
-    balance_sheet_total: NotRequired[Money | None]
-    ceiling_basis: NotRequired[str | None]
-    gross_profit: NotRequired[Money | None]
-    income_statement: NotRequired[IncomeStatementPositions | None]
-    liabilities_and_equity_total: NotRequired[Money | None]
-    object: NotRequired[Literal['financial_metric']]
-    other_operating_income: NotRequired[Money | None]
-    profit: NotRequired[Money | None]
-    revenue: NotRequired[Money | None]
-    revenue_ceiling: NotRequired[Money | None]
-    size_basis: NotRequired[str | None]
-    size_class: NotRequired[str | None]
-    statement_scope: NotRequired[Literal['entity', 'group'] | None]
+    balance_sheet: BalanceSheetPositions | None
+    balance_sheet_total: Money | None
+    ceiling_basis: str | None
+    claims: Money | None
+    gross_profit: Money | None
+    income_statement: IncomeStatementPositions | None
+    liabilities_and_equity_total: Money | None
+    object: Literal['financial_metric']
+    other_operating_income: Money | None
+    profit: Money | None
+    revenue: Money | None
+    revenue_basis: Literal['turnover', 'premiums', 'insurance_revenue']
+    revenue_ceiling: Money | None
+    size_basis: str | None
+    size_class: str | None
+    statement_scope: Literal['entity', 'group'] | None
     year: int
 
 
 class FinancialStatementHistory(TypedDict):
-    assets: NotRequired[list[FinancialRow]]
-    employees: NotRequired[list[EmployeeYear]]
-    liabilities_and_equity: NotRequired[list[FinancialRow]]
-    metrics: NotRequired[list[FinancialMetric]]
-    object: NotRequired[Literal['financial_statement_history']]
-    profit_and_loss: NotRequired[list[FinancialRow]]
+    assets: list[FinancialRow]
+    employees: list[EmployeeYear]
+    liabilities_and_equity: list[FinancialRow]
+    metrics: list[FinancialMetric]
+    object: Literal['financial_statement_history']
+    profit_and_loss: list[FinancialRow]
     scope: Literal['entity', 'group']
 
 
 class CompanyDetail(TypedDict):
-    address: NotRequired[Address | None]
-    ai_insights: NotRequired[AiInsightsBlock | None]
-    attribution: NotRequired[str | None]
-    auditors: NotRequired[list[Member]]
-    authorised_signatories: NotRequired[list[Member]]
-    be_register: NotRequired[BeRegisterBlock | None]
-    business_info: NotRequired[BusinessBlock | None]
-    business_purpose: NotRequired[str | None]
-    charity: NotRequired[CharityBlock | None]
-    company_number: NotRequired[str | None]
+    address: Address | None
+    ai_insights: AiInsightsBlock | None
+    attribution: str | None
+    auditors: list[Member]
+    authorised_signatories: list[Member]
+    be_register: BeRegisterBlock | None
+    business_info: BusinessBlock | None
+    business_purpose: str | None
+    charity: CharityBlock | None
+    company_number: str | None
     contact: ContactBlock
     country_code: Literal[
-        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO'
+        'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE'
     ]
-    cz_register: NotRequired[CzRegisterBlock | None]
-    data_coverage: NotRequired[list[DataCoverageNote] | None]
+    cz_register: CzRegisterBlock | None
+    data_coverage: list[DataCoverageNote] | None
     display_name: str
-    disqualified_officers: NotRequired[DisqualifiedOfficersBlock | None]
-    dk_register: NotRequired[DkRegisterBlock | None]
-    documents: NotRequired[list[CompanyDocument]]
-    elf_code: NotRequired[str | None]
-    es_register: NotRequired[EsRegisterBlock | None]
+    disqualified_officers: DisqualifiedOfficersBlock | None
+    dk_register: DkRegisterBlock | None
+    documents: list[CompanyDocument]
+    ee_register: NotRequired[EeRegisterBlock | None]
+    elf_code: str | None
+    es_register: EsRegisterBlock | None
     eu_id: str
-    eu_sme_declaration: NotRequired[EuSmeDeclaration | None]
-    financial_summary: NotRequired[FinancialSummaryBlock | None]
-    first_register_entry_at: NotRequired[str | None]
-    founded_at: NotRequired[str | None]
-    founder_profile: NotRequired[FounderProfileBlock | None]
-    founding_document_date: NotRequired[str | None]
+    eu_sme_declaration: EuSmeDeclaration | None
+    financial_summary: FinancialSummaryBlock | None
+    first_register_entry_at: str | None
+    founded_at: str | None
+    founder_profile: FounderProfileBlock | None
+    founding_document_date: str | None
     freshness: Freshness
-    ie_filing_status: NotRequired[IeFilingStatusBlock | None]
+    ie_filing_status: IeFilingStatusBlock | None
     industry_categorization: IndustryBlock
-    insolvency: NotRequired[InsolvencyBlock | None]
-    is_branch: NotRequired[bool]
-    latest_register_entry_date: NotRequired[str | None]
-    legal_form: NotRequired[str | None]
-    legal_name: NotRequired[str | None]
-    legal_status: NotRequired[
-        Literal[
-            'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
-        ]
+    insolvency: InsolvencyBlock | None
+    is_branch: bool
+    latest_register_entry_date: str | None
+    legal_form: str | None
+    legal_name: str | None
+    legal_status: Literal[
+        'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
     ]
-    lei_graph: NotRequired[LeiGraphBlock | None]
-    lv_register: NotRequired[LvRegisterBlock | None]
-    management: NotRequired[list[Member]]
+    lei_graph: LeiGraphBlock | None
+    lv_register: LvRegisterBlock | None
+    management: list[Member]
     no_register: NotRequired[NoRegisterBlock | None]
-    object: NotRequired[Literal['company']]
-    payment_practices: NotRequired[PaymentPracticesBlock | None]
-    pl_register: NotRequired[PlRegisterBlock | None]
-    previous_registration: NotRequired[PreviousRegistration | None]
-    procurement_notices: NotRequired[list[ProcurementNotice]]
-    register_canton: NotRequired[str | None]
-    register_court: NotRequired[str | None]
-    register_number: NotRequired[int | None]
-    register_type: NotRequired[str | None]
-    registered_seat: NotRequired[str | None]
-    share_capital: NotRequired[Money | None]
-    uid: NotRequired[str | None]
-    uk_filing_status: NotRequired[UkFilingStatusBlock | None]
-    ust_id_nr: NotRequired[str | None]
-    vat_check: NotRequired[VatCheck | None]
-    vat_verification_source: NotRequired[
+    object: Literal['company']
+    payment_practices: PaymentPracticesBlock | None
+    pl_register: PlRegisterBlock | None
+    previous_registration: PreviousRegistration | None
+    procurement_notices: list[ProcurementNotice]
+    register_canton: str | None
+    register_court: str | None
+    register_number: int | None
+    register_type: str | None
+    registered_seat: str | None
+    share_capital: Money | None
+    uid: str | None
+    uk_filing_status: UkFilingStatusBlock | None
+    ust_id_nr: str | None
+    vat_check: VatCheck | None
+    vat_verification_source: (
         Literal['vies', 'uid_register', 'revenue_htb', 'tax_register'] | None
-    ]
-    vat_verified: NotRequired[bool | None]
-    vat_verified_at: NotRequired[str | None]
-    wirtschafts_id_nr: NotRequired[str | None]
+    )
+    vat_verified: bool | None
+    vat_verified_at: str | None
+    wirtschafts_id_nr: str | None
 
 
 class FinancialScopesBlock(TypedDict):
-    entity: NotRequired[FinancialStatementHistory | None]
-    group: NotRequired[FinancialStatementHistory | None]
-    object: NotRequired[Literal['financial_scopes']]
+    entity: FinancialStatementHistory | None
+    group: FinancialStatementHistory | None
+    object: Literal['financial_scopes']
+
+
+class WebhookBody(TypedDict):
+    field_meta: NotRequired[WebhookTestMeta]
+    data: (
+        CompanyDetail
+        | CompanyHistory
+        | ShareholdersReport
+        | WebhookUboData
+        | WebhookDocumentDownload
+        | WebhookSparseData
+    )
+    delivered_at: str
+    eu_id: str
+    event_id: str
+    event_type: Literal[
+        'details.updated',
+        'history.updated',
+        'shareholders.updated',
+        'ubo.updated',
+        'doc_articles_of_association.updated',
+        'doc_company_registration.updated',
+        'doc_model_protocol.updated',
+        'doc_shareholder_list.updated',
+    ]
+    is_initial: bool
+    links: WebhookLinks
+    publish_date: str | None
+    subscription_id: str
+    summary: WebhookSummary
 
 
 class FinancialHistoryBlock(TypedDict):
-    assets: NotRequired[list[FinancialRow]]
-    by_scope: NotRequired[FinancialScopesBlock | None]
-    liabilities_and_equity: NotRequired[list[FinancialRow]]
-    metrics: NotRequired[list[FinancialMetric]]
-    object: NotRequired[Literal['financial_history']]
-    profit_and_loss: NotRequired[list[FinancialRow]]
+    assets: list[FinancialRow]
+    by_scope: FinancialScopesBlock | None
+    liabilities_and_equity: list[FinancialRow]
+    metrics: list[FinancialMetric]
+    object: Literal['financial_history']
+    profit_and_loss: list[FinancialRow]
 
 
 class CompanyFinancials(TypedDict):
-    coverage: NotRequired[DataCoverageNote | None]
+    coverage: DataCoverageNote | None
     employee_history: EmployeeHistoryBlock
     eu_id: str
-    financial_publications: NotRequired[list[FinancialPublication]]
+    financial_publications: list[FinancialPublication]
     freshness: Freshness
-    group_accounts: NotRequired[GroupAccountsReference | None]
+    group_accounts: GroupAccountsReference | None
     history: FinancialHistoryBlock
-    object: NotRequired[Literal['company_financials']]
-    relationships: NotRequired[RelationshipsBlock | None]
-    summary: NotRequired[FinancialSummaryBlock | None]
+    object: Literal['company_financials']
+    relationships: RelationshipsBlock | None
+    summary: FinancialSummaryBlock | None
