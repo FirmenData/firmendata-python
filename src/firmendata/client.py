@@ -220,7 +220,7 @@ class FirmenData(_BaseClient):
     ) -> SearchResponse:
         """Advanced search over the supported company registers.
 
-        Countries: DE, AT, CH, GB, IE, ES, PL, CZ, BE, LV, DK, NO, EE and FR.
+        Countries: DE, AT, CH, GB, IE, ES, PL, CZ, BE, LV, DK, NO, EE, FR and LT.
 
         Every filter is optional. Different filters combine with AND;
         ``city``, ``bundesland`` and ``canton`` form one OR location filter.

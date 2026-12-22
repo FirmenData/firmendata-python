@@ -52,6 +52,7 @@ class AutocompleteHit(TypedDict):
         'NO',
         'EE',
         'FR',
+        'LT',
     ]
     display_name: str
     eu_id: str
@@ -278,7 +279,21 @@ CompanySize: TypeAlias = Literal['kleinst', 'klein', 'mittelgross']
 
 
 Country: TypeAlias = Literal[
-    'DE', 'CH', 'AT', 'GB', 'IE', 'ES', 'PL', 'CZ', 'BE', 'LV', 'DK', 'NO', 'EE', 'FR'
+    'DE',
+    'CH',
+    'AT',
+    'GB',
+    'IE',
+    'ES',
+    'PL',
+    'CZ',
+    'BE',
+    'LV',
+    'DK',
+    'NO',
+    'EE',
+    'FR',
+    'LT',
 ]
 
 
@@ -418,6 +433,7 @@ class FeedCompany(TypedDict):
         'NO',
         'EE',
         'FR',
+        'LT',
     ]
     eu_id: str | None
     legal_form: str | None
@@ -604,6 +620,8 @@ InsolvencyCategory: TypeAlias = Literal[
     "Adoption d'un plan",
     'Apertura de la fase de liquidación',
     'Aufhebung der Nachlassstundung',
+    'Bankrutavęs',
+    'Bankrutuojantis',
     'Bestätigung des Nachlassvertrages',
     "Clôture pour insuffisance d'actif",
     'Company voluntary arrangement',
@@ -622,6 +640,7 @@ InsolvencyCategory: TypeAlias = Literal[
     'Konkurs åpnet',
     'Konkurseröffnung',
     'Konkursverfahren eröffnet',
+    'Likviduojamas dėl bankroto',
     'Lõpparuande kinnitamisega pankrotimenetluse lõpetamise teade',
     'Maksātnespējas process',
     'Maksātnespējas process izbeigts mantas neesamības dēļ',
@@ -655,6 +674,7 @@ InsolvencyCategory: TypeAlias = Literal[
     'Receivership',
     'Rekonstruksjon',
     'Rekonstruksjon avsluttet',
+    'Restruktūrizuojamas',
     'Sanierungsverfahren eröffnet',
     'Schluss des Konkursverfahrens',
     'Schuldenruf',
@@ -1003,7 +1023,9 @@ class LegalStatusEvent(TypedDict):
             'arireg',
             'sirene',
             'bodacc',
+            'rne',
             'msig',
+            'lrjar',
         ]
     ]
 
@@ -1189,6 +1211,13 @@ class PlPkdCode(TypedDict):
     is_main: bool
     object: Literal['pl_pkd_code']
     version: Literal['pkd2004', 'pkd2007', 'pkd2025'] | None
+
+
+class PlPublicBodyRegisterBlock(TypedDict):
+    last_seen_on: str | None
+    object: Literal['pl_public_body_register']
+    regon: str
+    website: str | None
 
 
 class PlRegisterBlock(TypedDict):
@@ -1452,6 +1481,14 @@ Rechtsform: TypeAlias = Literal[
     'Samodzielny publiczny ZOZ',
     'Kółko rolnicze',
     'Organizacja rolników',
+    'Wspólnota samorządowa',
+    'Jednostka samorządowa',
+    'Państwowa jednostka organizacyjna',
+    'Organ administracji rządowej',
+    'Sąd lub organ kontroli państwowej',
+    'Uczelnia publiczna',
+    'Publiczna jednostka oświatowa',
+    'Inny podmiot publiczny',
     'Inna forma (PL)',
     'Společnost s ručením omezeným',
     'Akciová společnost',
@@ -1820,6 +1857,159 @@ Rechtsform: TypeAlias = Literal[
     'Société européenne',
     'GEIE',
     "Groupement d'intérêt économique (GIE)",
+    'Valstybės įmonė',
+    'Valstybės įmonės filialas',
+    'Valstybės įmonės atstovybė',
+    'Valstybinė akcinė įmonė',
+    'Valstybinės akcinės įmonės filialas',
+    'Savivaldybės įmonė',
+    'Savivaldybės įmonės filialas',
+    'Savivaldybės įmonės atstovybė',
+    'Savivaldybės valstybinė akcinė įmonė',
+    'Savivaldybės VAĮ filialas',
+    'Specifinės paskirties valstybinė įmonė',
+    'Spec. paskirties VĮ filialas',
+    'Spec. paskirties savivaldybės VĮ',
+    'Spec. paskirties sav. VĮ filialas',
+    'Politinis komitetas',
+    'Europos politinė partija',
+    'Europos politinis fondas',
+    'Daugiabučių namų savininkų bendrija',
+    'Daugiab. namų sav. bendrijos filialas',
+    'Daugiab. namų sav. bendrijos atstovybė',
+    'Gyvenamojo namo statybos bendrija',
+    'Gyv. namo statybos bendrijos filialas',
+    'Gyv. namo statybos bendrijos atstovybė',
+    'Garažų statybos ir ekspl. bendrija',
+    'Garažų bendrijos filialas',
+    'Garažų bendrijos atstovybė',
+    'Sodininkų bendrija',
+    'Sodininkų bendrijos filialas',
+    'Sodininkų bendrijos atstovybė',
+    'Bendrija',
+    'Bendrijos filialas',
+    'Bendrijos atstovybė',
+    'Uždaroji akcinė bendrovė',
+    'Uždarosios akcinės bendrovės filialas',
+    'Uždarosios akcinės bendrovės atstovybė',
+    'Akcinė bendrovė',
+    'Akcinės bendrovės filialas',
+    'Akcinės bendrovės atstovybė',
+    'Kooperacijos uždaroji akcinė bendrovė',
+    'Kooperacijos UAB filialas',
+    'Kooperacijos UAB atstovybė',
+    'Kooperacijos UAB įsteigta UAB',
+    'Kooperacijos įmonė',
+    'Kooperacijos įmonės filialas',
+    'Kooperacijos įmonės atstovybė',
+    'Specialios paskirties akcinė bendrovė',
+    'Spec. paskirties AB filialas',
+    'Spec. paskirties AB atstovybė',
+    'Specialios paskirties UAB',
+    'Spec. paskirties UAB filialas',
+    'Spec. paskirties UAB atstovybė',
+    'Žemės ūkio bendrovė',
+    'Žemės ūkio bendrovės filialas',
+    'Žemės ūkio bendrovės atstovybė',
+    'Lietuvos radijo ir televizijos komisija',
+    'Radijo ir TV komisijos filialas',
+    'Radijo ir TV komisijos atstovybė',
+    'Nuolatinė kom. arbitražo institucija',
+    'Kom. arbitražo institucijos filialas',
+    'Kom. arbitražo institucijos atstovybė',
+    'Užsienio juridinio asmens filialas',
+    'Juridinio asmens filialas',
+    'Juridinio asmens filialo filialas',
+    'Juridinio asmens filialo atstovybė',
+    'Užsienio įmonės filialas-juridinis asmuo',
+    'Užsienio juridinio asmens atstovybė',
+    'Kredito unija',
+    'Kredito unijos filialas',
+    'Kredito unijos atstovybė',
+    'Juridinio asmens atstovybė',
+    'Viešoji įstaiga',
+    'Viešosios įstaigos filialas',
+    'Viešosios įstaigos atstovybė',
+    'Valstybės biudžetinė įstaiga',
+    'Valstybės biudžetinės įstaigos filialas',
+    'Valstybės biudžetinės įstaigos atstovybė',
+    'Visuomeninė organizacija (asociacija)',
+    'Visuomeninės organizacijos filialas',
+    'Visuomeninės organizacijos atstovybė',
+    'Šaulių sąjunga',
+    'Šaulių sąjungos filialas',
+    'Šaulių sąjungos atstovybė',
+    'Prekybos, pramonės ir amatų rūmai',
+    'PPA rūmų filialas',
+    'PPA rūmų atstovybė',
+    'Asociacija',
+    'Asociacijos filialas',
+    'Asociacijos atstovybė',
+    'Labdaros ir paramos fondas',
+    'Labdaros ir paramos fondo filialas',
+    'Labdaros ir paramos fondo atstovybė',
+    'Politinė partija',
+    'Politinės partijos filialas',
+    'Politinės partijos atstovybė',
+    'Ne pelno įmonė',
+    'Ne pelno įmonės filialas',
+    'Ne pelno įmonės atstovybė',
+    'Savivaldybės biudžetinė įstaiga',
+    'Savivaldybės biudžetinės įst. filialas',
+    'Savivaldybės biudžetinės įst. atstovybė',
+    'Religinė bendruomenė ar bendrija',
+    'Religinės bendruomenės filialas',
+    'Religinės bendruomenės atstovybė',
+    'Tradicinė religinė bendruomenė',
+    'Tradicinės religinės bendr. filialas',
+    'Tradicinės religinės bendr. atstovybė',
+    'Kooperatinė bendrovė (kooperatyvas)',
+    'Kooperatinės bendrovės filialas',
+    'Kooperatinės bendrovės atstovybė',
+    'Kooperatinių bendrovių sąjunga',
+    'Kooperatinių bendrovių sąjungos filialas',
+    'Kooperatinių b. sąjungos atstovybė',
+    'Profesinė sąjunga ar susivienijimas',
+    'Profesinės sąjungos filialas',
+    'Profesinės sąjungos atstovybė',
+    'Juridinio asmens įsteigta ind. įmonė',
+    'Jur. asmens ind. įmonės filialas',
+    'Advokatų profesinė bendrija',
+    'Advokatų profesinės bendrijos filialas',
+    'Advokatų profesinės bendrijos atstovybė',
+    'Europos ekonominių interesų grupė',
+    'Europos ekonominių interesų gr. filialas',
+    'Europos ekon. interesų grupės atstovybė',
+    'Europos bendrovė',
+    'Europos bendrovės filialas',
+    'Europos bendrovės atstovybė',
+    'Centrinis bankas',
+    'Centrinio banko filialas',
+    'Centrinio banko atstovybė',
+    'Europos kooperatinė bendrovė',
+    'Europos kooperatinės bendrovės filialas',
+    'Europos kooperatinės bendrovės atstovybė',
+    'Europos teritorinio bendradarb. grupė',
+    'Europos teritor. bendr. grupės filialas',
+    'Europos teritor. bendr. grupės atstovybė',
+    'Juridinis asmuo per se',
+    'Lietuvos PPA rūmų asociacija',
+    'Ne pelno organizacija',
+    'Ne pelno organizacijos filialas',
+    'Ne pelno organizacijos atstovybė',
+    'Valstybinė įmonė',
+    'Valstybinės įmonės filialas',
+    'Bendras valdymo ir pranešimų centras',
+    'Biudžetinė įstaiga',
+    'Biudžetinės įstaigos filialas',
+    'Biudžetinės įstaigos atstovybė',
+    'Mažoji bendrija',
+    'Mažosios bendrijos filialas',
+    'Mažosios bendrijos atstovybė',
+    'Privačių detektyvų bendrija',
+    'Privačių detektyvų bendrijos filialas',
+    'Privačių detektyvų bendrijos atstovybė',
+    'Regiono plėtros taryba',
 ]
 
 
@@ -2106,6 +2296,16 @@ RegionCode: TypeAlias = Literal[
     'FR-MF',
     'FR-BL',
     'FR-PM',
+    'LT-AL',
+    'LT-KU',
+    'LT-KL',
+    'LT-MR',
+    'LT-PN',
+    'LT-SA',
+    'LT-TA',
+    'LT-TE',
+    'LT-UT',
+    'LT-VL',
 ]
 
 
@@ -2291,6 +2491,7 @@ RegisterType: TypeAlias = Literal[
     'NO-ENH',
     'EE-AR',
     'FR-SIREN',
+    'LT-JAR',
 ]
 
 
@@ -2332,6 +2533,7 @@ class SearchHit(TypedDict):
         'NO',
         'EE',
         'FR',
+        'LT',
     ]
     cpv_award_codes: list[str]
     display_name: str
@@ -2800,6 +3002,7 @@ class CompanyDocumentList(TypedDict):
         'NO',
         'EE',
         'FR',
+        'LT',
     ]
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
@@ -3013,6 +3216,13 @@ class LimitedPartner(TypedDict):
     share_percent: float | None
 
 
+class LtTaxYear(TypedDict):
+    amount: Money | None
+    month: int
+    object: Literal['lt_tax_year']
+    year: int
+
+
 class LvRegisterBlock(TypedDict):
     capital: Money | None
     closure: Literal['liquidated', 'reorganised'] | None
@@ -3036,9 +3246,11 @@ class LvRegisterBlock(TypedDict):
 
 
 class Member(TypedDict):
+    appointed_on: NotRequired[str | None]
     object: Literal['member']
     organization: OrganizationRef | None
     person: Person | None
+    prospecting_opt_out: NotRequired[bool | None]
     role: str | None
     role_code: str | None
 
@@ -3313,6 +3525,45 @@ class FinancialStatementHistory(TypedDict):
     scope: Literal['entity', 'group']
 
 
+class LtRegisterBlock(TypedDict):
+    accounts_late_period_end: str | None
+    accounts_unfiled_years: list[int]
+    bo_list_filed: bool | None
+    bo_list_on: str | None
+    board_since: str | None
+    capital: Money | None
+    capital_since: str | None
+    code: str
+    council_since: str | None
+    data_as_of: str | None
+    deregistered_on: str | None
+    has_board: bool | None
+    has_council: bool | None
+    has_head: bool | None
+    has_supervisory_board: bool | None
+    head_since: str | None
+    ngo_since: str | None
+    ngo_until: str | None
+    object: Literal['lt_register']
+    ownership_form: int | None
+    participant_list_filed: bool | None
+    participants_as_of: str | None
+    participants_foreign_legal: int | None
+    participants_foreign_natural: int | None
+    participants_lt_legal: int | None
+    participants_lt_natural: int | None
+    privately_held: bool
+    registered_on: str | None
+    status: str | None
+    status_code: int | None
+    status_en: str | None
+    status_since: str | None
+    supervisory_board_since: str | None
+    support_recipient_since: str | None
+    support_recipient_until: str | None
+    taxes_paid: list[LtTaxYear]
+
+
 class CompanyDetail(TypedDict):
     address: Address | None
     ai_insights: AiInsightsBlock | None
@@ -3340,6 +3591,7 @@ class CompanyDetail(TypedDict):
         'NO',
         'EE',
         'FR',
+        'LT',
     ]
     cz_register: CzRegisterBlock | None
     data_coverage: list[DataCoverageNote] | None
@@ -3370,11 +3622,13 @@ class CompanyDetail(TypedDict):
         'active', 'in_liquidation', 'insolvent', 'dissolved', 'inactive', 'deleted'
     ]
     lei_graph: LeiGraphBlock | None
+    lt_register: NotRequired[LtRegisterBlock | None]
     lv_register: LvRegisterBlock | None
     management: list[Member]
     no_register: NotRequired[NoRegisterBlock | None]
     object: Literal['company']
     payment_practices: PaymentPracticesBlock | None
+    pl_public_body_register: PlPublicBodyRegisterBlock | None
     pl_register: PlRegisterBlock | None
     previous_registration: PreviousRegistration | None
     procurement_notices: list[ProcurementNotice]
