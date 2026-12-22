@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.11.0 (2026-12-22)
+
+Regenerated from the updated API contract. Additive for code that reads
+responses; code that builds a `CompanyDetail` itself needs the new
+`pl_public_body_register` field, which is `None` for other companies.
+
+**Lithuania**
+
+- Lithuanian companies (`LT`, register type `LT-JAR`) are now available through
+  the API: search, autocomplete, company profiles and the feeds accept and
+  return them. `Country`, `country_code` and `RegisterType` carry `LT` and
+  `LT-JAR`, and `rechtsform` adds the Lithuanian legal forms (for example
+  `"Uždaroji akcinė bendrovė"`, `"Akcinė bendrovė"`, `"Mažoji bendrija"`).
+- Company profiles include `lt_register`, present for Lithuanian companies
+  only: legal-entity code, registration and removal dates, legal status
+  (Lithuanian and English) and its date, share capital, which management
+  bodies are registered and since when, the number of participants by
+  category, whether the participant and beneficial-owner lists were filed,
+  NGO and support-recipient status, unfiled or late annual accounts, taxes
+  paid per year (`LtTaxYear`) and the date of the register data. It names no
+  natural persons.
+- `region` accepts the ten Lithuanian counties (`"LT-VL"` Vilnius,
+  `"LT-KU"` Kaunas, `"LT-KL"` Klaipėda, …).
+- `InsolvencyCategory` adds the Lithuanian insolvency statuses
+  (`"Bankrutuojantis"`, `"Bankrutavęs"`, `"Likviduojamas dėl bankroto"`,
+  `"Restruktūrizuojamas"`), and legal status events list the Lithuanian
+  register (`lrjar`) among their `sources`.
+- Lithuanian company IDs are `LT.` followed by the nine-digit legal-entity
+  code. Lithuanian companies support `details` and `history` subscriptions;
+  `history` carries the legal-status timeline. `shareholders` and `ubo` answer
+  `not_applicable` for Lithuania.
+
+**Also in the contract**
+
+- French company profiles list officers in `management`, with the birth year
+  only. `Member` adds `appointed_on` and `prospecting_opt_out` for them: when
+  `prospecting_opt_out` is `True`, never use that officer for direct
+  marketing. `auditors` also covers France, and legal status events add
+  `rne` to `sources`.
+- Company profiles include `pl_public_body_register` (REGON, website and the
+  date last seen in the Catalogue of Public Entities) for Polish public
+  bodies, and `rechtsform` adds their eight legal forms (for example
+  `"Uczelnia publiczna"`, `"Jednostka samorządowa"`).
+- Autocomplete accepts a `limit` above 25 and returns up to 25 suggestions.
+  The API description documents its own limit of 20 requests per second,
+  counted apart from the other calls; its calls still count toward the minute
+  limit.
+
 ## 1.10.0 (2026-12-16)
 
 Regenerated from the updated API contract. Additive.
