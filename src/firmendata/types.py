@@ -53,6 +53,7 @@ class AutocompleteHit(TypedDict):
         'EE',
         'FR',
         'LT',
+        'FI',
     ]
     display_name: str
     eu_id: str
@@ -294,6 +295,7 @@ Country: TypeAlias = Literal[
     'EE',
     'FR',
     'LT',
+    'FI',
 ]
 
 
@@ -434,6 +436,7 @@ class FeedCompany(TypedDict):
         'EE',
         'FR',
         'LT',
+        'FI',
     ]
     eu_id: str | None
     legal_form: str | None
@@ -455,6 +458,28 @@ class FeedInsolvency(TypedDict):
 
 class FeedLinks(TypedDict):
     company: str | None
+
+
+class FiOtherName(TypedDict):
+    name: str
+    object: Literal['fi_other_name']
+    registered_on: str | None
+    type: Literal[2, 3, 4]
+
+
+class FiRegisterMembership(TypedDict):
+    ended_on: str | None
+    object: Literal['fi_register_membership']
+    register: str
+    registered_on: str | None
+    type: str | None
+
+
+class FiSituation(TypedDict):
+    ended_on: str | None
+    object: Literal['fi_situation']
+    registered_on: str | None
+    type: Literal['SELTILA', 'KONK', 'SANE']
 
 
 class FinancialDocumentDownload(TypedDict):
@@ -639,6 +664,8 @@ InsolvencyCategory: TypeAlias = Literal[
     'Konkurs opphevet',
     'Konkurs åpnet',
     'Konkurseröffnung',
+    'Konkurssi alkanut',
+    'Konkurssi päättynyt',
     'Konkursverfahren eröffnet',
     'Likviduojamas dėl bankroto',
     'Lõpparuande kinnitamisega pankrotimenetluse lõpetamise teade',
@@ -690,6 +717,8 @@ InsolvencyCategory: TypeAlias = Literal[
     'Võlausaldajate esimese üldkoosoleku toimumise teade',
     'Widerruf des Konkurses',
     'Winding-up order',
+    'Yrityssaneeraus alkanut',
+    'Yrityssaneeraus päättynyt',
     'Zahájení insolvenčního řízení',
     'Zakończenie postępowania restrukturyzacyjnego',
     'Zakończenie postępowania upadłościowego',
@@ -1026,6 +1055,7 @@ class LegalStatusEvent(TypedDict):
             'rne',
             'msig',
             'lrjar',
+            'prh',
         ]
     ]
 
@@ -2010,6 +2040,33 @@ Rechtsform: TypeAlias = Literal[
     'Privačių detektyvų bendrijos filialas',
     'Privačių detektyvų bendrijos atstovybė',
     'Regiono plėtros taryba',
+    'Asunto-osuuskunta',
+    'Asunto-osakeyhtiö',
+    'Asukashallintoalue',
+    'Asumisoikeusyhdistys',
+    'Avoin yhtiö',
+    'Aatteellinen yhdistys',
+    'Eurooppalainen taloudellinen etuyhtymä',
+    'Hypoteekkiyhdistys',
+    'Keskinäinen kiinteistöosakeyhtiö',
+    'Julkinen keskinäinen vakuutusyhtiö',
+    'Keskinäinen vakuutusyhtiö',
+    'Kommandiittiyhtiö',
+    'Osuuskunta',
+    'Osuuspankki',
+    'Osakeyhtiö',
+    'Julkinen osakeyhtiö',
+    'Säätiö',
+    'Sivuliike',
+    'Säästöpankki',
+    'Taloudellinen yhdistys',
+    'Valtion liikelaitos',
+    'Julkinen vakuutusosakeyhtiö',
+    'Vakuutusosakeyhtiö',
+    'Vakuutusyhdistys',
+    'Eurooppayhtiö',
+    'Eurooppaosuuskunta',
+    'Eurooppaosuuspankki',
 ]
 
 
@@ -2306,6 +2363,25 @@ RegionCode: TypeAlias = Literal[
     'LT-TE',
     'LT-UT',
     'LT-VL',
+    'FI-01',
+    'FI-02',
+    'FI-03',
+    'FI-04',
+    'FI-05',
+    'FI-06',
+    'FI-07',
+    'FI-08',
+    'FI-09',
+    'FI-10',
+    'FI-11',
+    'FI-12',
+    'FI-13',
+    'FI-14',
+    'FI-15',
+    'FI-16',
+    'FI-17',
+    'FI-18',
+    'FI-19',
 ]
 
 
@@ -2492,6 +2568,7 @@ RegisterType: TypeAlias = Literal[
     'EE-AR',
     'FR-SIREN',
     'LT-JAR',
+    'FI-YTJ',
 ]
 
 
@@ -2534,6 +2611,7 @@ class SearchHit(TypedDict):
         'EE',
         'FR',
         'LT',
+        'FI',
     ]
     cpv_award_codes: list[str]
     display_name: str
@@ -3003,6 +3081,7 @@ class CompanyDocumentList(TypedDict):
         'EE',
         'FR',
         'LT',
+        'FI',
     ]
     coverage: DocumentsCoverage
     data: list[CompanyDocumentListItem]
@@ -3104,6 +3183,13 @@ class FeedResponse(TypedDict):
     has_more: bool
     next_cursor: str
     pagination: PaginationInfo
+
+
+class FiTaxYear(TypedDict):
+    object: Literal['fi_tax_year']
+    tax_assessed: Money | None
+    tax_year: int
+    taxable_income: Money | None
 
 
 class FinancialSummaryBlock(TypedDict):
@@ -3495,6 +3581,20 @@ class DkRegisterBlock(TypedDict):
     tax_years: list[DkTaxYear]
 
 
+class FiRegisterBlock(TypedDict):
+    business_id: str
+    business_id_since: str | None
+    data_as_of: str | None
+    ended_on: str | None
+    memberships: list[FiRegisterMembership]
+    names: list[FiOtherName]
+    object: Literal['fi_register']
+    registered_on: str | None
+    situations: list[FiSituation]
+    taxes: list[FiTaxYear]
+    trade_register_status: str | None
+
+
 class FinancialMetric(TypedDict):
     balance_sheet: BalanceSheetPositions | None
     balance_sheet_total: Money | None
@@ -3592,6 +3692,7 @@ class CompanyDetail(TypedDict):
         'EE',
         'FR',
         'LT',
+        'FI',
     ]
     cz_register: CzRegisterBlock | None
     data_coverage: list[DataCoverageNote] | None
@@ -3604,6 +3705,7 @@ class CompanyDetail(TypedDict):
     es_register: EsRegisterBlock | None
     eu_id: str
     eu_sme_declaration: EuSmeDeclaration | None
+    fi_register: NotRequired[FiRegisterBlock | None]
     financial_summary: FinancialSummaryBlock | None
     first_register_entry_at: str | None
     founded_at: str | None

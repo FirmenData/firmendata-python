@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.12.0 (2026-12-23)
+
+Regenerated from the updated API contract. Additive.
+
+**Finland**
+
+- Finnish companies (`FI`, register type `FI-YTJ`) are now available through
+  the API: search, autocomplete, company profiles and the feeds accept and
+  return them. `Country`, `country_code` and `RegisterType` carry `FI` and
+  `FI-YTJ`, and `rechtsform` adds 27 Finnish legal forms (for example
+  `"Osakeyhtiö"`, `"Julkinen osakeyhtiö"`, `"Osuuskunta"`).
+- Company profiles include `fi_register`, present for Finnish companies only:
+  Business ID (Y-tunnus) and the date it was granted, Trade Register status
+  with the registration and end dates, liquidations, bankruptcies and
+  reorganisations with their dates (`FiSituation`), register entries such as
+  the VAT register (`FiRegisterMembership`), current parallel and auxiliary
+  names (`FiOtherName`), taxable income and taxes assessed per tax year
+  (`FiTaxYear`) and the date of the register data. It names no natural
+  persons.
+- Financial figures are available for Finnish companies that filed their
+  annual accounts in digital form. There are no copies of the filed documents.
+- `region` accepts the 19 Finnish regions (`"FI-18"` Uusimaa, `"FI-11"`
+  Pirkanmaa, `"FI-19"` Varsinais-Suomi, …).
+- `InsolvencyCategory` adds the Finnish bankruptcy and restructuring notices
+  (`"Konkurssi alkanut"`, `"Konkurssi päättynyt"`,
+  `"Yrityssaneeraus alkanut"`, `"Yrityssaneeraus päättynyt"`), and legal
+  status events list the Finnish register (`prh`) among their `sources`.
+- Finnish company IDs are `FI.` followed by the eight digits of the Business
+  ID without its hyphen. Finnish companies support `details` and `history`
+  subscriptions; `history` carries the legal-status timeline. `shareholders`
+  and `ubo` answer `not_applicable` for Finland.
+
+The contract has no other changes.
+
 ## 1.11.0 (2026-12-22)
 
 Regenerated from the updated API contract. Additive for code that reads

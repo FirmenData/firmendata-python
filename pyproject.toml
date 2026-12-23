@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "firmendata"
 dynamic = ["version"]
-description = "Official Python client for the firmendata API: company data from Germany, Austria, Switzerland, the UK, Ireland, Spain, Poland, Czechia, Belgium, Latvia, Denmark, Norway, Estonia, France and Lithuania"
+description = "Official Python client for the firmendata API: company data from Germany, Austria, Switzerland, the UK, Ireland, Spain, Poland, Czechia, Belgium, Latvia, Denmark, Norway, Estonia, France, Lithuania and Finland"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -13,7 +13,7 @@ authors = [{ name = "FirmenData", email = "info@firmendata.com" }]
 keywords = [
     "firmendata", "germany", "switzerland", "austria", "united-kingdom", "ireland",
     "spain", "czechia", "poland", "belgium", "latvia", "denmark", "norway",
-    "estonia", "france", "lithuania",
+    "estonia", "france", "lithuania", "finland",
     "company-data", "handelsregister",
     "unternehmensregister", "firmenbuch", "company-register", "kyc", "ubo", "api-client",
 ]
