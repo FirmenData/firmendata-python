@@ -3701,7 +3701,7 @@
             "title": "File Id"
           },
           "is_latest": {
-            "description": "`true` for the first, newest listed version of its type. Always `true` for register extracts.",
+            "description": "`true` for the first, newest listed version of its type. Always `true` for register extracts. This follows the register document list; the current shareholder list served without a `document_id` can be a newer document that the register does not date.",
             "title": "Is Latest",
             "type": "boolean"
           },
@@ -11757,7 +11757,7 @@
                 "type": "null"
               }
             ],
-            "description": "Approximate current age in years, derived from the available birth date or year.",
+            "description": "Age in years: the current calendar year minus the year of birth, so it can be one more than the exact age. Null when the year of birth is unknown, and always null for French persons.",
             "title": "Age"
           },
           "birth_month": {
@@ -11769,7 +11769,8 @@
                 "type": "null"
               }
             ],
-            "description": "Month of birth (1–12), when reported.",
+            "deprecated": true,
+            "description": "Deprecated, always `null`: exact birth dates are not provided. Use `birth_year` and `age`.",
             "title": "Birth Month"
           },
           "birth_year": {
@@ -11781,7 +11782,7 @@
                 "type": "null"
               }
             ],
-            "description": "Year of birth, when reported.",
+            "description": "Year of birth, when known.",
             "title": "Birth Year"
           },
           "city": {
@@ -11806,7 +11807,8 @@
                 "type": "null"
               }
             ],
-            "description": "Full date of birth, when reported by the register. Null when only the year or month and year are known; see `birth_year` and `birth_month`.",
+            "deprecated": true,
+            "description": "Deprecated, always `null`: exact birth dates are not provided. Use `birth_year` and `age`.",
             "title": "Date Of Birth"
           },
           "display_name": {
@@ -14792,6 +14794,19 @@
             "title": "Display Name",
             "type": "string"
           },
+          "hidden_reason": {
+            "anyOf": [
+              {
+                "const": "minor",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when the shareholder is known but not shown. `minor`: a natural person under 18; `person` is null and `display_name` a neutral label, the shares stay so that the percentages add up. Null for every other row.",
+            "title": "Hidden Reason"
+          },
           "object": {
             "const": "shareholder",
             "default": "shareholder",
@@ -14898,7 +14913,8 @@
           "shares_nominal",
           "total_shares",
           "role",
-          "source"
+          "source",
+          "hidden_reason"
         ],
         "title": "Shareholder",
         "type": "object"
@@ -15243,7 +15259,7 @@
             "description": "How often you wish to receive notifications. **Default: `daily`.** A notification is dispatched only when there is an actual change since the previous successful delivery — no update means no notification. `immediately` delivers an update as soon as it is detected, with a service-level objective of within 1 hour of publication. `daily` / `weekly` / `monthly` batch the check at the named cadence. For `one_time` subscriptions this is the retry spacing while we wait for the data to become available."
           },
           "eu_id": {
-            "description": "The company to subscribe to. The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company to subscribe to. The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "examples": [
               "DEF1103R.HRB279792B"
             ],
@@ -15661,7 +15677,7 @@
                 "type": "null"
               }
             ],
-            "description": "The exact JSON body firmendata POSTed to your endpoint. `null` for email events, older events without a recorded request body, events older than 90 days (bodies are kept 90 days), and while a data-removal (GDPR) rule applies to the company. Re-verify the signature with: `hmac_sha256(secret, f'{request_timestamp}.{json.dumps(request_body, separators=(\",\",\":\"))}')`.",
+            "description": "The exact JSON body firmendata POSTed to your endpoint. `null` for email events, older events without a recorded request body, events older than 90 days (bodies are kept 90 days), and while a data-removal (GDPR) rule applies to the company or the body names a person under 18. Bodies sent before exact birth dates were removed from the API are shown without them, and then `request_signature` is `null`. Re-verify the signature with: `hmac_sha256(secret, f'{request_timestamp}.{json.dumps(request_body, separators=(\",\",\":\"))}')`.",
             "title": "Request Body"
           },
           "request_signature": {
@@ -15673,7 +15689,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `X-Firmendata-Signature` header firmendata sent. Format: `sha256=<hex>`.",
+            "description": "The `X-Firmendata-Signature` header firmendata sent. Format: `sha256=<hex>`. `null` when `request_body` is not exactly what was sent.",
             "title": "Request Signature"
           },
           "request_timestamp": {
@@ -19429,12 +19445,12 @@
         "operationId": "getCompanyDetail",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "DEF1103R.HRB279792B"
               ],
@@ -19894,12 +19910,12 @@
         "operationId": "listCompanyDocuments",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "maxLength": 64,
               "minLength": 3,
               "title": "Eu Id",
@@ -20232,12 +20248,12 @@
         "operationId": "downloadCompanyDocument",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "DEF1103R.HRB279792B"
               ],
@@ -20617,12 +20633,12 @@
         "operationId": "getCompanyFinancials",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "DEF1103R.HRB279792B"
               ],
@@ -21169,12 +21185,12 @@
         "operationId": "downloadFinancialDocument",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "ATBRA.034170-000"
               ],
@@ -21464,12 +21480,12 @@
         "operationId": "getCompanyHistory",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "DEF1103R.HRB279792B"
               ],
@@ -21818,12 +21834,12 @@
         "operationId": "getCompanyShareholders",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "DEF1103R.HRB279792B"
               ],
@@ -21856,6 +21872,7 @@
                     "shareholders": [
                       {
                         "display_name": "Siemens Aktiengesellschaft",
+                        "hidden_reason": null,
                         "object": "shareholder",
                         "organization": {
                           "country_code": "DE",
@@ -22137,16 +22154,16 @@
     },
     "/v1/companies/{eu_id}/ubo": {
       "get": {
-        "description": "Who ultimately owns or controls a company: the natural persons behind it (beneficial owners),\nfound by following its owners up the ownership chain. Available for German companies (from the\nfiled shareholder lists) and UK companies (from the register of persons with significant control).\n\n**Germany (DE):** for every German GmbH/UG encountered in the chain, the latest filed\nGesellschafterliste is read; recursion stops at natural persons,\nforeign organisations, or any organisation without a German\nGesellschafterliste obligation. Each branch carries its direct share\npercentage. Each link is checked on its own against the 25 % threshold\n(see **Legal basis** below). The share attributed to a UBO is\nthe share at the final hop into the root — the actual capital stake\nthe UBO ultimately controls, not the multiplicative product.\n\n- **Graph** — every node and directed `source → target` edge\n  traversed during the walk. Use it to render an ownership tree or to\n  audit which branches stop short.\n- **Beneficial owners** — natural persons attributed more than 25 %\n  of the root via direct holdings, controlled chains, or the sum of\n  both, sorted descending. Empty when no person crosses the threshold\n  (e.g. ownership diluted across many parties or the chain ends in\n  unresolved organisations).\n- **Potential beneficial owners** — unresolved organisations whose\n  summed effective share at the root crosses 25 % under the same\n  all-or-nothing rule. The natural person(s) controlling each entity\n  are candidate UBOs that we couldn't trace ourselves. Same-entity\n  dedup across multiple chain positions is by `(name, registered_\n  seat, country_code)`, so an org appearing twice with 15 % + 15 %\n  surfaces as one entry at 30 %.\n- **Coverage** — `coverage.status` distinguishes four states:\n  `available` (chain fully resolved, OR remaining unresolved\n  branches sum to ≤25 % effective share and cannot hide a UBO);\n  `partial` (an unresolved branch could hide a beneficial owner —\n  read `potential_beneficial_owners` and `coverage.reason`);\n  `not_filed` (no cap table on file); `not_applicable` (legal form\n  has no Gesellschafterliste obligation).\n- **Completeness** — `has_unresolved_branches` flags any non-root\n  unresolved node in the graph; whether that compromises the answer\n  is encoded in `coverage.status` (`partial` if so, otherwise\n  `available` with `coverage.reason` explaining why the unresolved\n  branches are immaterial).\n- **`fetch_realtime`** — optional. When `true`, refetch the latest\n  Liste der Gesellschafter for every German GmbH/UG in the chain\n  before building the graph. Adds noticeable latency (several seconds\n  per company in the chain). Failures are surfaced via\n  `freshness.realtime_fetching_status`; the graph still falls back to the most\n  recent available cap tables when a refresh fails.\n\n**Edge cases worth knowing:**\n\n- **Control passes through 100 %, not the chain product.** A holds\n  60 % of H, H holds 30 % of root → A is a UBO with\n  `effective_share_percent = 30`, not `18`. Each link is checked\n  independently against the 25 % threshold.\n- **Sperrminorität counts as control.** A 26 % blocking minority at\n  any intermediate level continues the chain; the 50 % majority bar\n  only matters as the higher of the two ways to qualify.\n- **Sub-threshold links break the chain.** A holds 15 % of H, H\n  holds 30 % of root → A is **not** attributed root ownership; H\n  isn't controlled by A.\n- **Direct positions aggregate even below 25 %.** A person holding\n  15 % + 15 % directly in the root is a UBO at 30 %.\n- **Multiple controlled branches sum.** A controls X and Y; X holds\n  30 %, Y holds 40 % of root → A's `effective_share_percent = 70`\n  (each branch is independently a control link, and the root-edge\n  shares add up).\n\n**Switzerland (CH) and Austria (AT):** `not_applicable` with\n`coverage.reason`; no ownership chain is walked for their companies yet.\n\n**Ireland (IE), Spain (ES), Poland (PL), Czechia (CZ), Belgium (BE), Latvia (LV), Denmark (DK), Norway (NO), Estonia (EE), France (FR), Lithuania (LT) and Finland (FI):** always `not_applicable` with the country's reason in\n`coverage.reason`. Irish beneficial owners, for example, are kept in the\nRegister of Beneficial Ownership (RBO), closed to general public access since\nthe ruling of the Court of Justice of the European Union of 22 November 2022.\n\n**United Kingdom (GB):** the chain is read from the Companies House\nregisters of persons with significant control (PSC), not from cap tables.\n\n- Every PSC link is, by its legal definition, significant control: more\n  than 25 % of the shares or voting rights, the right to appoint or remove\n  the majority of the board, or significant influence or control. Every\n  natural person reached through such links is listed as a beneficial owner;\n  a corporate PSC registered in the UK is followed into its own register when\n  its company number matches a UK company we hold (exactly, never by name).\n- Companies House reports **bands, not percentages**: `share_percent` is\n  the lower bound of the share band (\"more than 25 %\" → 25, \"50–75 %\" → 50,\n  \"75–100 %\" → 75) and `null` when the person or entity holds no share band\n  (control through voting rights, board appointments or influence only).\n  `effective_share_percent` sums those lower bounds over the branches into\n  the root and is `0` when none carries a share band — so for GB it is a\n  lower bound derived from the bands, never an exact percentage: it can be\n  25 or below, and the person is still a beneficial owner. Read the band\n  itself in `share_band` (on each edge and each beneficial owner) and how the\n  person controls the root in the owner's `control_types` (`shares`,\n  `voting_rights`, `appoints_directors`, `significant_influence`).\n- Names are as registered; the honorific (Mr, Mrs, Ms, Dr, …) is in\n  `person.title` and not repeated in `person.full_name`.\n- `fetch_realtime=true` refreshes the root company from Companies House and\n  is billed at the realtime price; `freshness.last_checked_at` is that refresh\n  when the chain holds no other company, otherwise the newest PSC snapshot.\n- Persons carry `birth_year` and `birth_month` as published by Companies House;\n  `date_of_birth` is null because no full date is published. No address is published.\n- `partial` names what the chain could not show: organisations we cannot\n  follow (foreign, or a UK registration we do not hold), protected entries\n  whose details Companies House withholds, and \"a registrable person exists\n  but is not identified\" statements. A company exempt from keeping a PSC\n  register (shares on a regulated market) is `not_applicable`; one that\n  states nobody has significant control is `available` with no owners.\n\nDesigned for KYC workflows where the freshest possible chain matters.\n\nA response with `coverage.status` `not_filed` or `not_applicable` carries no\nownership data and costs no credits.\n\n### Legal basis\n\nGerman beneficial-owner attribution follows the \"all-or-nothing\" rule: each link in the chain is\nindependently checked against the 25 % control threshold, covering both >50 % majority control and\n>25 % Sperrminorität (blocking minority) under the BVA's post-TraFinG reading of § 3 Abs. 2 Nr. 3 GwG,\nthe German anti-money-laundering act. Fictional beneficial owners under § 3 Abs. 2 S. 5 GwG (the\nmanaging directors named when no one crosses the threshold) are not returned.\n\n\n## Pricing\n\n**20 credits** per successful call. With `fetch_realtime=true`: **50 credits**. Free when `coverage.status` is `not_filed` or `not_applicable`. Errors cost nothing. Plans and top-ups: [pricing page](https://firmendata.com/en/plans).",
+        "description": "Who ultimately owns or controls a company: the natural persons behind it (beneficial owners),\nfound by following its owners up the ownership chain. Available for German companies (from the\nfiled shareholder lists) and UK companies (from the register of persons with significant control).\n\n**Germany (DE):** for every German GmbH/UG encountered in the chain, the latest filed\nGesellschafterliste is read; recursion stops at natural persons,\nforeign organisations, or any organisation without a German\nGesellschafterliste obligation. Each branch carries its direct share\npercentage. Each link is checked on its own against the 25 % threshold\n(see **Legal basis** below). The share attributed to a UBO is\nthe share at the final hop into the root — the actual capital stake\nthe UBO ultimately controls, not the multiplicative product.\n\n- **Graph** — every node and directed `source → target` edge\n  traversed during the walk. Use it to render an ownership tree or to\n  audit which branches stop short.\n- **Beneficial owners** — natural persons attributed more than 25 %\n  of the root via direct holdings, controlled chains, or the sum of\n  both, sorted descending. Empty when no person crosses the threshold\n  (e.g. ownership diluted across many parties or the chain ends in\n  unresolved organisations).\n- **Potential beneficial owners** — unresolved organisations whose\n  summed effective share at the root crosses 25 % under the same\n  all-or-nothing rule. The natural person(s) controlling each entity\n  are candidate UBOs that we couldn't trace ourselves. Same-entity\n  dedup across multiple chain positions is by `(name, registered_\n  seat, country_code)`, so an org appearing twice with 15 % + 15 %\n  surfaces as one entry at 30 %.\n- **Coverage** — `coverage.status` distinguishes four states:\n  `available` (chain fully resolved, OR remaining unresolved\n  branches sum to ≤25 % effective share and cannot hide a UBO);\n  `partial` (an unresolved branch could hide a beneficial owner —\n  read `potential_beneficial_owners` and `coverage.reason`);\n  `not_filed` (no cap table on file); `not_applicable` (legal form\n  has no Gesellschafterliste obligation).\n- **Completeness** — `has_unresolved_branches` flags any non-root\n  unresolved node in the graph; whether that compromises the answer\n  is encoded in `coverage.status` (`partial` if so, otherwise\n  `available` with `coverage.reason` explaining why the unresolved\n  branches are immaterial).\n- **`fetch_realtime`** — optional. When `true`, refetch the latest\n  Liste der Gesellschafter for every German GmbH/UG in the chain\n  before building the graph. Adds noticeable latency (several seconds\n  per company in the chain). Failures are surfaced via\n  `freshness.realtime_fetching_status`; the graph still falls back to the most\n  recent available cap tables when a refresh fails.\n\n**Edge cases worth knowing:**\n\n- **Control passes through 100 %, not the chain product.** A holds\n  60 % of H, H holds 30 % of root → A is a UBO with\n  `effective_share_percent = 30`, not `18`. Each link is checked\n  independently against the 25 % threshold.\n- **Sperrminorität counts as control.** A 26 % blocking minority at\n  any intermediate level continues the chain; the 50 % majority bar\n  only matters as the higher of the two ways to qualify.\n- **Sub-threshold links break the chain.** A holds 15 % of H, H\n  holds 30 % of root → A is **not** attributed root ownership; H\n  isn't controlled by A.\n- **Direct positions aggregate even below 25 %.** A person holding\n  15 % + 15 % directly in the root is a UBO at 30 %.\n- **Multiple controlled branches sum.** A controls X and Y; X holds\n  30 %, Y holds 40 % of root → A's `effective_share_percent = 70`\n  (each branch is independently a control link, and the root-edge\n  shares add up).\n\n**Switzerland (CH) and Austria (AT):** `not_applicable` with\n`coverage.reason`; no ownership chain is walked for their companies yet.\n\n**Ireland (IE), Spain (ES), Poland (PL), Czechia (CZ), Belgium (BE), Latvia (LV), Denmark (DK), Norway (NO), Estonia (EE), France (FR), Lithuania (LT) and Finland (FI):** always `not_applicable` with the country's reason in\n`coverage.reason`. Irish beneficial owners, for example, are kept in the\nRegister of Beneficial Ownership (RBO), closed to general public access since\nthe ruling of the Court of Justice of the European Union of 22 November 2022.\n\n**United Kingdom (GB):** the chain is read from the Companies House\nregisters of persons with significant control (PSC), not from cap tables.\n\n- Every PSC link is, by its legal definition, significant control: more\n  than 25 % of the shares or voting rights, the right to appoint or remove\n  the majority of the board, or significant influence or control. Every\n  natural person reached through such links is listed as a beneficial owner;\n  a corporate PSC registered in the UK is followed into its own register when\n  its company number matches a UK company we hold (exactly, never by name).\n- Companies House reports **bands, not percentages**: `share_percent` is\n  the lower bound of the share band (\"more than 25 %\" → 25, \"50–75 %\" → 50,\n  \"75–100 %\" → 75) and `null` when the person or entity holds no share band\n  (control through voting rights, board appointments or influence only).\n  `effective_share_percent` sums those lower bounds over the branches into\n  the root and is `0` when none carries a share band — so for GB it is a\n  lower bound derived from the bands, never an exact percentage: it can be\n  25 or below, and the person is still a beneficial owner. Read the band\n  itself in `share_band` (on each edge and each beneficial owner) and how the\n  person controls the root in the owner's `control_types` (`shares`,\n  `voting_rights`, `appoints_directors`, `significant_influence`).\n- Names are as registered; the honorific (Mr, Mrs, Ms, Dr, …) is in\n  `person.title` and not repeated in `person.full_name`.\n- `fetch_realtime=true` refreshes the root company from Companies House and\n  is billed at the realtime price; `freshness.last_checked_at` is that refresh\n  when the chain holds no other company, otherwise the newest PSC snapshot.\n- Persons carry `birth_year` and `age`; `date_of_birth` and `birth_month` are always null. No address is published.\n- `partial` names what the chain could not show: organisations we cannot\n  follow (foreign, or a UK registration we do not hold), protected entries\n  whose details Companies House withholds, and \"a registrable person exists\n  but is not identified\" statements. A company exempt from keeping a PSC\n  register (shares on a regulated market) is `not_applicable`; one that\n  states nobody has significant control is `available` with no owners.\n\nDesigned for KYC workflows where the freshest possible chain matters.\n\nA response with `coverage.status` `not_filed` or `not_applicable` carries no\nownership data and costs no credits.\n\n### Legal basis\n\nGerman beneficial-owner attribution follows the \"all-or-nothing\" rule: each link in the chain is\nindependently checked against the 25 % control threshold, covering both >50 % majority control and\n>25 % Sperrminorität (blocking minority) under the BVA's post-TraFinG reading of § 3 Abs. 2 Nr. 3 GwG,\nthe German anti-money-laundering act. Fictional beneficial owners under § 3 Abs. 2 S. 5 GwG (the\nmanaging directors named when no one crosses the threshold) are not returned.\n\n\n## Pricing\n\n**20 credits** per successful call. With `fetch_realtime=true`: **50 credits**. Free when `coverage.status` is `not_filed` or `not_applicable`. Errors cost nothing. Plans and top-ups: [pricing page](https://firmendata.com/en/plans).",
         "operationId": "getCompanyUbo",
         "parameters": [
           {
-            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "path",
             "name": "eu_id",
             "required": true,
             "schema": {
-              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "examples": [
                 "DEF1103R.HRB279792B"
               ],
@@ -23908,7 +23925,7 @@
         "operationId": "listSubscriptions",
         "parameters": [
           {
-            "description": "Filter to subscriptions for one company. The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+            "description": "Filter to subscriptions for one company. The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
             "in": "query",
             "name": "eu_id",
             "required": false,
@@ -23921,7 +23938,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Filter to subscriptions for one company. The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids.",
+              "description": "Filter to subscriptions for one company. The company id (`eu_id`), for example `DED2601V.HRB6684`. Get it from autocomplete or search; **Company IDs** in the overview lists the format per country. A German id without its register-number suffix or branch-court part (e.g. `DEG1207.HRB14323` for `DEG1207.HRB14323FF`) is accepted when it identifies exactly one company; otherwise the response is `409` with the candidate ids. The id of a duplicate record that was merged resolves to the company's current id.",
               "title": "Eu Id"
             }
           },
@@ -24782,7 +24799,7 @@
     },
     "/v1/subscriptions/events/{event_id}/resend": {
       "post": {
-        "description": "Re-sends a previously delivered webhook event to the subscription's current `webhook_url`. The body is cloned from the stored event verbatim; only `event_id` and `delivered_at` are refreshed so the receiver sees a distinct delivery it can dedupe on. Creates a new event — the original is left untouched.\n\nOnly valid for webhook subscriptions whose original event has a stored `request_body`. Email events, async (poll-only) events, older events without recorded request bodies, and events whose body is withheld (a data-removal rule now applies to the company, or the body passed the 90-day retention) return 422 — there's nothing to re-POST. At most 20 resends per account and UTC day (`429` after that).\n\n## Pricing\n\nFree. Plans and top-ups: [pricing page](https://firmendata.com/en/plans).",
+        "description": "Re-sends a previously delivered webhook event to the subscription's current `webhook_url`. The body is cloned from the stored event; only `event_id` and `delivered_at` are refreshed (and exact birth dates removed from older bodies) so the receiver sees a distinct delivery it can dedupe on. Creates a new event — the original is left untouched.\n\nOnly valid for webhook subscriptions whose original event has a stored `request_body`. Email events, async (poll-only) events, older events without recorded request bodies, and events whose body is withheld (a data-removal rule now applies to the company, the body names a person under 18, or it passed the 90-day retention) return 422 — there's nothing to re-POST. At most 20 resends per account and UTC day (`429` after that).\n\n## Pricing\n\nFree. Plans and top-ups: [pricing page](https://firmendata.com/en/plans).",
         "operationId": "resendEvent",
         "parameters": [
           {

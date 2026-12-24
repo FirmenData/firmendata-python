@@ -2662,6 +2662,7 @@ class SeatEntry(TypedDict):
 
 class Shareholder(TypedDict):
     display_name: str
+    hidden_reason: Literal['minor'] | None
     object: Literal['shareholder']
     organization: OrganizationRef | None
     party_type: Literal['natural_person', 'organization']
