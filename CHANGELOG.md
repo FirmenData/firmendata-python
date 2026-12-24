@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+Regenerated from the updated API contract. No change to the method signatures.
+
+**Persons: ages instead of birth dates**
+
+- `date_of_birth` and `birth_month` stay in the types and are always empty.
+  Persons carry `birth_year` and `age` (current calendar year minus birth
+  year); French officers carry `birth_year` only.
+- Persons under 18 are not named. Where owners are listed, their row stays
+  without a name and with the new `hidden_reason` set to `"minor"`; everywhere
+  else they are left out.
+
 ## 1.12.0 (2026-12-23)
 
 Regenerated from the updated API contract. Additive.
